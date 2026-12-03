@@ -34,6 +34,7 @@ Autres commandes :
 | `npm run build` | Build de production dans `dist/` (chemin de base `/`) |
 | `npm run build:pages` | Build avec le chemin `/cap/`, comme sur GitHub Pages |
 | `npm run test:e2e` | Après `build:pages` : vérifications Playwright du build servi comme GitHub Pages (captures dans `e2e/out/`) |
+| `E2E_URL=https://<compte>.github.io/<dépôt>/ npm run test:e2e` | Mêmes vérifications sur le site publié |
 | `npm run demo-vault` | Régénère le coffre KeePass fictif `tests/fixtures/coffre-demo.kdbx` |
 
 ## Où sont vos données

@@ -10,8 +10,10 @@ const { chromium, devices } = require('playwright');
 const root = fileURLToPath(new URL('..', import.meta.url));
 const BASE = process.env.BASE_PATH ?? '/cap/';
 const PORT = 4321;
-const ORIGIN = `http://localhost:${PORT}`;
-const SITE = ORIGIN + BASE;
+// E2E_URL=https://<compte>.github.io/<dépôt>/ pour vérifier le site publié.
+const LIVE = process.env.E2E_URL ? new URL(process.env.E2E_URL) : null;
+const ORIGIN = LIVE ? LIVE.origin : `http://localhost:${PORT}`;
+const SITE = LIVE ? LIVE.href : ORIGIN + BASE;
 const OUT = root + 'e2e/out/';
 mkdirSync(OUT, { recursive: true });
 
@@ -30,7 +32,7 @@ function assert(c, msg) {
   if (!c) throw new Error(msg);
 }
 
-const server = await startPagesServer(root + 'dist', BASE, PORT);
+const server = LIVE ? { close() {} } : await startPagesServer(root + 'dist', BASE, PORT);
 const browser = await chromium.launch();
 
 const PROFILES = [
@@ -274,7 +276,7 @@ await check('[coffre] ouverture, recherche, copie et verrouillage sans envoi ré
     assert(!foreign.length, `requêtes hors site : ${foreign.map((r) => r.url).join(', ')}`);
     assert(!nonGet.length, `requêtes d’envoi : ${nonGet.map((r) => r.method + ' ' + r.url).join(', ')}`);
     assert(after.every((r) => r.url.startsWith(SITE + 'assets/')), `requêtes après chargement : ${after.map((r) => r.url).join(', ')}`);
-    results.push(`  ${profile.name} : ${requests.length} requêtes, toutes GET sur ${ORIGIN}${BASE} ; après chargement : ${after.map((r) => r.url.replace(SITE, '')).join(', ') || 'aucune'}`);
+    results.push(`  ${profile.name} : ${requests.length} requêtes, toutes GET sur ${SITE} ; après chargement : ${after.map((r) => r.url.replace(SITE, '')).join(', ') || 'aucune'}`);
     if (page.errors.length) results.push(`! [coffre ${profile.name}] erreurs console : ${[...new Set(page.errors)].join(' | ')}`);
     await context.close();
   }
