@@ -1,0 +1,148 @@
+.vault-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.unlock-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.unlock-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.file-input {
+  padding: 8px;
+  font-size: 15px;
+}
+
+.vault-info ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.vault-info summary,
+.unlock summary {
+  cursor: pointer;
+  min-height: 32px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.vault-search {
+  position: relative;
+  margin-bottom: var(--s-4);
+}
+
+.vault-search > svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--ink-3);
+}
+
+.vault-search .input {
+  padding-left: 46px;
+  min-height: 52px;
+  font-size: 17px;
+  border-radius: var(--r-md);
+}
+
+.vault-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 64px;
+  padding: var(--s-2) 0;
+}
+
+.list > .vault-row + .vault-row {
+  border-top: 1px solid var(--line);
+}
+
+.vault-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-sm);
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--surface-3);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.vault-actions {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.copy-timer {
+  position: relative;
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-4);
+  font-size: 15px;
+  margin-bottom: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--now-soft);
+  color: var(--now-text);
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.copy-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--now);
+  transform-origin: left;
+  transition: transform 1s linear;
+}
+
+.vault-note {
+  margin-top: var(--s-4);
+  max-width: 80ch;
+}
+
+@media (max-width: 900px) {
+  .vault-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 759px) {
+  .vault-row {
+    flex-wrap: wrap;
+  }
+  .vault-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .vault-actions .btn {
+    flex: 1;
+    min-height: 44px;
+  }
+}
+
+.vault-file::first-letter {
+  text-transform: none;
+}

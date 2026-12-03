@@ -1,0 +1,205 @@
+/*
+ * Cap — jetons de design.
+ * Palette « brume de sauge » : neutres légèrement verts et chauds, encre bleue en accent,
+ * ambre réservé à l'instant présent (ligne « maintenant », prochain rendez-vous).
+ */
+:root {
+  color-scheme: light;
+
+  /* Couleurs — thème clair */
+  --bg: #eceee9;
+  --bg-tint: #e4e8e2;
+  --surface: #ffffff;
+  --surface-2: #f5f6f3;
+  --surface-3: #eceee9;
+  --ink: #17201c;
+  --ink-2: #47524c;
+  --ink-3: #66716b;
+  --line: rgb(23 32 28 / 0.1);
+  --line-strong: rgb(23 32 28 / 0.18);
+
+  --accent: #2b5a8f;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2eaf4;
+  --accent-text: #24507f;
+
+  --now: #c9711e;
+  --now-soft: #fbeedd;
+  --now-text: #93500f;
+
+  --positive: #2c7a56;
+  --positive-soft: #e0f0e7;
+  --negative: #b8402c;
+  --negative-soft: #f8e4df;
+  --warning: #9a6a12;
+  --warning-soft: #f7eed6;
+
+  --glass: rgb(246 247 244 / 0.72);
+  --glass-strong: rgb(250 251 249 / 0.9);
+  --glass-border: rgb(255 255 255 / 0.6);
+  --shadow-1: 0 1px 2px rgb(23 32 28 / 0.06), 0 1px 1px rgb(23 32 28 / 0.03);
+  --shadow-2: 0 8px 24px -8px rgb(23 32 28 / 0.18), 0 2px 6px rgb(23 32 28 / 0.06);
+  --shadow-3: 0 24px 60px -16px rgb(23 32 28 / 0.32), 0 4px 12px rgb(23 32 28 / 0.08);
+  --scrim: rgb(23 32 28 / 0.28);
+  --focus: #2b5a8f;
+
+  /* Catégories : saturation et luminosité selon le thème */
+  --cat-s: 46%;
+  --cat-l: 46%;
+  --cat-soft-l: 92%;
+
+  /* Typographie : polices système (SF Pro sur iPhone, Segoe UI Variable sur Windows) */
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+  --fs-3xl: 34px;
+  --fs-hero: 46px;
+  --lh: 1.45;
+
+  /* Espacements (base 4) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 56px;
+
+  /* Arrondis : plus la surface est grande, plus l'arrondi est généreux */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+
+  /* Mouvement */
+  --dur-tap: 140ms;
+  --dur-fast: 180ms;
+  --dur-panel: 260ms;
+  --dur-screen: 240ms;
+  --ease-out: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.25, 1);
+  --ease-pop: cubic-bezier(0.3, 1.35, 0.55, 1);
+
+  --touch: 44px;
+  --sidebar-w: 232px;
+  --tabbar-h: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+/* Thème sombre : vert nuit, encre claire, accent bleu clair.
+   Le thème suit l'appareil (« auto ») sauf si data-theme force clair ou sombre. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0f1412;
+    --bg-tint: #131a17;
+    --surface: #182019;
+    --surface-2: #1d2621;
+    --surface-3: #242e29;
+    --ink: #e7ece9;
+    --ink-2: #b2bcb6;
+    --ink-3: #8f9a94;
+    --line: rgb(231 236 233 / 0.09);
+    --line-strong: rgb(231 236 233 / 0.17);
+    --accent: #86afe0;
+    --accent-ink: #0d1a2a;
+    --accent-soft: #1e2d3e;
+    --accent-text: #a5c4ea;
+    --now: #f0a352;
+    --now-soft: #3a2a18;
+    --now-text: #f5bb7c;
+    --positive: #6cc89a;
+    --positive-soft: #183126;
+    --negative: #f08a75;
+    --negative-soft: #3a1f1a;
+    --warning: #e6bd5c;
+    --warning-soft: #352b14;
+    --glass: rgb(22 29 25 / 0.72);
+    --glass-strong: rgb(24 32 27 / 0.92);
+    --glass-border: rgb(255 255 255 / 0.06);
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2: 0 10px 28px -10px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+    --shadow-3: 0 24px 60px -16px rgb(0 0 0 / 0.75);
+    --scrim: rgb(0 0 0 / 0.5);
+    --focus: #a5c4ea;
+    --cat-s: 52%;
+    --cat-l: 66%;
+    --cat-soft-l: 20%;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1412;
+  --bg-tint: #131a17;
+  --surface: #182019;
+  --surface-2: #1d2621;
+  --surface-3: #242e29;
+  --ink: #e7ece9;
+  --ink-2: #b2bcb6;
+  --ink-3: #8f9a94;
+  --line: rgb(231 236 233 / 0.09);
+  --line-strong: rgb(231 236 233 / 0.17);
+  --accent: #86afe0;
+  --accent-ink: #0d1a2a;
+  --accent-soft: #1e2d3e;
+  --accent-text: #a5c4ea;
+  --now: #f0a352;
+  --now-soft: #3a2a18;
+  --now-text: #f5bb7c;
+  --positive: #6cc89a;
+  --positive-soft: #183126;
+  --negative: #f08a75;
+  --negative-soft: #3a1f1a;
+  --warning: #e6bd5c;
+  --warning-soft: #352b14;
+  --glass: rgb(22 29 25 / 0.72);
+  --glass-strong: rgb(24 32 27 / 0.92);
+  --glass-border: rgb(255 255 255 / 0.06);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 10px 28px -10px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+  --shadow-3: 0 24px 60px -16px rgb(0 0 0 / 0.75);
+  --scrim: rgb(0 0 0 / 0.5);
+  --focus: #a5c4ea;
+  --cat-s: 52%;
+  --cat-l: 66%;
+  --cat-soft-l: 20%;
+}
+
+/* Mouvement réduit : pas de déplacement, retours visuels instantanés (couleur, opacité). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-tap: 0ms;
+    --dur-fast: 0ms;
+    --dur-panel: 1ms;
+    --dur-screen: 1ms;
+  }
+}
+
+/* Séries des graphiques (validées : séparation daltonisme et contraste, clair et sombre). */
+:root {
+  --chart-in: #2b5a8f;
+  --chart-out: #c0762f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --chart-in: #5a92d8;
+    --chart-out: #cf8a45;
+  }
+}
+
+:root[data-theme='dark'] {
+  --chart-in: #5a92d8;
+  --chart-out: #cf8a45;
+}

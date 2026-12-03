@@ -1,0 +1,34 @@
+{
+  "name": "cap-tableau-de-bord",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --pretty",
+    "test": "vitest run",
+    "test:e2e": "node e2e/run.mjs",
+    "demo-vault": "node scripts/creer-coffre-demo.mjs",
+    "build:pages": "tsc -b && BASE_PATH=/cap/ vite build"
+  },
+  "dependencies": {
+    "hash-wasm": "^4.13.0",
+    "idb": "^8.0.4",
+    "kdbxweb": "^2.1.1",
+    "lucide-react": "^1.86.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "fake-indexeddb": "^6.2.8",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  }
+}
