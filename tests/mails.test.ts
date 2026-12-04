@@ -26,6 +26,14 @@ describe('format et validation du bilan', () => {
     expect(safeMailLink('http://mail.google.com/x')).toBeUndefined();
     expect(safeMailLink('https://mail.google.com/mail/u/0/#all/abc')).toBe('https://mail.google.com/mail/u/0/#all/abc');
   });
+  it('reconstruit le lien Gmail depuis l’identifiant quand le lien fourni est une redirection', () => {
+    const r = demoReport(T) as Record<string, unknown>;
+    const src = { id: '1a2401ac2275db33', lien: 'https://www.google.com/url?q=https://mail.google.com/mail/u/0/%23all/1a2401ac2275db33&sa=E' };
+    const v = validateReport({ ...r, mailsImportants: [{ source: src, categorie: 'Santé', resume: 'x', urgence: 'moyenne' }] });
+    expect(v.ok && v.report.mailsImportants[0].source.lien).toBe('https://mail.google.com/mail/u/0/#all/1a2401ac2275db33');
+    expect(v.ok && v.report.mailsImportants[0].urgence).toBe('normale');
+    expect(v.ok && v.warnings.some((w) => /lien ignoré/.test(w))).toBe(false);
+  });
   it('signale les champs manquants ou illisibles', () => {
     const r = demoReport(T) as Record<string, unknown>;
     const v = validateReport({ ...r, rendezVousSuggeres: [{ titre: 'X', date: '31/12', heureDebut: '25:00' }] });

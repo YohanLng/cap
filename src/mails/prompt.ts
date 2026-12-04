@@ -96,7 +96,8 @@ CE QUE TU DOIS PRODUIRE
   « montant » en euros TTC, nombre avec un point décimal (ex. 12.99), null si absent. « abonnement » vaut true pour un service récurrent. N’utilise "confirmation_paiement" que si le paiement est explicitement confirmé.
   Pré-autorisation ou empreinte bancaire (consultation en ligne, hôtel, location, station-service…) : ce n’est ni un paiement ni une facture. Utilise "autre", confiance au plus "moyenne", « montant » = montant pré-autorisé, et écris dans « ambiguites » qu’il s’agit d’une pré-autorisation dont le montant final reste à confirmer.
 - erreurs : problèmes rencontrés (recherche incomplète, mail illisible…). Si la période n’a pas pu être entièrement analysée, mets "complet": false.
-- Pour chaque élément, remplis « source » avec l’identifiant Gmail du message et son lien (https://mail.google.com/…) quand ils sont disponibles, l’expéditeur, l’objet et la date de réception.
+- Pour chaque élément, remplis « source » avec l’identifiant Gmail du message, son lien, l’expéditeur, l’objet et la date de réception. Le lien s’écrit exactement https://mail.google.com/mail/u/0/#all/<identifiant> : jamais d’adresse de redirection (https://www.google.com/url?…).
+- Valeurs autorisées : « urgence » = "haute", "normale" ou "basse" ; « confiance » = "haute", "moyenne" ou "faible".
 
 FORMAT DE RÉPONSE
 Réponds UNIQUEMENT avec un objet JSON valide, sans texte avant ni après, conforme à cet exemple (schema "${REPORT_SCHEMA}", version ${REPORT_VERSION}) :
