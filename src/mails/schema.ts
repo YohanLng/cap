@@ -191,10 +191,12 @@ export function validateReport(raw: unknown): ValidationResult {
 
   const source = (v: unknown, where: string): SourceMail => {
     const s = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
-    const lien = safeMailLink(s.lien);
-    if (s.lien && !lien) warnings.push(`${where} : lien ignoré (seuls les liens https://mail.google.com sont acceptés).`);
+    const id = cleanText(s.id, 200) || undefined;
+    // Lien fourni s'il est sûr ; sinon reconstruit depuis l'identifiant Gmail (hexadécimal).
+    const lien = safeMailLink(s.lien) ?? (id && /^[0-9a-f]{8,32}$/i.test(id) ? `https://mail.google.com/mail/u/0/#all/${id}` : undefined);
+    if (s.lien && !safeMailLink(s.lien) && !lien) warnings.push(`${where} : lien ignoré (seuls les liens https://mail.google.com sont acceptés).`);
     return {
-      id: cleanText(s.id, 200) || undefined,
+      id,
       lien,
       expediteur: cleanText(s.expediteur, 300) || undefined,
       objet: cleanText(s.objet, 500) || undefined,
