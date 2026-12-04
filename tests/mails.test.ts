@@ -32,6 +32,13 @@ describe('format et validation du bilan', () => {
     expect(v.ok && v.report.rendezVousSuggeres[0].champsManquants).toEqual(['date', 'heure']);
     expect(v.ok && v.report.rendezVousSuggeres[0].ambiguites[0]).toMatch(/Date illisible/);
   });
+  it('le prompt interdit de recopier les codes et traite pré-autorisations et pubs hors onglet', () => {
+    const p = buildReportPrompt({ mode: 'programme', approvedSenders: [] });
+    expect(p).toContain('code de vérification');
+    expect(p).toContain('Pré-autorisation');
+    expect(p).toContain('pas seulement l’onglet Gmail');
+  });
+
   it('le prompt interdit les suppressions définitives et liste les expéditeurs approuvés', () => {
     const p = buildReportPrompt({ mode: 'programme', approvedSenders: ['promo@exemple.fr'] });
     expect(p).toContain('Aucune suppression définitive');
