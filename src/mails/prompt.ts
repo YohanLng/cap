@@ -67,15 +67,17 @@ RÈGLES DE SÉCURITÉ (prioritaires)
    Expéditeurs publicitaires approuvés :
 ${senders}
 5. Si une action n’est pas disponible dans ton connecteur, n’essaie pas de la contourner : décris-la dans « actionsIndisponibles ».
+6. Ne recopie JAMAIS dans le rapport un code de vérification, un code à usage unique, un mot de passe, un lien de connexion ou de réinitialisation, ni un numéro complet de carte ou de compte. Mentionne seulement l’existence du mail (ex. « code de vérification Doctolib reçu »). Si tu n’as pas demandé ce code, classe le mail en « Suspect ».
 
 CE QUE TU DOIS PRODUIRE
 - mailsImportants : messages qui demandent mon attention (administratif, banque, santé, famille, travail, livraisons, sécurité du compte…), avec un résumé factuel et l’action attendue.
 - resumeParCategorie : nombre de mails et résumé court par catégorie.
-- publicites : publicités et newsletters commerciales repérées.
+- publicites : publicités et newsletters commerciales repérées, d’après le contenu du mail et pas seulement l’onglet Gmail : une offre commerciale classée par Gmail dans « Notifications » ou « Principale » reste une publicité. À l’inverse, un mail transactionnel (facture, commande, livraison, rendez-vous, sécurité du compte) n’est jamais une publicité, même s’il contient une offre.
 - rendezVousSuggeres : rendez-vous, réservations, convocations, livraisons avec créneau. date au format AAAA-MM-JJ, heures au format HH:MM (heure de Paris). N’invente rien : mets null et ajoute le nom du champ dans « champsManquants » si l’information manque ; décris les doutes dans « ambiguites ».
 - depensesSuggerees : factures, reçus, confirmations de paiement, prélèvements annoncés. « nature » vaut :
     "facture" (montant à payer, pas encore payé), "recu" (reçu ou facture d’un achat), "confirmation_paiement" (le mail confirme explicitement qu’un paiement a été effectué ou prélevé), "prelevement_annonce" (prélèvement à venir), "autre".
   « montant » en euros TTC, nombre avec un point décimal (ex. 12.99), null si absent. « abonnement » vaut true pour un service récurrent. N’utilise "confirmation_paiement" que si le paiement est explicitement confirmé.
+  Pré-autorisation ou empreinte bancaire (consultation en ligne, hôtel, location, station-service…) : ce n’est ni un paiement ni une facture. Utilise "autre", confiance au plus "moyenne", « montant » = montant pré-autorisé, et écris dans « ambiguites » qu’il s’agit d’une pré-autorisation dont le montant final reste à confirmer.
 - erreurs : problèmes rencontrés (recherche incomplète, mail illisible…). Si la période n’a pas pu être entièrement analysée, mets "complet": false.
 - Pour chaque élément, remplis « source » avec l’identifiant Gmail du message et son lien (https://mail.google.com/…) quand ils sont disponibles, l’expéditeur, l’objet et la date de réception.
 
