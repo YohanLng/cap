@@ -10,6 +10,7 @@ import { analyzeReport, reportStatus, saveReport, type ImportAnalysis } from '..
 import { safeMailLink, type StoredReport, type StoredSuggestion } from '../mails/schema';
 import { SuggestionSheet } from '../mails/SuggestionSheet';
 import { setQuery, useLocation } from '../app/router';
+import { useApp } from '../app/AppState';
 import { Banner, EmptyState, PanelHead, Segmented, Skeleton } from '../ui/controls';
 import { Sheet } from '../ui/Sheet';
 import { useToast } from '../ui/Toast';
@@ -30,6 +31,7 @@ export default function Mails() {
   const pending = (data?.suggestions ?? []).filter((s) => s.status === 'pending').sort((a, b) => b.firstSeenAt - a.firstSeenAt);
   const latest = data?.reports[0];
   const selected = data?.suggestions.find((s) => s.key === query.get('suggestion')) ?? null;
+  const { gmailImport, auth } = useApp();
 
   return (
     <div className="page">
@@ -47,6 +49,22 @@ export default function Mails() {
           </button>
         </div>
       </header>
+
+      {gmailImport && 'error' in gmailImport ? (
+        <div style={{ marginBottom: 'var(--s-4)' }}>
+          <Banner tone="warning" icon={AlertTriangle} title="Import automatique du bilan impossible">
+            {gmailImport.error}
+          </Banner>
+        </div>
+      ) : (
+        <p className="small muted" style={{ marginBottom: 'var(--s-4)' }} aria-live="polite">
+          {gmailImport
+            ? `Import automatique : vérifié le ${formatDateTime(new Date(gmailImport.at).toISOString())}${gmailImport.imported ? ` — ${plural(gmailImport.imported, 'nouveau bilan importé', 'nouveaux bilans importés')}` : ''}.${gmailImport.errors.length ? ` ${gmailImport.errors.join(' ')}` : ''}`
+            : auth === 'connected'
+              ? 'Import automatique : vérification en cours…'
+              : 'Import automatique : connectez Google (Paramètres) pour récupérer le bilan déposé par Claude dans vos brouillons Gmail.'}
+        </p>
+      )}
 
       {status?.missing && (
         <div style={{ marginBottom: 'var(--s-4)' }}>
@@ -411,9 +429,9 @@ function PromptSheet({ open, onClose, catchUpFrom, lastEnd, approved }: { open: 
           <p className="small muted">Couvre la période depuis le {formatDateTime(from)} jusqu’à maintenant. Collez-le dans une conversation Claude où le connecteur Gmail est activé, puis copiez la réponse JSON et utilisez « Coller le rapport ».</p>
         ) : (
           <ol className="small muted" style={{ paddingLeft: 18, margin: 0, display: 'grid', gap: 4 }}>
-            <li>Dans Claude (Cowork), créez une tâche programmée chaque jour à 18 h 00, fuseau Europe/Paris, avec le connecteur Gmail.</li>
+            <li>Dans Claude, créez une tâche programmée chaque jour peu après 18 h, fuseau Europe/Paris, avec le connecteur Gmail.</li>
             <li>Collez ce prompt comme instruction de la tâche.</li>
-            <li>Chaque soir, ouvrez le résultat et copiez le JSON, puis « Coller le rapport » ici.</li>
+            <li>Claude dépose le rapport dans un brouillon Gmail « [Cap] bilan … » ; Cap l’importe tout seul quand Google est connecté.</li>
             <li>Si vous modifiez la liste des expéditeurs approuvés, remplacez le prompt de la tâche.</li>
           </ol>
         )}

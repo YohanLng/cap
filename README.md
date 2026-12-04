@@ -75,6 +75,7 @@ Le dashboard utilise **sa propre** autorisation Google (Google Identity Services
 4. **Accès aux données** : ajoutez les champs d'application
    - `https://www.googleapis.com/auth/calendar.calendarlist.readonly` (liste des agendas)
    - `https://www.googleapis.com/auth/calendar.events` (lire et écrire les événements)
+   - `https://www.googleapis.com/auth/gmail.readonly` (lecture seule : sert uniquement à importer les brouillons « [Cap] bilan » déposés par Claude ; Google le classe « restreint », ce qui ne pose pas de problème en mode Test pour vos propres comptes)
 5. **Identifiants → Créer → ID client OAuth → Application Web**. Dans **Origines JavaScript autorisées**, ajoutez :
    - `https://<compte>.github.io` (sans le nom du dépôt ni barre finale)
    - `http://localhost:5173` (développement)
@@ -88,16 +89,17 @@ Fonctionnement : les modifications locales sont mises en file d'attente (y compr
 
 ## Bilan Gmail de 18 h
 
-Le site ne lit **jamais** Gmail. C'est votre Claude, connecté à Gmail, qui produit un rapport JSON (format : [`docs/bilan-gmail-format.md`](docs/bilan-gmail-format.md)).
+C'est votre Claude, connecté à Gmail, qui analyse les mails et produit un rapport JSON (format : [`docs/bilan-gmail-format.md`](docs/bilan-gmail-format.md)). Le site, lui, ne lit **que les brouillons** dont l'objet commence par « [Cap] bilan », en lecture seule, pour importer ce rapport ; il n'analyse aucun mail et n'écrit rien dans Gmail.
 
 **À la demande** : Mails → « Copier le prompt du bilan » → collez-le dans Claude (avec le connecteur Gmail) → copiez le JSON obtenu → Mails → « Coller le rapport » → vérifiez l'aperçu → « Enregistrer dans l'historique ».
 
-**Chaque jour à 18 h (Cowork)** :
+**Chaque jour à 18 h (automatique)** :
 
 1. Mails → « Copier le prompt du bilan » → onglet **Programmé 18 h** → copier.
-2. Dans Claude (Cowork), créez une **tâche programmée** quotidienne à 18 h 00, fuseau Europe/Paris, avec le connecteur Gmail, et collez ce prompt comme instruction.
-3. Chaque soir, copiez le JSON produit et collez-le dans Mails.
-4. Si vous changez la liste des expéditeurs publicitaires approuvés, recopiez le prompt dans la tâche.
+2. Dans Claude, créez une **tâche programmée** quotidienne peu après 18 h (ex. 18 h 07), fuseau Europe/Paris, avec le connecteur Gmail, et collez ce prompt comme instruction.
+3. Chaque soir, Claude dépose le rapport dans un **brouillon Gmail** adressé à vous-même, objet « [Cap] bilan <fin de période> », et supprime ses propres brouillons « [Cap] bilan » de plus de 7 jours. Il n'envoie rien.
+4. Quand Google est connecté, Cap lit ces brouillons (8 derniers jours) à chaque synchronisation et importe les nouveaux rapports, sans doublon. L'écran Mails affiche l'état du dernier passage.
+5. Si vous changez la liste des expéditeurs publicitaires approuvés, recopiez le prompt dans la tâche.
 
 S'il manque le bilan de 18 h, l'écran Mails (et Aujourd'hui) le signale et prépare un **prompt de rattrapage** qui couvre la période depuis le dernier bilan complet.
 
