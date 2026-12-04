@@ -8,12 +8,15 @@ import { createGoogleCalendarApi } from '../agenda/googleApi';
 import { syncNow, type SyncReport } from '../agenda/sync';
 import { updateSettings } from '../lib/db';
 import { ensureRecurringOccurrences } from '../budget/actions';
+import { createGmailDraftsApi, importFromDrafts, type AutoImportResult } from '../mails/gmailDrafts';
 
 interface AppState {
   settings: SettingsData | undefined;
   auth: AuthState;
   syncing: boolean;
   lastReport?: SyncReport;
+  /** Dernier passage de l'import automatique des bilans Gmail (brouillons « [Cap] bilan »). */
+  gmailImport?: AutoImportResult | { at: number; error: string };
   pendingCount: number;
   conflictCount: number;
   pendingSuggestions: number;
@@ -31,6 +34,7 @@ export function useApp(): AppState {
 }
 
 const api = createGoogleCalendarApi(currentToken);
+const gmail = createGmailDraftsApi(currentToken);
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const settings = useLive(getSettings, ['kv']);
@@ -44,6 +48,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [auth, setAuth] = useState<AuthState>(getAuthState());
   const [syncing, setSyncing] = useState(false);
   const [lastReport, setLastReport] = useState<SyncReport>();
+  const [gmailImport, setGmailImport] = useState<AutoImportResult | { at: number; error: string }>();
   const syncingRef = useRef(false);
 
   useEffect(() => onAuthChange(setAuth), []);
@@ -61,7 +66,15 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     try {
       const r = await syncNow(api);
       setLastReport(r);
-      if (r.authRequired) setAuth('expired');
+      if (r.authRequired) {
+        setAuth('expired');
+        return r;
+      }
+      try {
+        setGmailImport(await importFromDrafts(gmail));
+      } catch (e) {
+        setGmailImport({ at: Date.now(), error: (e as Error).message });
+      }
       return r;
     } finally {
       syncingRef.current = false;
@@ -99,6 +112,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       auth,
       syncing,
       lastReport,
+      gmailImport,
       pendingCount: counts?.pending ?? 0,
       conflictCount: counts?.conflicts ?? 0,
       pendingSuggestions: counts?.suggestions ?? 0,
@@ -106,7 +120,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       disconnect,
       sync,
     }),
-    [settings, auth, syncing, lastReport, counts, connect, disconnect, sync],
+    [settings, auth, syncing, lastReport, gmailImport, counts, connect, disconnect, sync],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -11,6 +11,8 @@ import { AuthRequiredError } from './googleApi';
 export const GOOGLE_SCOPES = [
   'https://www.googleapis.com/auth/calendar.calendarlist.readonly',
   'https://www.googleapis.com/auth/calendar.events',
+  // Lecture seule : sert uniquement à importer les brouillons « [Cap] bilan » déposés par Claude.
+  'https://www.googleapis.com/auth/gmail.readonly',
 ];
 
 const GIS_SRC = 'https://accounts.google.com/gsi/client';
