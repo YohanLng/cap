@@ -30,10 +30,10 @@
    "missions_terminees": 2
   },
   "nora": {
-   "statut": "travail",
-   "tache": "Tests refonte Obsidienne",
-   "depuis": "2026-12-05T11:37:04+00:00",
-   "missions_terminees": 1
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-05T11:55:00+00:00",
+   "missions_terminees": 2
   },
   "oscar": {
    "statut": "accord",
@@ -42,9 +42,9 @@
    "missions_terminees": 1
   },
   "sacha": {
-   "statut": "pause",
-   "tache": null,
-   "depuis": "2026-12-05T11:20:17+00:00",
+   "statut": "travail",
+   "tache": "Corriger bureaux en double plan",
+   "depuis": "2026-12-05T11:54:51+00:00",
    "missions_terminees": 1
   },
   "jade": {
@@ -55,6 +55,16 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T11:55:00+00:00",
+   "agent": "nora",
+   "texte": "termine : Tests refonte Obsidienne"
+  },
+  {
+   "quand": "2026-12-05T11:54:51+00:00",
+   "agent": "sacha",
+   "texte": "commence : Corriger bureaux en double plan"
+  },
   {
    "quand": "2026-12-05T11:54:24+00:00",
    "agent": "leo",
@@ -221,6 +231,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T11:54:24+00:00",
+ "mis_a_jour": "2026-12-05T11:55:00+00:00",
  "en_attente": {}
 }
