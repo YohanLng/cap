@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "attente",
-   "tache": null,
-   "depuis": "2026-12-05T03:33:34+00:00",
+   "statut": "travail",
+   "tache": "Discute avec toi",
+   "depuis": "2026-12-05T03:35:35+00:00",
    "missions_terminees": 0
   },
   "general-purpose": {
@@ -27,5 +27,5 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T03:33:35+00:00"
+ "mis_a_jour": "2026-12-05T03:35:35+00:00"
 }
