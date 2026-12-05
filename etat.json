@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "pause",
+   "statut": "attente",
    "tache": null,
-   "depuis": "2026-12-05T04:13:52+00:00",
+   "depuis": "2026-12-05T04:14:00+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -95,6 +95,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T04:13:52+00:00",
+ "mis_a_jour": "2026-12-05T04:14:01+00:00",
  "en_attente": {}
 }
