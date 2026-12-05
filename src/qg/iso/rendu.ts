@@ -10,6 +10,7 @@ import { NB_FRAMES, spriteBordPlateforme, spriteBulle, spriteMur, spriteObjet, s
 import { MUR_H } from './sprites';
 import { TUILE_H, TUILE_L, versEcran, type Direction, type ImagePixels, type Plan, type Pose } from './contrat';
 import { cadreDuPlan, type Cadre } from './camera';
+import { ordonnerProfondeur, trouverSous } from './hit';
 import type { EtatSim } from './simulation';
 
 /* ------------------------------------------------------------------ bitmaps */
@@ -292,18 +293,18 @@ export class Scene {
 
   /** Agent sous le point (wx, wy) du monde, celui du premier plan d'abord. `mini` : taille minimale de la zone (px art). */
   trouver(wx: number, wy: number, mini: number): string | null {
-    for (let k = this.n - 1; k >= 0; k--) {
-      const i = this.ordre[k];
-      const b = this.bm[i];
-      const e = this.etatI[i];
-      if (!b || !e || !this.vu[i]) continue;
-      const x0 = this.px[i] - b.ax;
-      const y0 = this.py[i] - b.ay;
-      const pl = Math.max(0, (mini - b.l) / 2);
-      const ph = Math.max(0, (mini * 1.2 - b.h) / 2);
-      if (wx >= x0 - pl && wx < x0 + b.l + pl && wy >= y0 - ph && wy < y0 + b.h + ph) return e.id;
-    }
-    return null;
+    return trouverSous(
+      this.ordre,
+      this.n,
+      (i) => {
+        const b = this.bm[i];
+        const e = this.etatI[i];
+        return b && e && this.vu[i] ? { id: e.id, x0: this.px[i] - b.ax, y0: this.py[i] - b.ay, l: b.l, h: b.h } : null;
+      },
+      wx,
+      wy,
+      mini,
+    );
   }
 
   /* ---------- dessin d'une image ---------- */
@@ -370,18 +371,7 @@ export class Scene {
       for (let i = 0; i < n; i++) this.ordre[i] = i;
     }
     this.n = n;
-    // Tri par insertion (presque trié d'une image à l'autre), départage stable par numéro.
-    const ord = this.ordre;
-    for (let a = 1; a < n; a++) {
-      const v = ord[a];
-      const kv = this.cle[v];
-      let b = a - 1;
-      while (b >= 0 && (this.cle[ord[b]] > kv || (this.cle[ord[b]] === kv && ord[b] > v))) {
-        ord[b + 1] = ord[b];
-        b--;
-      }
-      ord[b + 1] = v;
-    }
+    ordonnerProfondeur(this.ordre, this.cle, n);
 
     // Halo des écrans allumés (agents au travail à leur poste), sous les meubles.
     for (let i = 0; i < n; i++) {
@@ -400,7 +390,7 @@ export class Scene {
       if (visible(e)) ctx.drawImage(e.b.c, ox + e.x * echelle, oy + e.y * echelle, e.b.l * echelle, e.b.h * echelle);
     };
     for (let k = 0; k < n; k++) {
-      const i = ord[k];
+      const i = this.ordre[k];
       const d = this.cle[i];
       while (s < st.length && st[s].d <= d) dessineStatique(st[s++]);
       const e = this.etatI[i]!;
@@ -418,7 +408,7 @@ export class Scene {
     // Bulles d'état au-dessus des têtes.
     const fb = o.reduit ? 0 : Math.floor(o.temps * 4) % 4;
     for (let k = 0; k < n; k++) {
-      const i = ord[k];
+      const i = this.ordre[k];
       const e = this.etatI[i]!;
       if (!e.bulle) continue;
       const b = this.bm[i]!;
@@ -505,7 +495,7 @@ export class Scene {
       const sx = ox + this.px[i] * z;
       const sy = oy + (this.py[i] - b.ay) * z - 2 - bulle * z;
       if (sx < -80 || sx > l + 80 || sy < -10 || sy > h + 40) continue;
-      this.pastille(ctx, this.prenomDe.get(e.id) ?? e.id, sx, sy, gras, STATUT_COULEUR[e.statut] ?? null);
+      this.pastille(ctx, this.prenomDe.get(e.id) ?? e.id, sx, sy, gras, (Object.hasOwn(STATUT_COULEUR, e.statut) ? STATUT_COULEUR[e.statut] : null));
     }
   }
 }

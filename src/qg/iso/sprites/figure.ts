@@ -27,7 +27,7 @@ export const estDos = (d: Direction): boolean => d === 'ne' || d === 'no';
 export const estMiroir = (d: Direction): boolean => d === 'so' || d === 'no';
 
 export function persoDe(id: string): Perso {
-  return PERSOS[id] ?? PERSO_GENERIQUE;
+  return Object.hasOwn(PERSOS, id) ? PERSOS[id] : PERSO_GENERIQUE;
 }
 
 export function paletteDe(a: Perso, couleur: string): Record<string, string> {

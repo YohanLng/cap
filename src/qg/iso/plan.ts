@@ -270,7 +270,9 @@ export function genererPlan(def: AgentsData): Plan {
     liste.push(a);
     groupes.set(id, liste);
   }
-  const infos = [...def.poles.map((p) => ({ id: p.id, nom: p.nom, couleur: p.couleur })), { id: 'autres', nom: 'Autres', couleur: COULEUR_NEUTRE }];
+  // Pôle de repli « autres » pour les agents sans pôle connu, sauf si l'équipe en déclare déjà un (sinon il serait traité deux fois).
+  const infos = def.poles.map((p) => ({ id: p.id, nom: p.nom, couleur: p.couleur }));
+  if (!idsPoles.has('autres')) infos.push({ id: 'autres', nom: 'Autres', couleur: COULEUR_NEUTRE });
 
   const sallePole = (info: { id: string; nom: string; couleur: string }): Salle | null => {
     const agents = [...(groupes.get(info.id) ?? [])].sort((a, b) => Number(estDirecteur(b)) - Number(estDirecteur(a)));

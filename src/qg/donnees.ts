@@ -155,7 +155,12 @@ export function grouperParPole(def: AgentsData, agents: AgentVue[]): PoleVue[] {
   const ids = new Set(def.poles.map((p) => p.id));
   const res: PoleVue[] = def.poles.map((p) => ({ ...p, agents: agents.filter((a) => a.pole === p.id) }));
   const autres = agents.filter((a) => !ids.has(a.pole));
-  if (autres.length) res.push({ ...POLE_INCONNU, agents: autres });
+  if (autres.length) {
+    // Un vrai pôle « autres » existe déjà : on y range les orphelins au lieu d'ajouter un second groupe de même id.
+    const existant = res.find((p) => p.id === POLE_INCONNU.id);
+    if (existant) existant.agents = [...existant.agents, ...autres];
+    else res.push({ ...POLE_INCONNU, agents: autres });
+  }
   return res.filter((p) => p.agents.length > 0);
 }
 

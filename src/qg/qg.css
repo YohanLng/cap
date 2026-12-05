@@ -174,7 +174,7 @@
   width: 100%;
   height: 100%;
   display: block;
-  touch-action: none; /* les gestes dans le canvas ne font pas défiler la page */
+  touch-action: pan-y; /* un doigt vertical fait défiler la page ; horizontal et deux doigts : la vue */
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
@@ -187,6 +187,9 @@
   top: 10px;
   display: grid;
   gap: 6px;
+}
+.qg-bureau-toile[data-zoome='oui'] {
+  touch-action: none; /* vue zoomée : un doigt déplace la vue dans tous les sens */
 }
 .qg-bureau-outils button {
   display: grid;
@@ -201,14 +204,14 @@
   cursor: pointer;
   backdrop-filter: blur(6px);
 }
-.qg-bureau-outils button:hover:not(:disabled) {
+.qg-bureau-outils button:hover:not([aria-disabled='true']) {
   background: rgb(123 77 230 / 0.35);
 }
 .qg-bureau-outils button:focus-visible {
   outline: 3px solid #b79dff;
   outline-offset: 2px;
 }
-.qg-bureau-outils button:disabled {
+.qg-bureau-outils button[aria-disabled='true'] {
   opacity: 0.4;
   cursor: default;
 }

@@ -1,7 +1,12 @@
 /**
  * Bureau V2 — vue isométrique pixel art de l'open space (canvas 2D natif).
  * Le plan est généré une fois par composition d'équipe, la simulation une fois par plan ; les données réelles lui sont
- * transmises à chaque actualisation. Caméra : glisser, molette, pincement, boutons. Clic sur un agent : sa fiche.
+ * transmises à chaque actualisation. Caméra : glisser, Ctrl + molette, pincement, boutons. Clic sur un agent : sa fiche.
+ *
+ * Défilement : le canvas ne piège jamais la page. Molette seule = la page défile ; Ctrl/Cmd + molette (ou pincement du pavé
+ * tactile, qui envoie ctrlKey) = zoom. Tactile : `touch-action: pan-y` tant que la vue n'est pas zoomée (un doigt vertical fait
+ * défiler la page, un doigt horizontal ou deux doigts déplacent/zooment la vue) ; une fois zoomée au-delà du zoom de départ,
+ * `touch-action: none` (un doigt déplace la vue dans tous les sens ; la page se fait défiler en touchant hors du plan).
  */
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LocateFixed, Minus, Plus } from 'lucide-react';
@@ -15,6 +20,9 @@ import { creerSimulation } from './simulation';
 
 const SEUIL_GLISSE = 6; // pixels CSS avant qu'un appui devienne un déplacement
 const CIBLE_MINI = 30; // taille minimale (pixels CSS) de la zone sensible d'un agent
+const PAS_SIM = 0.1; // pas fixe de la simulation (secondes) : rendu reproductible quelle que soit la cadence d'affichage
+const PAS_PAR_IMAGE = 5; // plafond de pas simulés par image (au-delà, on abandonne le retard)
+const INTERVALLE_TACTILE = 1000 / 30 - 2; // appareil tactile : 30 images/s au plus (ms)
 
 /** Accès de test : position écran d'un agent, zoom, temps d'une image. */
 export interface DebugBureau {
@@ -35,6 +43,7 @@ function Bureau({ def, agents, choisi, onOpen }: { def: AgentsData; agents: Agen
   const mobile = useMedia(MOBILE);
   const reduit = useMedia(REDUIT);
   const [zoom, setZoom] = useState(0);
+  const [zoomBase, setZoomBase] = useState(0); // zoom de départ (celui du dernier recentrage)
 
   // Plan : une seule génération par contenu d'équipe (pas à chaque actualisation des états).
   const cle = useMemo(() => JSON.stringify([def.poles, def.agents.map((a) => [a.id, a.prenom, a.pole, a.poste])]), [def]);
@@ -61,6 +70,9 @@ function Bureau({ def, agents, choisi, onOpen }: { def: AgentsData; agents: Agen
   onOpenRef.current = onOpen;
   const mobileRef = useRef(mobile);
   mobileRef.current = mobile;
+  // Lu à chaque image : un changement de préférence ne recrée pas la boucle (donc ne recentre pas la vue).
+  const reduitRef = useRef(reduit);
+  reduitRef.current = reduit;
   const actions = useRef({ zoomer: (_niveau: number) => {}, recentrer: () => {}, demander: () => {} });
 
   useEffect(() => {
@@ -70,24 +82,27 @@ function Bureau({ def, agents, choisi, onOpen }: { def: AgentsData; agents: Agen
     const cadre = cadreDuPlan(plan);
     const taille = { l: 0, h: 0, dpr: 1 };
     const style = getComputedStyle(canvas);
-    const opts: OptionsImage = { W: 0, H: 0, dpr: 1, zoom: 1, cx: 0, cy: 0, etats: [], temps: 0, reduit, survol: null, choisi: null, police: style.fontFamily || 'system-ui, sans-serif' };
+    const opts: OptionsImage = { W: 0, H: 0, dpr: 1, zoom: 1, cx: 0, cy: 0, etats: [], temps: 0, reduit: reduitRef.current, survol: null, choisi: null, police: style.fontFamily || 'system-ui, sans-serif' };
     let initialise = false;
     let visibleEcran = true;
     let raf = 0;
     let dernier = 0;
+    let reste = 0; // temps simulé non encore consommé (accumulateur du pas fixe)
+    const tactile = window.matchMedia('(pointer: coarse)').matches;
     let imagesTotal = 0;
     let moyenne = 0;
 
     const publier = () => setZoom(vueRef.current.zoom);
     const recentrer = () => {
       vueRef.current = vueCentree(cadre, zoomInitial(taille.l, taille.h, cadre, mobileRef.current));
+      setZoomBase(vueRef.current.zoom);
       publier();
     };
 
     const dessiner = () => {
       if (taille.l === 0) return;
       const t0 = performance.now();
-      opts.reduit = reduit;
+      opts.reduit = reduitRef.current;
       opts.survol = survolRef.current;
       opts.choisi = choisiRef.current;
       opts.zoom = vueRef.current.zoom;
@@ -101,20 +116,32 @@ function Bureau({ def, agents, choisi, onOpen }: { def: AgentsData; agents: Agen
       imagesTotal++;
     };
 
-    const doitTourner = () => !reduit && visibleEcran && document.visibilityState === 'visible';
+    const doitTourner = () => !reduitRef.current && visibleEcran && document.visibilityState === 'visible';
     const tick = (t: number) => {
       raf = 0;
-      if (!doitTourner()) return;
-      const dt = dernier ? Math.min((t - dernier) / 1000, 0.1) : 0;
+      if (!doitTourner()) {
+        dessiner(); // dernière image avant l'arrêt (mouvement réduit, onglet masqué)
+        return;
+      }
+      if (dernier && t - dernier < INTERVALLE_TACTILE && tactile) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      reste += dernier ? Math.min((t - dernier) / 1000, 0.25) : 0;
       dernier = t;
-      if (dt > 0) sim.avancer(dt);
+      for (let k = 0; k < PAS_PAR_IMAGE && reste >= PAS_SIM; k++) {
+        sim.avancer(PAS_SIM);
+        reste -= PAS_SIM;
+      }
+      if (reste >= PAS_SIM) reste = 0;
       dessiner();
       raf = requestAnimationFrame(tick);
     };
     const demarrer = () => {
       if (raf) return;
       dernier = 0;
-      raf = requestAnimationFrame(doitTourner() ? tick : () => ((raf = 0), dessiner()));
+      reste = 0;
+      raf = requestAnimationFrame(tick);
     };
     /** Demande une image : relance la boucle, ou dessine une fois si elle est à l'arrêt (mouvement réduit, onglet masqué). */
     const demander = () => {
@@ -145,6 +172,19 @@ function Bureau({ def, agents, choisi, onOpen }: { def: AgentsData; agents: Agen
     const ro = new ResizeObserver(redimensionner);
     ro.observe(cadreEl);
     redimensionner();
+    // Changement de densité de pixels sans changement de taille (déplacement vers un autre écran, zoom du navigateur) :
+    // la requête « resolution » cesse de correspondre, on réécoute la nouvelle valeur.
+    let mqDpr: MediaQueryList | null = null;
+    const surDpr = () => {
+      redimensionner();
+      ecouterDpr();
+    };
+    const ecouterDpr = () => {
+      mqDpr?.removeEventListener('change', surDpr);
+      mqDpr = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+      mqDpr.addEventListener('change', surDpr);
+    };
+    ecouterDpr();
 
     const io = new IntersectionObserver((es) => {
       visibleEcran = es[es.length - 1]?.isIntersecting ?? true;
@@ -259,12 +299,14 @@ function Bureau({ def, agents, choisi, onOpen }: { def: AgentsData; agents: Agen
       }
     };
 
-    // Molette : un cran = un palier. Les petits deltas (pavé tactile, pincement) s'additionnent ; une pause entre deux paliers
-    // évite d'enchaîner ×1 → ×6 d'un seul geste.
+    // Molette : sans Ctrl/Cmd, on ne fait rien (la page défile normalement). Avec Ctrl/Cmd (ou pincement du pavé tactile,
+    // qui envoie ctrlKey) : un cran = un palier. Les petits deltas s'additionnent ; une pause entre deux paliers évite
+    // d'enchaîner ×1 → ×6 d'un seul geste.
     let cumul = 0;
     let dernierEvt = 0;
     let dernierPalier = 0;
     const surMolette = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       const unite = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1;
       const maintenant = performance.now();
@@ -311,6 +353,7 @@ function Bureau({ def, agents, choisi, onOpen }: { def: AgentsData; agents: Agen
       ro.disconnect();
       io.disconnect();
       document.removeEventListener('visibilitychange', surVisibilite);
+      mqDpr?.removeEventListener('change', surDpr);
       canvas.removeEventListener('pointerdown', surAppui);
       canvas.removeEventListener('pointermove', surMouvement);
       canvas.removeEventListener('pointerup', surRelache);
@@ -319,7 +362,7 @@ function Bureau({ def, agents, choisi, onOpen }: { def: AgentsData; agents: Agen
       canvas.removeEventListener('wheel', surMolette);
       delete window.__qgBureau;
     };
-  }, [plan, sim, scene, reduit]);
+  }, [plan, sim, scene]);
 
   // Chaque actualisation des données : la simulation décide des déplacements. Mouvement réduit : placement immédiat.
   useEffect(() => {
@@ -330,22 +373,30 @@ function Bureau({ def, agents, choisi, onOpen }: { def: AgentsData; agents: Agen
     }
   }, [sim, agents, reduit]);
 
+  // Préférence de mouvement : relance (ou arrête) la boucle sans toucher à la vue.
+  useEffect(() => actions.current.demander(), [reduit]);
+
   // Changement de sélection : redessiner (utile quand la boucle est à l'arrêt).
   useEffect(() => actions.current.demander(), [choisi]);
 
-  const resume = useMemo(() => resumeBureau(agents), [agents]);
-  const monter = useCallback(() => actions.current.zoomer(vueRef.current.zoom + 1), []);
-  const descendre = useCallback(() => actions.current.zoomer(vueRef.current.zoom - 1), []);
+  const resume = useMemo(() => `${resumeBureau(agents)} La « Vue liste » donne le détail des agents.`, [agents]);
+  // Boutons en aria-disabled (et non disabled) : ils gardent le focus clavier quand le zoom atteint sa limite ; les gardes sont ici.
+  const monter = useCallback(() => {
+    if (vueRef.current.zoom < ZOOM_MAX) actions.current.zoomer(vueRef.current.zoom + 1);
+  }, []);
+  const descendre = useCallback(() => {
+    if (vueRef.current.zoom > ZOOM_MIN) actions.current.zoomer(vueRef.current.zoom - 1);
+  }, []);
   const recentrer = useCallback(() => actions.current.recentrer(), []);
 
   return (
     <div className="qg-bureau" ref={cadreRef}>
-      <canvas ref={canvasRef} className="qg-bureau-toile" role="img" aria-label={resume} data-zoom={zoom} />
+      <canvas ref={canvasRef} className="qg-bureau-toile" role="img" aria-label={resume} data-zoom={zoom} data-zoome={zoom > zoomBase ? 'oui' : 'non'} />
       <div className="qg-bureau-outils" role="group" aria-label="Caméra du bureau">
-        <button type="button" onClick={monter} disabled={zoom >= ZOOM_MAX} aria-label="Zoom avant" title="Zoom avant">
+        <button type="button" onClick={monter} aria-disabled={zoom >= ZOOM_MAX} aria-label="Zoom avant" title="Zoom avant">
           <Plus aria-hidden="true" />
         </button>
-        <button type="button" onClick={descendre} disabled={zoom <= ZOOM_MIN} aria-label="Zoom arrière" title="Zoom arrière">
+        <button type="button" onClick={descendre} aria-disabled={zoom <= ZOOM_MIN} aria-label="Zoom arrière" title="Zoom arrière">
           <Minus aria-hidden="true" />
         </button>
         <button type="button" onClick={recentrer} aria-label="Recentrer" title="Recentrer">

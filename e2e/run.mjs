@@ -509,15 +509,20 @@ for (const profile of [PROFILES[0], PROFILES[1]]) {
     assert(z0 >= 1 && z0 <= (mobile ? 2 : 4), `zoom de départ ×${z0}`);
     const plus = page.getByRole('button', { name: 'Zoom avant' });
     const moins = page.getByRole('button', { name: 'Zoom arrière' });
+    // aria-disabled (et non disabled) : le bouton garde le focus à la limite du zoom.
+    const actif = async (b) => (await b.getAttribute('aria-disabled')) !== 'true';
     await plus.click();
     assert((await zoom()) === z0 + 1, `« + » : ×${await zoom()} (attendu ×${z0 + 1})`);
-    for (let i = 0; i < 8; i++) if (await plus.isEnabled()) await plus.click();
+    for (let i = 0; i < 8; i++) if (await actif(plus)) await plus.click();
     assert((await zoom()) === 6, `zoom maximal ×${await zoom()}`);
-    assert(!(await plus.isEnabled()), '« + » actif à ×6');
+    assert(!(await actif(plus)), '« + » actif à ×6');
+    await plus.focus();
+    await plus.click({ force: true }); // Playwright traite aria-disabled comme désactivé : on force le clic
+    assert(await plus.evaluate((b) => b === document.activeElement), '« + » perd le focus à ×6');
     await moins.click();
     assert((await zoom()) === 5, '« − » sans effet');
-    for (let i = 0; i < 8; i++) if (await moins.isEnabled()) await moins.click();
-    assert((await zoom()) === 1 && !(await moins.isEnabled()), 'zoom minimal ×1');
+    for (let i = 0; i < 8; i++) if (await actif(moins)) await moins.click();
+    assert((await zoom()) === 1 && !(await actif(moins)), 'zoom minimal ×1');
     await page.getByRole('button', { name: 'Recentrer' }).click();
     assert((await zoom()) === z0, `recentrer : ×${await zoom()} (attendu ×${z0})`);
     await context.close();
@@ -534,12 +539,20 @@ await check('[qg plan] molette (zoom sur le pointeur) et glisser (déplacement s
   const zoom = async () => Number(await canvasQG(page).getAttribute('data-zoom'));
   const z0 = await zoom();
   await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+  // Sans Ctrl : la molette ne zoome pas (elle fait défiler la page, voir le test dédié).
   await page.mouse.wheel(0, -120);
   await page.waitForTimeout(200);
-  assert((await zoom()) === z0 + 1, `molette : ×${await zoom()} (attendu ×${z0 + 1})`);
-  await page.mouse.wheel(0, 120);
+  assert((await zoom()) === z0, `molette seule : ×${await zoom()} (attendu ×${z0}, inchangé)`);
+  // Avec Ctrl (ou pincement du pavé tactile, qui envoie ctrlKey) : un palier par cran.
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0, -120);
   await page.waitForTimeout(200);
-  assert((await zoom()) === z0, 'molette vers le bas sans effet');
+  assert((await zoom()) === z0 + 1, `Ctrl + molette : ×${await zoom()} (attendu ×${z0 + 1})`);
+  await page.waitForTimeout(300);
+  await page.mouse.wheel(0, 120);
+  await page.keyboard.up('Control');
+  await page.waitForTimeout(200);
+  assert((await zoom()) === z0, 'Ctrl + molette vers le bas sans effet');
   // glisser : le contenu change, aucune fiche
   await page.getByRole('button', { name: 'Zoom avant' }).click();
   await page.waitForTimeout(100);
@@ -551,6 +564,25 @@ await check('[qg plan] molette (zoom sur le pointeur) et glisser (déplacement s
   await page.waitForTimeout(150);
   assert((await empreinteCanvas(page)) !== avant, 'le glisser ne déplace pas la vue');
   assert((await page.getByRole('dialog').count()) === 0, 'un glisser a ouvert une fiche');
+  await context.close();
+});
+
+await check('[qg plan] la molette sans Ctrl fait défiler la page (le canvas ne piège pas le défilement)', async () => {
+  const { context, page } = await newPage({ ctx: { viewport: { width: 1280, height: 500 }, deviceScaleFactor: 1, colorScheme: 'dark' } });
+  await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
+  await page.goto(SITE + 'qg');
+  await canvasQG(page).waitFor({ timeout: 5000 });
+  await page.waitForTimeout(400);
+  assert((await page.evaluate(() => document.documentElement.scrollHeight)) > 500 + 200, 'page trop courte pour tester le défilement');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const r = await canvasQG(page).boundingBox();
+  const zoom = async () => Number(await canvasQG(page).getAttribute('data-zoom'));
+  const z0 = await zoom();
+  await page.mouse.move(r.x + r.width / 2, Math.min(r.y + r.height / 2, 300));
+  await page.mouse.wheel(0, 300);
+  await page.waitForTimeout(400);
+  assert((await page.evaluate(() => window.scrollY)) > 100, 'la molette sur le canvas ne fait pas défiler la page');
+  assert((await zoom()) === z0, 'la molette seule a changé le zoom');
   await context.close();
 });
 
@@ -642,6 +674,33 @@ await check('[qg plan] vue liste : bascule, mémorisation, liste complète au cl
   await context.close();
 });
 
+await check('[qg plan] bascule plan → liste → plan ×3 : aucune erreur, pas de fuite de la boucle de rendu', async () => {
+  const { context, page } = await newPage(PROFILES[0]);
+  await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
+  await page.goto(SITE + 'qg');
+  await canvasQG(page).waitFor({ timeout: 5000 });
+  for (let i = 0; i < 3; i++) {
+    await page.getByRole('button', { name: 'Vue liste' }).click();
+    await page.locator('.qg-agent').first().waitFor({ timeout: 3000 });
+    assert((await canvasQG(page).count()) === 0, `tour ${i + 1} : canvas encore affiché en vue liste`);
+    assert(await page.evaluate(() => window.__qgBureau === undefined), `tour ${i + 1} : window.__qgBureau présent en vue liste`);
+    await page.getByRole('button', { name: 'Vue plan' }).click();
+    await canvasQG(page).waitFor({ timeout: 3000 });
+    await page.waitForFunction(() => window.__qgBureau && window.__qgBureau.images() > 2, null, { timeout: 3000 });
+  }
+  // On garde une référence au dernier bureau : son compteur d'images doit s'arrêter une fois la vue liste affichée.
+  await page.evaluate(() => (window.__ancienBureau = window.__qgBureau));
+  await page.getByRole('button', { name: 'Vue liste' }).click();
+  await page.locator('.qg-agent').first().waitFor({ timeout: 3000 });
+  assert(await page.evaluate(() => window.__qgBureau === undefined), 'window.__qgBureau présent après la dernière bascule');
+  const n0 = await page.evaluate(() => window.__ancienBureau.images());
+  await page.waitForTimeout(800);
+  const n1 = await page.evaluate(() => window.__ancienBureau.images());
+  assert(n1 === n0, `le compteur d'images grandit en vue liste (${n0} → ${n1}) : boucle de rendu non arrêtée`);
+  assert(page.errors.length === 0, `erreurs de page : ${page.errors.join(' | ')}`);
+  await context.close();
+});
+
 await check('[qg plan] aucun défilement horizontal à 390 px, page défilable autour du canvas', async () => {
   const { context, page } = await newPage({ ctx: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'light' } });
   await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
@@ -652,7 +711,12 @@ await check('[qg plan] aucun défilement horizontal à 390 px, page défilable a
   await noOverflow(page, 'QG plan 390');
   const l = await page.evaluate(() => document.querySelector('.qg-bureau').getBoundingClientRect().width);
   assert(l <= 390, `cadre du plan plus large que l'écran (${l}px)`);
-  assert((await canvasQG(page).evaluate((c) => getComputedStyle(c).touchAction)) === 'none', 'touch-action ≠ none sur le canvas');
+  const ta = () => canvasQG(page).evaluate((c) => getComputedStyle(c).touchAction);
+  assert((await ta()) === 'pan-y', `touch-action « ${await ta()} » à la vue de départ (attendu pan-y : un doigt vertical fait défiler la page)`);
+  await page.getByRole('button', { name: 'Zoom avant' }).click();
+  assert((await ta()) === 'none', `touch-action « ${await ta()} » une fois zoomé (attendu none : un doigt déplace la vue)`);
+  await page.getByRole('button', { name: 'Recentrer' }).click();
+  assert((await ta()) === 'pan-y', 'touch-action ≠ pan-y après recentrage');
   assert((await page.evaluate(() => document.documentElement.scrollHeight)) > 844, 'page non défilable');
   await context.close();
 });

@@ -48,7 +48,7 @@ function astar(plan: Plan, depart: number, but: number): readonly Pt[] | null {
   const g = new Float64Array(n).fill(Infinity);
   const parent = new Int32Array(n).fill(-1);
   const clos = new Uint8Array(n);
-  // Tas binaire (priorité = f = g + h, à égalité on préfère le g le plus grand).
+  // Tas binaire (priorité = f = g + h ; à égalité, l'ordre du tas décide, sans départage particulier).
   const tas: number[] = [];
   const prio = new Float64Array(n);
   const monter = (i: number) => {
