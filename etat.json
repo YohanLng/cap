@@ -8,14 +8,14 @@
   "yohan": {
    "statut": "attente",
    "tache": "Bureau V2 et refonte de Cap",
-   "depuis": "2026-12-05T11:41:25+00:00",
+   "depuis": "2026-12-05T11:42:59+00:00",
    "missions_terminees": 0
   },
   "leo": {
-   "statut": "travail",
-   "tache": "Corrections relecture refonte",
-   "depuis": "2026-12-05T11:41:24+00:00",
-   "missions_terminees": 2
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-05T11:42:53+00:00",
+   "missions_terminees": 3
   },
   "lou": {
    "statut": "pause",
@@ -55,6 +55,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T11:42:53+00:00",
+   "agent": "leo",
+   "texte": "termine : Corrections relecture refonte"
+  },
   {
    "quand": "2026-12-05T11:41:24+00:00",
    "agent": "leo",
@@ -206,6 +211,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T11:41:27+00:00",
+ "mis_a_jour": "2026-12-05T11:43:00+00:00",
  "en_attente": {}
 }
