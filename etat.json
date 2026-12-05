@@ -6,9 +6,9 @@
  },
  "agents": {
   "yohan": {
-   "statut": "travail",
+   "statut": "attente",
    "tache": "Bureau V2 et refonte de Cap",
-   "depuis": "2026-12-05T11:08:13+00:00",
+   "depuis": "2026-12-05T11:09:27+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -18,9 +18,9 @@
    "missions_terminees": 1
   },
   "lou": {
-   "statut": "pause",
-   "tache": null,
-   "depuis": "2026-12-05T04:13:52+00:00",
+   "statut": "travail",
+   "tache": "Sprites isométriques du bureau V2",
+   "depuis": "2026-12-05T11:09:19+00:00",
    "missions_terminees": 1
   },
   "basile": {
@@ -34,9 +34,36 @@
    "tache": null,
    "depuis": "2026-12-05T04:13:52+00:00",
    "missions_terminees": 1
+  },
+  "oscar": {
+   "statut": "travail",
+   "tache": "Direction artistique de Cap",
+   "depuis": "2026-12-05T11:09:19+00:00",
+   "missions_terminees": 0
+  },
+  "sacha": {
+   "statut": "travail",
+   "tache": "Plan et simulation du bureau V2",
+   "depuis": "2026-12-05T11:09:19+00:00",
+   "missions_terminees": 0
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T11:09:19+00:00",
+   "agent": "lou",
+   "texte": "commence : Sprites isométriques du bureau V2"
+  },
+  {
+   "quand": "2026-12-05T11:09:19+00:00",
+   "agent": "sacha",
+   "texte": "commence : Plan et simulation du bureau V2"
+  },
+  {
+   "quand": "2026-12-05T11:09:19+00:00",
+   "agent": "oscar",
+   "texte": "commence : Direction artistique de Cap"
+  },
   {
    "quand": "2026-12-05T11:08:13+00:00",
    "agent": "yohan",
@@ -103,9 +130,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T11:08:51+00:00",
- "en_attente": {
-  "oscar": "Direction artistique de Cap",
-  "lou": "Sprites isométriques du bureau V2"
- }
+ "mis_a_jour": "2026-12-05T11:09:28+00:00",
+ "en_attente": {}
 }
