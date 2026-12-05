@@ -1,11 +1,14 @@
 {
  "version": 1,
- "mission": null,
+ "mission": {
+  "titre": "Bureau V1",
+  "debut": "2026-12-05T03:35:49+00:00"
+ },
  "agents": {
   "yohan": {
    "statut": "travail",
-   "tache": "Discute avec toi",
-   "depuis": "2026-12-05T03:35:35+00:00",
+   "tache": "Bureau V1",
+   "depuis": "2026-12-05T03:35:49+00:00",
    "missions_terminees": 0
   },
   "general-purpose": {
@@ -17,6 +20,11 @@
  },
  "activite": [
   {
+   "quand": "2026-12-05T03:35:49+00:00",
+   "agent": "yohan",
+   "texte": "lance la mission : Bureau V1"
+  },
+  {
    "quand": "2026-12-05T03:33:35+00:00",
    "agent": "general-purpose",
    "texte": "termine : sa tâche"
@@ -27,5 +35,5 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T03:35:35+00:00"
+ "mis_a_jour": "2026-12-05T03:35:49+00:00"
 }
