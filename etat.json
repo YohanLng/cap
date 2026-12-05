@@ -36,9 +36,9 @@
    "missions_terminees": 1
   },
   "oscar": {
-   "statut": "pause",
-   "tache": null,
-   "depuis": "2026-12-05T11:12:16+00:00",
+   "statut": "accord",
+   "tache": "Choix de la piste visuelle",
+   "depuis": "2026-12-05T11:22:10+00:00",
    "missions_terminees": 1
   },
   "sacha": {
@@ -55,6 +55,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T11:22:10+00:00",
+   "agent": "oscar",
+   "texte": "attend ton accord : Choix de la piste visuelle"
+  },
   {
    "quand": "2026-12-05T11:21:50+00:00",
    "agent": "jade",
@@ -156,6 +161,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T11:21:50+00:00",
+ "mis_a_jour": "2026-12-05T11:22:10+00:00",
  "en_attente": {}
 }
