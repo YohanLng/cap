@@ -1,42 +1,44 @@
 {
  "version": 1,
- "mission": {
-  "titre": "Bureau V1",
-  "debut": "2026-12-05T03:35:49+00:00"
- },
+ "mission": null,
  "agents": {
   "yohan": {
-   "statut": "travail",
-   "tache": "Bureau V1",
-   "depuis": "2026-12-05T04:13:36+00:00",
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-05T04:13:52+00:00",
    "missions_terminees": 0
   },
   "leo": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T03:41:05+00:00",
+   "depuis": "2026-12-05T04:13:52+00:00",
    "missions_terminees": 1
   },
   "lou": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T03:46:46+00:00",
+   "depuis": "2026-12-05T04:13:52+00:00",
    "missions_terminees": 1
   },
   "basile": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T03:52:04+00:00",
+   "depuis": "2026-12-05T04:13:52+00:00",
    "missions_terminees": 1
   },
   "nora": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T03:54:30+00:00",
+   "depuis": "2026-12-05T04:13:52+00:00",
    "missions_terminees": 1
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T04:13:52+00:00",
+   "agent": "yohan",
+   "texte": "mission terminée : Bureau V1"
+  },
   {
    "quand": "2026-12-05T03:56:34+00:00",
    "agent": "yohan",
@@ -93,6 +95,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T04:13:36+00:00",
+ "mis_a_jour": "2026-12-05T04:13:52+00:00",
  "en_attente": {}
 }
