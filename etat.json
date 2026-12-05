@@ -56,6 +56,8 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T03:46:46+00:00",
- "en_attente": {}
+ "mis_a_jour": "2026-12-05T03:47:38+00:00",
+ "en_attente": {
+  "nora": "Tests de l'onglet QG"
+ }
 }
