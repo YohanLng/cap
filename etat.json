@@ -6,9 +6,9 @@
  },
  "agents": {
   "yohan": {
-   "statut": "attente",
+   "statut": "travail",
    "tache": "Bureau V1",
-   "depuis": "2026-12-05T03:37:21+00:00",
+   "depuis": "2026-12-05T03:41:05+00:00",
    "missions_terminees": 0
   },
   "general-purpose": {
@@ -18,10 +18,10 @@
    "missions_terminees": 2
   },
   "leo": {
-   "statut": "travail",
-   "tache": "Onglet QG de Cap",
-   "depuis": "2026-12-05T03:37:11+00:00",
-   "missions_terminees": 0
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-05T03:41:05+00:00",
+   "missions_terminees": 1
   },
   "lou": {
    "statut": "travail",
@@ -31,6 +31,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T03:41:05+00:00",
+   "agent": "leo",
+   "texte": "termine : Onglet QG de Cap"
+  },
   {
    "quand": "2026-12-05T03:37:22+00:00",
    "agent": "general-purpose",
@@ -62,6 +67,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T03:37:22+00:00",
+ "mis_a_jour": "2026-12-05T03:41:05+00:00",
  "en_attente": {}
 }
