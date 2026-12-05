@@ -5,7 +5,7 @@
   "yohan": {
    "statut": "attente",
    "tache": null,
-   "depuis": "2026-12-05T12:31:34+00:00",
+   "depuis": "2026-12-05T13:01:11+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -53,11 +53,21 @@
   "archie": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T12:31:28+00:00",
-   "missions_terminees": 1
+   "depuis": "2026-12-05T13:01:04+00:00",
+   "missions_terminees": 2
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T13:01:04+00:00",
+   "agent": "archie",
+   "texte": "termine : sa tâche"
+  },
+  {
+   "quand": "2026-12-05T13:01:01+00:00",
+   "agent": "archie",
+   "texte": "commence : une tâche"
+  },
   {
    "quand": "2026-12-05T12:31:28+00:00",
    "agent": "yohan",
@@ -274,6 +284,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T12:31:35+00:00",
+ "mis_a_jour": "2026-12-05T13:01:11+00:00",
  "en_attente": {}
 }
