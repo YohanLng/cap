@@ -70,7 +70,7 @@ export default function QG() {
         </div>
       </header>
 
-      <section className="qg-bandeau panel panel-glass" aria-label="Situation du QG">
+      <section className="qg-bandeau panel" aria-label="Situation du QG">
         <div className="qg-mission">
           <Building2 aria-hidden="true" />
           <div>

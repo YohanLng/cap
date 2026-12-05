@@ -1,4 +1,6 @@
-/* QG — bureau pixel art. Les jetons de Cap s'appliquent ; seul l'open space a son ambiance. */
+/* QG — bureau pixel art. Les jetons de Cap s'appliquent ; seul l'open space a son ambiance :
+   une « fenêtre » toujours sombre (clair comme sombre), sol en damier violacé, liserés de pôle
+   sans fond teinté, lumière froide bleu-violet. */
 
 .qg .btn svg.qg-tourne {
   animation: qg-spin 0.9s linear infinite;
@@ -15,7 +17,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s-3) var(--s-6);
-  padding: var(--s-4) var(--s-5);
+  --panel-pad: var(--s-4);
   margin-bottom: var(--s-4);
 }
 .qg-mission {
@@ -37,32 +39,51 @@
 }
 .qg-mission strong {
   font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 .qg-etiquette {
   font-size: var(--fs-xs);
-  font-weight: 650;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--ink-3);
 }
+/* Compteurs : trois cases séparées par des filets, le chiffre au-dessus du libellé */
 .qg-compteurs {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2) var(--s-4);
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: var(--fs-sm);
-  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  overflow: hidden;
 }
 .qg-compteurs li {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
   align-items: center;
-  gap: 6px;
+  column-gap: 6px;
+  flex: 1 1 auto;
+  padding: 6px 14px;
+  text-align: left;
+  line-height: 1.3;
+}
+.qg-compteurs li + li {
+  border-left: 1px solid var(--line);
 }
 .qg-compteurs strong {
-  font-size: var(--fs-lg);
+  grid-column: 1 / -1;
+  grid-row: 1;
+  text-align: center;
+  font-size: var(--fs-xl);
+  font-weight: 650;
+  line-height: 1.2;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -93,6 +114,10 @@
   border-radius: 50%;
   flex: none;
   background: var(--ink-3);
+}
+.qg-compteurs .qg-dot {
+  grid-column: 1;
+  grid-row: 2;
 }
 .st-travail .qg-dot {
   background: var(--positive);
@@ -137,7 +162,6 @@
   }
 }
 
-/* Vue plan isométrique : cadre toujours sombre (une « fenêtre » sur le QG), clair ou sombre */
 .qg-principal {
   display: grid;
   gap: var(--s-3);
@@ -147,25 +171,28 @@
   display: flex;
   justify-content: flex-end;
 }
+
+/* Vue plan isométrique : « fenêtre » sombre en toutes circonstances (Obsidienne), clair ou sombre.
+   Filet 1 px, rayon 8, aucune ombre ; les jetons sont ceux de la fenêtre sombre de l'open space. */
 .qg-bureau {
-  --b-fond: #0a0a0f;
+  --b-fond: #07070b;
   --b-bord: #2a2a38;
-  --b-encre: #ecebf5;
+  --b-encre: #ededf3;
   --b-accent: #7b4de6;
+  --focus: #b79dff;
   position: relative;
   height: clamp(400px, 66dvh, 820px);
   min-width: 0;
   overflow: hidden;
   background: var(--b-fond);
   border: 1px solid var(--b-bord);
-  border-radius: var(--r-md, 14px);
-  box-shadow: 0 10px 30px -14px rgb(5 5 10 / 0.6);
+  border-radius: var(--r-md);
+  color-scheme: dark;
   color: var(--b-encre);
 }
 @media (max-width: 759px) {
   .qg-bureau {
     height: clamp(340px, 60dvh, 640px);
-    border-radius: var(--r-sm, 10px);
   }
 }
 .qg-bureau-toile {
@@ -181,6 +208,9 @@
   -webkit-tap-highlight-color: transparent;
   image-rendering: pixelated;
 }
+.qg-bureau-toile[data-zoome='oui'] {
+  touch-action: none; /* vue zoomée : un doigt déplace la vue dans tous les sens */
+}
 .qg-bureau-outils {
   position: absolute;
   right: 10px;
@@ -188,58 +218,78 @@
   display: grid;
   gap: 6px;
 }
-.qg-bureau-toile[data-zoome='oui'] {
-  touch-action: none; /* vue zoomée : un doigt déplace la vue dans tous les sens */
-}
+/* Boutons de la caméra : comme .icon-btn (1 px, rayon 8), cible 36 px sur PC et 44 px sur téléphone, aplat violet au survol. */
 .qg-bureau-outils button {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0;
-  border: 1px solid rgb(183 157 255 / 0.3);
-  border-radius: 10px;
-  background: rgb(10 10 15 / 0.82);
+  border: 1px solid var(--b-bord);
+  border-radius: var(--r-md);
+  background: var(--b-fond);
   color: var(--b-encre);
   cursor: pointer;
-  backdrop-filter: blur(6px);
+  transition:
+    background-color var(--dur-tap) var(--ease-out),
+    border-color var(--dur-tap) var(--ease-out);
+}
+@media (max-width: 759px) {
+  .qg-bureau-outils button {
+    width: var(--touch);
+    height: var(--touch);
+  }
 }
 .qg-bureau-outils button:hover:not([aria-disabled='true']) {
-  background: rgb(123 77 230 / 0.35);
-}
-.qg-bureau-outils button:focus-visible {
-  outline: 3px solid #b79dff;
-  outline-offset: 2px;
+  background: var(--b-accent);
+  border-color: var(--b-accent);
+  color: #fff;
 }
 .qg-bureau-outils button[aria-disabled='true'] {
-  opacity: 0.4;
+  color: #8c8ca2;
+  border-color: #1f1f2b;
   cursor: default;
 }
 .qg-bureau-outils svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 .qg-bureau-zoom {
   position: absolute;
   left: 10px;
   top: 10px;
   padding: 3px 8px;
-  border-radius: 8px;
-  background: rgb(10 10 15 / 0.82);
-  border: 1px solid rgb(183 157 255 / 0.25);
+  border-radius: var(--r-md);
+  background: var(--b-fond);
+  border: 1px solid var(--b-bord);
+  color: #b0b0c2;
   font-size: var(--fs-xs);
-  font-weight: 650;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
 
-/* Open space (vue liste) */
+/* Open space (vue liste) : fenêtre sombre en toutes circonstances */
 .qg-space {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-3);
   min-width: 0;
   --gap: 8px;
+  padding: var(--s-3);
+  border: 1px solid #2a2a38;
+  border-radius: var(--r-md);
+  background: #07070b;
+  color-scheme: dark;
+  color: #ededf3;
+  --ink: #ededf3;
+  --ink-2: #b0b0c2;
+  --ink-3: #8c8ca2;
+  --bg: #07070b;
+  --positive: #5fd09a;
+  --negative: #f27d6a;
+  --now: #f0a352;
+  --focus: #b79dff;
 }
 .qg-zone {
   --pc: #6c757d;
@@ -248,21 +298,22 @@
   max-width: 100%;
   min-width: min(100%, 148px);
   padding: var(--s-3);
-  border-radius: var(--r-sm);
-  border: 2px solid color-mix(in srgb, var(--pc) 55%, var(--surface));
-  /* Sol en damier discret, teinté de la couleur du pôle */
-  background-color: color-mix(in srgb, var(--pc) 13%, var(--surface));
-  background-image: conic-gradient(rgb(127 127 127 / 0.07) 25%, transparent 0 50%, rgb(127 127 127 / 0.07) 0 75%, transparent 0);
-  background-size: 32px 32px;
+  border-radius: var(--r-xs);
+  /* Liseré de 2 px de la couleur du pôle (saturation réduite), sans fond teinté */
+  border: 2px solid color-mix(in srgb, var(--pc) 70%, #6b6b7a);
+  /* Sol en damier violacé, cases de 8 px */
+  background-color: #14141c;
+  background-image: conic-gradient(#1a1a24 25%, transparent 0 50%, #1a1a24 0 75%, transparent 0);
+  background-size: 16px 16px;
   image-rendering: pixelated;
 }
 .qg-zone-titre {
   margin: 0 0 var(--s-2);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--ink-3);
 }
 .qg-zone-titre::before {
   content: '';
@@ -270,7 +321,7 @@
   width: 8px;
   height: 8px;
   margin-right: 6px;
-  background: var(--pc);
+  background: color-mix(in srgb, var(--pc) 70%, #6b6b7a);
 }
 .qg-zone-agents {
   display: flex;
@@ -291,14 +342,14 @@
   -webkit-tap-highlight-color: transparent;
 }
 .qg-agent:hover {
-  background: rgb(127 127 127 / 0.12);
+  background: #1e1e28;
 }
 .qg-agent:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 .qg-agent.st-accord {
-  background: color-mix(in srgb, var(--negative) 14%, transparent);
+  background: color-mix(in srgb, var(--negative) 14%, #14141c);
   box-shadow: 0 0 0 2px var(--negative);
   animation: qg-pouls 1.6s ease-in-out infinite;
 }
@@ -307,7 +358,7 @@
 }
 @keyframes qg-pouls {
   50% {
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--negative) 45%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--negative) 45%, #14141c);
   }
 }
 .qg-scene {
@@ -328,6 +379,10 @@
   position: absolute;
   left: 0;
   bottom: 0;
+}
+/* Lumière froide : halo violet de l'écran quand l'agent travaille */
+.st-travail .qg-poste {
+  filter: drop-shadow(0 0 5px rgb(123 77 230 / 0.6));
 }
 .qg-bulle {
   position: absolute;
@@ -356,7 +411,10 @@
 
 /* Fil d'activité */
 .qg-aside .panel-title {
-  margin-bottom: var(--s-3);
+  margin: calc(-1 * var(--panel-pad)) calc(-1 * var(--panel-pad)) var(--s-3);
+  padding: 6px var(--panel-pad);
+  min-height: 46px;
+  border-bottom: 1px solid var(--line);
 }
 .qg-fil {
   list-style: none;
@@ -371,6 +429,10 @@
   gap: var(--s-3);
   font-size: var(--fs-sm);
   line-height: 1.35;
+}
+.qg-fil li + li {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
 }
 .qg-fil time {
   color: var(--ink-3);
@@ -388,11 +450,11 @@
   display: grid;
   place-items: center;
   padding: var(--s-5);
-  border-radius: var(--r-md);
-  border: 2px solid color-mix(in srgb, var(--pc) 55%, var(--surface));
-  background-color: color-mix(in srgb, var(--pc) 13%, var(--surface));
-  background-image: conic-gradient(rgb(127 127 127 / 0.07) 25%, transparent 0 50%, rgb(127 127 127 / 0.07) 0 75%, transparent 0);
-  background-size: 32px 32px;
+  border-radius: var(--r-xs);
+  border: 2px solid color-mix(in srgb, var(--pc) 70%, #6b6b7a);
+  background-color: #14141c;
+  background-image: conic-gradient(#1a1a24 25%, transparent 0 50%, #1a1a24 0 75%, transparent 0);
+  background-size: 16px 16px;
 }
 .qg-portrait svg {
   image-rendering: pixelated;
@@ -419,8 +481,9 @@
   display: grid;
   gap: 4px;
   padding: var(--s-3) var(--s-4);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   background: var(--surface-2);
+  border: 1px solid var(--line);
 }
 .qg-statut {
   display: inline-flex;
@@ -434,7 +497,7 @@
 .qg-h3 {
   margin: 0 0 var(--s-2);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -449,7 +512,8 @@
 }
 .qg-tags .chip {
   height: auto;
-  min-height: 24px;
+  min-height: 22px;
   padding: 3px 10px;
   white-space: normal;
+  border: 1px solid var(--line);
 }

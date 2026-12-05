@@ -116,7 +116,7 @@ export default function Today() {
             </Banner>
           )}
 
-          <section className="panel panel-glass hero" aria-labelledby="next-title">
+          <section className="panel hero" aria-labelledby="next-title">
             <div className="hero-next">
               <h2 id="next-title" className="hero-kicker">
                 <Clock3 aria-hidden="true" /> Prochain rendez-vous

@@ -110,7 +110,7 @@ export default function Budget() {
             <PanelHead id="sum-title" icon={Wallet} title="Reste à vivre estimé" />
             <p className={`summary-amount num${s.leftCents < 0 ? ' negative' : ''}`}>{formatEuros(s.leftCents)}</p>
             <dl className="formula" aria-label="Calcul du reste à vivre">
-              <div className="f-row confirmed">
+              <div className="f-row">
                 <dt>Revenus encaissés</dt>
                 <dd className="num">+ {formatEuros(s.receivedCents)}</dd>
               </div>
@@ -118,7 +118,7 @@ export default function Budget() {
                 <dt>Revenus à encaisser</dt>
                 <dd className="num">+ {formatEuros(s.expectedIncomeCents)}</dd>
               </div>
-              <div className="f-row confirmed">
+              <div className="f-row">
                 <dt>Dépenses payées</dt>
                 <dd className="num">− {formatEuros(s.paidCents)}</dd>
               </div>
@@ -129,7 +129,7 @@ export default function Budget() {
                 </dt>
                 <dd className="num">− {formatEuros(s.upcomingCents)}</dd>
               </div>
-              <div className="f-row confirmed">
+              <div className="f-row">
                 <dt>Versements d’épargne</dt>
                 <dd className="num">− {formatEuros(s.savingsCents)}</dd>
               </div>

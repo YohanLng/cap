@@ -1,65 +1,77 @@
 /*
  * Cap — jetons de design.
- * Palette « brume de sauge » : neutres légèrement verts et chauds, encre bleue en accent,
- * ambre réservé à l'instant présent (ligne « maintenant », prochain rendez-vous).
+ * Direction « Obsidienne » : neutres légèrement violacés (jamais verts), vrai noir en sombre,
+ * clair teinté (jamais blanc), accent violet. Ambre réservé à l'instant présent.
  */
 :root {
   color-scheme: light;
 
-  /* Couleurs — thème clair */
-  --bg: #eceee9;
-  --bg-tint: #e4e8e2;
-  --surface: #ffffff;
-  --surface-2: #f5f6f3;
-  --surface-3: #eceee9;
-  --ink: #17201c;
-  --ink-2: #47524c;
-  --ink-3: #66716b;
-  --line: rgb(23 32 28 / 0.1);
-  --line-strong: rgb(23 32 28 / 0.18);
+  /* Fonds : 4 niveaux. Le clair n'est jamais blanc. */
+  --bg: #e9e9ee;
+  --bg-tint: #e0e0e7;
+  --surface: #f3f3f6;
+  --surface-2: #ebebf0;
+  --surface-3: #e0e0e7;
+  --surface-raised: #f9f9fb;
 
-  --accent: #2b5a8f;
+  /* Texte : 3 niveaux */
+  --ink: #14141c;
+  --ink-2: #44445a;
+  --ink-3: #5f5f77;
+
+  /* Bordures : 3 niveaux, pleines (pas de transparence) */
+  --line: #c8c8d4;
+  --line-strong: #aeaebf;
+  --line-control: #82829a;
+
+  --accent: #6d3fe0;
+  --accent-hover: #5b2fc7;
   --accent-ink: #ffffff;
-  --accent-soft: #e2eaf4;
-  --accent-text: #24507f;
+  --accent-soft: #e4dcfa;
+  --accent-text: #5b2fc7;
 
   --now: #c9711e;
-  --now-soft: #fbeedd;
-  --now-text: #93500f;
+  --now-soft: #f8e8d2;
+  --now-text: #8a4a0c;
 
-  --positive: #2c7a56;
-  --positive-soft: #e0f0e7;
-  --negative: #b8402c;
-  --negative-soft: #f8e4df;
-  --warning: #9a6a12;
-  --warning-soft: #f7eed6;
+  --positive: #1b7149;
+  --positive-soft: #d9eee2;
+  --negative: #b3321f;
+  --negative-soft: #f6dfda;
+  --warning: #8a5a00;
+  --warning-soft: #f4e8c8;
 
-  --glass: rgb(246 247 244 / 0.72);
-  --glass-strong: rgb(250 251 249 / 0.9);
-  --glass-border: rgb(255 255 255 / 0.6);
-  --shadow-1: 0 1px 2px rgb(23 32 28 / 0.06), 0 1px 1px rgb(23 32 28 / 0.03);
-  --shadow-2: 0 8px 24px -8px rgb(23 32 28 / 0.18), 0 2px 6px rgb(23 32 28 / 0.06);
-  --shadow-3: 0 24px 60px -16px rgb(23 32 28 / 0.32), 0 4px 12px rgb(23 32 28 / 0.08);
-  --scrim: rgb(23 32 28 / 0.28);
-  --focus: #2b5a8f;
+  /* Verre supprimé : anciens noms conservés, ce sont des aplats */
 
-  /* Catégories : saturation et luminosité selon le thème */
-  --cat-s: 46%;
-  --cat-l: 46%;
-  --cat-soft-l: 92%;
+  /* Ombres : très discrètes, la délimitation vient des bordures */
+  --shadow-1: 0 1px 0 rgb(20 20 28 / 0.04);
+  --shadow-2: 0 6px 18px -6px rgb(20 20 40 / 0.18), 0 0 0 1px #c8c8d4;
+  --shadow-3: 0 20px 48px -12px rgb(20 20 40 / 0.3), 0 0 0 1px #aeaebf;
+  --scrim: rgb(14 14 24 / 0.38);
 
-  /* Typographie : polices système (SF Pro sur iPhone, Segoe UI Variable sur Windows) */
-  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
-  --fs-xs: 12px;
+  --focus: #5b2fc7;
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
+
+  /* Catégories (graphiques, puces) : teinte --h, saturation et luminosité selon le thème */
+  --cat-s: 52%;
+  --cat-l: 38%; /* 42 % dans la direction : abaissé pour garder 3:1 sur les teintes jaune-orange (énergie, transports) */
+  --cat-soft-l: 90%;
+
+  /* Séries des graphiques */
+  --chart-in: #6d3fe0;
+  --chart-out: #b8620f;
+
+  /* Typographie : Inter variable auto-hébergée (public/fonts), repli sur les polices système */
+  --font: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font);
+  --fs-xs: 11.5px;
   --fs-sm: 13px;
-  --fs-md: 15px;
-  --fs-lg: 17px;
-  --fs-xl: 20px;
-  --fs-2xl: 26px;
-  --fs-3xl: 34px;
-  --fs-hero: 46px;
-  --lh: 1.45;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 19px;
+  --fs-2xl: 24px;
+  --fs-hero: 38px;
+  --lh: 1.4;
 
   /* Espacements (base 4) */
   --s-1: 4px;
@@ -72,108 +84,148 @@
   --s-8: 40px;
   --s-9: 56px;
 
-  /* Arrondis : plus la surface est grande, plus l'arrondi est généreux */
-  --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 20px;
-  --r-xl: 26px;
-  --r-pill: 999px;
+  /* Arrondis : petits et nets */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-xl: 14px;
+  --r-pill: 999px; /* uniquement puces d'état, interrupteurs et jauges */
+
+  /* Dimensions des contrôles (visuel PC ; la zone tactile passe à 44 px sur iPhone) */
+  --btn-h: 32px;
+  --field-h: 36px;
+  --row-h: 36px;
+  --pad: 16px;
 
   /* Mouvement */
-  --dur-tap: 140ms;
-  --dur-fast: 180ms;
-  --dur-panel: 260ms;
-  --dur-screen: 240ms;
+  --dur-tap: 120ms;
+  --dur-fast: 120ms;
+  --dur-panel: 200ms;
+  --dur-screen: 200ms;
   --ease-out: cubic-bezier(0.22, 0.8, 0.24, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.25, 1);
-  --ease-pop: cubic-bezier(0.3, 1.35, 0.55, 1);
 
   --touch: 44px;
-  --sidebar-w: 232px;
-  --tabbar-h: 64px;
+  --sidebar-w: 216px;
+  --tabbar-h: 56px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
 }
 
-/* Thème sombre : vert nuit, encre claire, accent bleu clair.
+@media (max-width: 759px) {
+  :root {
+    --btn-h: 44px;
+    --field-h: 44px;
+    --row-h: 44px;
+    --pad: 14px;
+  }
+}
+
+/* Thème sombre : noir violacé, accent violet clair.
    Le thème suit l'appareil (« auto ») sauf si data-theme force clair ou sombre. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #0f1412;
-    --bg-tint: #131a17;
-    --surface: #182019;
-    --surface-2: #1d2621;
-    --surface-3: #242e29;
-    --ink: #e7ece9;
-    --ink-2: #b2bcb6;
-    --ink-3: #8f9a94;
-    --line: rgb(231 236 233 / 0.09);
-    --line-strong: rgb(231 236 233 / 0.17);
-    --accent: #86afe0;
-    --accent-ink: #0d1a2a;
-    --accent-soft: #1e2d3e;
-    --accent-text: #a5c4ea;
+
+    --bg: #0a0a0f;
+    --bg-tint: #0e0e14;
+    --surface: #111117;
+    --surface-2: #17171f;
+    --surface-3: #1e1e28;
+    --surface-raised: #1a1a24;
+
+    --ink: #ededf3;
+    --ink-2: #b0b0c2;
+    --ink-3: #8c8ca2;
+
+    --line: #2a2a38;
+    --line-strong: #3b3b4d;
+    --line-control: #6b6b82;
+
+    --accent: #7b4de6;
+    --accent-hover: #6f42dc;
+    --accent-ink: #ffffff;
+    --accent-soft: #1f1838;
+    --accent-text: #b79dff;
+
     --now: #f0a352;
-    --now-soft: #3a2a18;
+    --now-soft: #2e2112;
     --now-text: #f5bb7c;
-    --positive: #6cc89a;
-    --positive-soft: #183126;
-    --negative: #f08a75;
-    --negative-soft: #3a1f1a;
+
+    --positive: #5fd09a;
+    --positive-soft: #11291f;
+    --negative: #f27d6a;
+    --negative-soft: #331a16;
     --warning: #e6bd5c;
-    --warning-soft: #352b14;
-    --glass: rgb(22 29 25 / 0.72);
-    --glass-strong: rgb(24 32 27 / 0.92);
-    --glass-border: rgb(255 255 255 / 0.06);
-    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
-    --shadow-2: 0 10px 28px -10px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
-    --shadow-3: 0 24px 60px -16px rgb(0 0 0 / 0.75);
-    --scrim: rgb(0 0 0 / 0.5);
-    --focus: #a5c4ea;
-    --cat-s: 52%;
-    --cat-l: 66%;
-    --cat-soft-l: 20%;
+    --warning-soft: #2c2410;
+
+    --shadow-1: 0 0 0 1px #2a2a38;
+    --shadow-2: 0 12px 32px -10px rgb(0 0 0 / 0.8), 0 0 0 1px #3b3b4d;
+    --shadow-3: 0 28px 64px -16px rgb(0 0 0 / 0.9), 0 0 0 1px #3b3b4d;
+    --scrim: rgb(0 0 0 / 0.6);
+
+    --focus: #b79dff;
+    --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
+
+    --cat-s: 58%;
+    --cat-l: 68%;
+    --cat-soft-l: 18%;
+
+    --chart-in: #9a78f5;
+    --chart-out: #e39a4a;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0f1412;
-  --bg-tint: #131a17;
-  --surface: #182019;
-  --surface-2: #1d2621;
-  --surface-3: #242e29;
-  --ink: #e7ece9;
-  --ink-2: #b2bcb6;
-  --ink-3: #8f9a94;
-  --line: rgb(231 236 233 / 0.09);
-  --line-strong: rgb(231 236 233 / 0.17);
-  --accent: #86afe0;
-  --accent-ink: #0d1a2a;
-  --accent-soft: #1e2d3e;
-  --accent-text: #a5c4ea;
+
+  --bg: #0a0a0f;
+  --bg-tint: #0e0e14;
+  --surface: #111117;
+  --surface-2: #17171f;
+  --surface-3: #1e1e28;
+  --surface-raised: #1a1a24;
+
+  --ink: #ededf3;
+  --ink-2: #b0b0c2;
+  --ink-3: #8c8ca2;
+
+  --line: #2a2a38;
+  --line-strong: #3b3b4d;
+  --line-control: #6b6b82;
+
+  --accent: #7b4de6;
+  --accent-hover: #6f42dc;
+  --accent-ink: #ffffff;
+  --accent-soft: #1f1838;
+  --accent-text: #b79dff;
+
   --now: #f0a352;
-  --now-soft: #3a2a18;
+  --now-soft: #2e2112;
   --now-text: #f5bb7c;
-  --positive: #6cc89a;
-  --positive-soft: #183126;
-  --negative: #f08a75;
-  --negative-soft: #3a1f1a;
+
+  --positive: #5fd09a;
+  --positive-soft: #11291f;
+  --negative: #f27d6a;
+  --negative-soft: #331a16;
   --warning: #e6bd5c;
-  --warning-soft: #352b14;
-  --glass: rgb(22 29 25 / 0.72);
-  --glass-strong: rgb(24 32 27 / 0.92);
-  --glass-border: rgb(255 255 255 / 0.06);
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-2: 0 10px 28px -10px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
-  --shadow-3: 0 24px 60px -16px rgb(0 0 0 / 0.75);
-  --scrim: rgb(0 0 0 / 0.5);
-  --focus: #a5c4ea;
-  --cat-s: 52%;
-  --cat-l: 66%;
-  --cat-soft-l: 20%;
+  --warning-soft: #2c2410;
+
+  --shadow-1: 0 0 0 1px #2a2a38;
+  --shadow-2: 0 12px 32px -10px rgb(0 0 0 / 0.8), 0 0 0 1px #3b3b4d;
+  --shadow-3: 0 28px 64px -16px rgb(0 0 0 / 0.9), 0 0 0 1px #3b3b4d;
+  --scrim: rgb(0 0 0 / 0.6);
+
+  --focus: #b79dff;
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
+
+  --cat-s: 58%;
+  --cat-l: 68%;
+  --cat-soft-l: 18%;
+
+  --chart-in: #9a78f5;
+  --chart-out: #e39a4a;
 }
 
 /* Mouvement réduit : pas de déplacement, retours visuels instantanés (couleur, opacité). */
@@ -184,22 +236,4 @@
     --dur-panel: 1ms;
     --dur-screen: 1ms;
   }
-}
-
-/* Séries des graphiques (validées : séparation daltonisme et contraste, clair et sombre). */
-:root {
-  --chart-in: #2b5a8f;
-  --chart-out: #c0762f;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --chart-in: #5a92d8;
-    --chart-out: #cf8a45;
-  }
-}
-
-:root[data-theme='dark'] {
-  --chart-in: #5a92d8;
-  --chart-out: #cf8a45;
 }
