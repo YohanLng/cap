@@ -6,9 +6,9 @@
  },
  "agents": {
   "yohan": {
-   "statut": "travail",
+   "statut": "attente",
    "tache": "Bureau V1",
-   "depuis": "2026-12-05T03:35:49+00:00",
+   "depuis": "2026-12-05T03:37:21+00:00",
    "missions_terminees": 0
   },
   "general-purpose": {
@@ -16,9 +16,31 @@
    "tache": null,
    "depuis": "2026-12-05T03:33:35+00:00",
    "missions_terminees": 1
+  },
+  "leo": {
+   "statut": "travail",
+   "tache": "Onglet QG de Cap",
+   "depuis": "2026-12-05T03:37:11+00:00",
+   "missions_terminees": 0
+  },
+  "lou": {
+   "statut": "travail",
+   "tache": "Sprites du bureau QG",
+   "depuis": "2026-12-05T03:37:11+00:00",
+   "missions_terminees": 0
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T03:37:11+00:00",
+   "agent": "lou",
+   "texte": "commence : Sprites du bureau QG"
+  },
+  {
+   "quand": "2026-12-05T03:37:11+00:00",
+   "agent": "leo",
+   "texte": "commence : Onglet QG de Cap"
+  },
   {
    "quand": "2026-12-05T03:35:49+00:00",
    "agent": "yohan",
@@ -35,8 +57,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T03:36:48+00:00",
- "en_attente": {
-  "lou": "Sprites du bureau QG"
- }
+ "mis_a_jour": "2026-12-05T03:37:21+00:00",
+ "en_attente": {}
 }
