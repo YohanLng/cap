@@ -6,16 +6,16 @@
  },
  "agents": {
   "yohan": {
-   "statut": "attente",
+   "statut": "travail",
    "tache": "Bureau V2 et refonte de Cap",
-   "depuis": "2026-12-05T11:42:59+00:00",
+   "depuis": "2026-12-05T11:54:24+00:00",
    "missions_terminees": 0
   },
   "leo": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T11:54:14+00:00",
-   "missions_terminees": 4
+   "depuis": "2026-12-05T11:54:24+00:00",
+   "missions_terminees": 5
   },
   "lou": {
    "statut": "pause",
@@ -55,6 +55,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T11:54:24+00:00",
+   "agent": "leo",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-05T11:54:14+00:00",
    "agent": "leo",
@@ -216,6 +221,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T11:54:14+00:00",
+ "mis_a_jour": "2026-12-05T11:54:24+00:00",
  "en_attente": {}
 }
