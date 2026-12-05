@@ -14,8 +14,8 @@
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T03:33:35+00:00",
-   "missions_terminees": 1
+   "depuis": "2026-12-05T03:37:22+00:00",
+   "missions_terminees": 2
   },
   "leo": {
    "statut": "travail",
@@ -31,6 +31,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T03:37:22+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-05T03:37:11+00:00",
    "agent": "lou",
@@ -57,6 +62,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T03:37:21+00:00",
+ "mis_a_jour": "2026-12-05T03:37:22+00:00",
  "en_attente": {}
 }
