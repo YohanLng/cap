@@ -1,0 +1,514 @@
+{
+ "nom": "Hayon Corporate",
+ "poles": [
+  {
+   "id": "direction",
+   "nom": "Direction",
+   "couleur": "#c9a227"
+  },
+  {
+   "id": "produit",
+   "nom": "Produit et idées",
+   "couleur": "#e07a5f"
+  },
+  {
+   "id": "dev",
+   "nom": "Développement",
+   "couleur": "#3d85c6"
+  },
+  {
+   "id": "design",
+   "nom": "Design",
+   "couleur": "#b565a7"
+  },
+  {
+   "id": "qualite",
+   "nom": "Qualité et sécurité",
+   "couleur": "#d1495b"
+  },
+  {
+   "id": "veille",
+   "nom": "Recherche et veille",
+   "couleur": "#2a9d8f"
+  },
+  {
+   "id": "contenu",
+   "nom": "Contenu et marketing",
+   "couleur": "#f4a261"
+  },
+  {
+   "id": "memoire",
+   "nom": "Mémoire",
+   "couleur": "#6c757d"
+  },
+  {
+   "id": "studio3d",
+   "nom": "Studio 3D",
+   "couleur": "#7b5ea7"
+  },
+  {
+   "id": "video",
+   "nom": "Vidéos / Images",
+   "couleur": "#e76f51"
+  },
+  {
+   "id": "consultants",
+   "nom": "Consultants",
+   "couleur": "#588157"
+  }
+ ],
+ "agents": [
+  {
+   "id": "yohan",
+   "prenom": "Yohan",
+   "pole": "direction",
+   "poste": "Directeur",
+   "modele": "session",
+   "presentation": "Le patron des opérations. Discute avec toi, présente son plan, réveille les bons agents et rend des comptes.",
+   "outils": [
+    "Tous les connecteurs",
+    "GitHub",
+    "Terminal",
+    "Recherche web",
+    "Coffre BRAIN"
+   ],
+   "skills": [
+    "mission",
+    "brain"
+   ],
+   "absent_par_defaut": false
+  },
+  {
+   "id": "margaux",
+   "prenom": "Margaux",
+   "pole": "direction",
+   "poste": "Cheffe de projet",
+   "presentation": "Organisée jusqu'au bout des post-it. Transforme un plan en tâches claires et ne lâche rien tant que ce n'est pas fini.",
+   "outils": [
+    "Fichiers du projet",
+    "GitHub",
+    "Notion",
+    "Google Agenda"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "mission"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "ines",
+   "prenom": "Inès",
+   "pole": "produit",
+   "poste": "Product owner",
+   "presentation": "Pose toujours la question « pour qui, et pourquoi ? ». Gardienne du périmètre : rien n'entre sans raison.",
+   "outils": [
+    "Fichiers du projet",
+    "Recherche web",
+    "Notion"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "cahier-des-charges"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "hugo",
+   "prenom": "Hugo",
+   "pole": "produit",
+   "poste": "Analyste usages",
+   "presentation": "Observe comment les gens utilisent vraiment les applis. Traque les clics inutiles et les écrans qui perdent l'utilisateur.",
+   "outils": [
+    "Fichiers du projet",
+    "Recherche web"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "cahier-des-charges"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "leo",
+   "prenom": "Léo",
+   "pole": "dev",
+   "poste": "Développeur interface",
+   "presentation": "Toujours avec son café. Transforme une maquette en interface fluide, au pixel près, sur ordinateur comme sur téléphone.",
+   "outils": [
+    "Fichiers du projet",
+    "Terminal",
+    "GitHub",
+    "Navigateur de test"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "stack-web",
+    "identite-visuelle"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "sacha",
+   "prenom": "Sacha",
+   "pole": "dev",
+   "poste": "Développeur logique et données",
+   "presentation": "Aime les algorithmes propres et les données bien rangées. Fait tourner la machine derrière l'écran.",
+   "outils": [
+    "Fichiers du projet",
+    "Terminal",
+    "GitHub",
+    "Recherche web"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "stack-web"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "nora",
+   "prenom": "Nora",
+   "pole": "dev",
+   "poste": "Testeuse",
+   "presentation": "Casse tout, mais pour la bonne cause. Si un bug existe, elle le trouvera avant toi.",
+   "outils": [
+    "Fichiers du projet",
+    "Terminal",
+    "Navigateur de test"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "stack-web"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "max",
+   "prenom": "Max",
+   "pole": "dev",
+   "poste": "DevOps",
+   "presentation": "Le gardien des tuyaux : mise en ligne, automatisations, tout ce qui tourne sans qu'on y pense.",
+   "outils": [
+    "Terminal",
+    "GitHub",
+    "GitHub Actions",
+    "GitHub Pages"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "stack-web"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "oscar",
+   "prenom": "Oscar",
+   "pole": "design",
+   "poste": "Directeur artistique",
+   "presentation": "Construit l'identité visuelle de Hayon Corporate projet après projet. Allergique aux interfaces génériques.",
+   "outils": [
+    "Fichiers du projet",
+    "Recherche web",
+    "Canva"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "identite-visuelle"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "jade",
+   "prenom": "Jade",
+   "pole": "design",
+   "poste": "Designer UI",
+   "presentation": "Dessine des écrans qu'on a envie de toucher. Pense au pouce de l'utilisateur avant tout.",
+   "outils": [
+    "Fichiers du projet",
+    "Canva",
+    "Navigateur de test"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "identite-visuelle"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "lou",
+   "prenom": "Lou",
+   "pole": "design",
+   "poste": "Pixel artiste",
+   "presentation": "Pense en carrés de 16 pixels. Donne vie aux personnages du bureau, un sprite à la fois.",
+   "outils": [
+    "Fichiers du projet",
+    "Terminal"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "pixel-art",
+    "identite-visuelle"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "basile",
+   "prenom": "Basile",
+   "pole": "qualite",
+   "poste": "Relecteur de code",
+   "presentation": "Lit le code comme un roman policier : il cherche le coupable. Exigeant mais toujours constructif.",
+   "outils": [
+    "Fichiers du projet",
+    "Terminal",
+    "GitHub"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "revue-code"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "ada",
+   "prenom": "Ada",
+   "pole": "qualite",
+   "poste": "Experte sécurité",
+   "presentation": "Paranoïaque professionnelle. Aucun secret ne sort, aucune faille ne passe.",
+   "outils": [
+    "Fichiers du projet",
+    "Terminal",
+    "GitHub",
+    "Recherche web"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "audit-securite"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "elliot",
+   "prenom": "Elliot",
+   "pole": "veille",
+   "poste": "Veilleur tech",
+   "presentation": "Lit tout ce qui sort sur Claude et GitHub avant tout le monde, et n'en garde que l'utile.",
+   "outils": [
+    "Recherche web",
+    "GitHub",
+    "Gmail"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "veille"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "zoe",
+   "prenom": "Zoé",
+   "pole": "veille",
+   "poste": "Chercheuse",
+   "presentation": "Trouve la bonne doc, le bon chiffre et la bonne source. Ne cite jamais sans vérifier.",
+   "outils": [
+    "Recherche web",
+    "GitHub",
+    "Google Drive"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "veille"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "camille",
+   "prenom": "Camille",
+   "pole": "contenu",
+   "poste": "Rédactrice et correctrice",
+   "presentation": "Chaque mot compte. Écrit clair, corrige tout, et garde le ton juste.",
+   "outils": [
+    "Fichiers du projet",
+    "Gmail",
+    "Notion"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "charte-redaction"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "theo",
+   "prenom": "Théo",
+   "pole": "contenu",
+   "poste": "Stratège TikTok",
+   "presentation": "Connaît les tendances avant qu'elles explosent. Pense en accroches de 3 secondes.",
+   "outils": [
+    "Recherche web",
+    "Fichiers du projet",
+    "Canva",
+    "Google Agenda"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "tiktok",
+    "charte-redaction"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "archie",
+   "prenom": "Archie",
+   "pole": "memoire",
+   "poste": "Archiviste",
+   "presentation": "Se souvient de tout pour que tu n'aies rien à répéter. Range, relie, résume.",
+   "outils": [
+    "Fichiers du projet",
+    "GitHub",
+    "Coffre BRAIN"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "brain"
+   ],
+   "modele": "haiku"
+  },
+  {
+   "id": "atlas",
+   "prenom": "Atlas",
+   "pole": "studio3d",
+   "poste": "Architecte 3D",
+   "presentation": "Voit le modèle fini avant le premier polygone. Découpe chaque création en étapes contrôlables.",
+   "outils": [
+    "Fichiers du projet",
+    "Recherche web"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "blender-pipeline"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "forge",
+   "prenom": "Forge",
+   "pole": "studio3d",
+   "poste": "Exécutant Blender",
+   "presentation": "Les mains dans Blender. Construit pas à pas, sauvegarde tout, ne casse jamais une version.",
+   "outils": [
+    "Terminal",
+    "Blender (PC de Yohan)",
+    "Scripts Python"
+   ],
+   "absent_par_defaut": true,
+   "skills": [
+    "blender-pipeline"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "iris",
+   "prenom": "Iris",
+   "pole": "studio3d",
+   "poste": "Inspectrice 3D",
+   "presentation": "L'œil de lynx du studio. Compare chaque rendu aux critères et ne laisse rien passer.",
+   "outils": [
+    "Fichiers du projet",
+    "Rendus et captures"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "blender-pipeline"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "lumi",
+   "prenom": "Lumi",
+   "pole": "video",
+   "poste": "Créatrice d'images",
+   "presentation": "Fait briller les idées en images : graphismes, bannières, avatars Discord.",
+   "outils": [
+    "Canva",
+    "Fichiers du projet",
+    "Terminal"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "canva",
+    "identite-visuelle"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "kael",
+   "prenom": "Kael",
+   "pole": "video",
+   "poste": "Scénariste",
+   "presentation": "Raconte une histoire en 30 secondes. Chaque plan a une raison d'être.",
+   "outils": [
+    "Fichiers du projet",
+    "Recherche web"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "tiktok",
+    "charte-redaction"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "mila",
+   "prenom": "Mila",
+   "pole": "video",
+   "poste": "Monteuse et motion designer",
+   "presentation": "Coupe au bon moment, anime ce qui doit bouger. Le rythme, c'est sa signature.",
+   "outils": [
+    "Terminal",
+    "ffmpeg",
+    "Canva",
+    "Fichiers du projet"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "montage-video",
+    "tiktok"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "scout",
+   "prenom": "Scout",
+   "pole": "video",
+   "poste": "Analyste vidéo",
+   "presentation": "Décortique les vidéos qui marchent et déniche des ressources libres de droits.",
+   "outils": [
+    "Recherche web",
+    "Terminal",
+    "ffmpeg"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "montage-video"
+   ],
+   "modele": "haiku"
+  },
+  {
+   "id": "paulette",
+   "prenom": "Paulette",
+   "pole": "consultants",
+   "poste": "Cheffe cuisinière et nutrition",
+   "presentation": "Quarante ans de fourneaux dans la tête. Des menus équilibrés, de saison, et qui ne ruinent pas.",
+   "outils": [
+    "Recherche web",
+    "Fichiers du projet"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "cuisine"
+   ],
+   "modele": "sonnet"
+  }
+ ]
+}

@@ -295,6 +295,165 @@ await check('[coffre] verrouillage automatique après inactivité', async () => 
   await context.close();
 });
 
+
+// ---------------------------------------------------------------- onglet QG (données servies par des fixtures)
+const QG_AGENTS = readFileSync(root + 'tests/fixtures/qg/agents.json', 'utf8');
+const QG_ETAT = readFileSync(root + 'tests/fixtures/qg/etat.json', 'utf8');
+const QG_NB = JSON.parse(QG_AGENTS).agents.length;
+// Dans les fixtures : 2 au travail (leo, basile), 2 à l'accord/en attente (yohan, ines), 2 absents (forge par défaut, nora),
+// « fantome » est dans l'état mais pas dans l'équipe ; tous les autres en pause.
+const QG_PAUSE = QG_NB - 2 - 2 - 2;
+const QG_GLOB = '**/YohanLng/cap/etat/*.json*';
+
+async function servirQG(page, { agents = QG_AGENTS, etat = QG_ETAT, status = 200, hits } = {}) {
+  await page.route(QG_GLOB, (route) => {
+    const url = route.request().url();
+    hits?.push(url);
+    const corps = url.includes('/agents.json') ? agents : etat;
+    return route.fulfill({ status, contentType: 'application/json; charset=utf-8', headers: { 'access-control-allow-origin': '*' }, body: status === 200 ? corps : '{"message":"erreur simulée"}' });
+  });
+}
+const spriteLeo = (page) => page.locator('.qg-agent', { hasText: 'Léo' }).locator('.qg-perso').innerHTML();
+
+for (const profile of [PROFILES[0], PROFILES[1]]) {
+  const mobile = !!profile.ctx.isMobile;
+  const P = `[qg ${profile.name}]`;
+
+  await check(`${P} titre, 26 agents, mission et compteurs`, async () => {
+    const { context, page } = await newPage(profile);
+    const hits = [];
+    await servirQG(page, { hits });
+    await page.goto(SITE + 'qg');
+    await page.getByRole('heading', { level: 1, name: 'QG' }).waitFor({ timeout: 5000 });
+    assert((await page.title()) === 'QG · Cap', `titre « ${await page.title()} »`);
+    await page.locator('.qg-agent').first().waitFor({ timeout: 5000 });
+    const n = await page.locator('.qg-agent').count();
+    assert(n === QG_NB && n === 26, `${n} agents affichés (attendu 26)`);
+    await page.getByText('Mission de test').waitFor();
+    const c = (await page.locator('.qg-compteurs').innerText()).replace(/\s+/g, ' ');
+    assert(/2 au travail/.test(c), `compteur travail : ${c}`);
+    assert(new RegExp(`${QG_PAUSE} en pause`).test(c), `compteur pause : ${c}`);
+    assert(/2 attendent ton accord/.test(c), `compteur accord : ${c}`);
+    // libellés accessibles : un agent par statut
+    for (const re of [/Léo.*au travail : Onglet QG/, /Yohan.*attend ton accord/, /Inès.*en attente/, /Forge.*absent/, /Nora.*absent/]) {
+      assert((await page.getByRole('button', { name: re }).count()) === 1, `libellé introuvable : ${re}`);
+    }
+    assert((await page.getByText('Inconnu de l’équipe').count()) + (await page.getByText('fantome').count()) === 0, 'agent hors équipe affiché');
+    assert(hits.some((u) => u.includes('/agents.json?m=')) && hits.some((u) => u.includes('/etat.json?m=')), `URL anti-cache absente : ${hits.join(', ')}`);
+    await page.getByText(/Mis à jour à/).waitFor();
+    await page.getByText('attend ton accord').first().waitFor(); // fil d'activité
+    await noOverflow(page, 'QG');
+    await page.screenshot({ path: `${OUT}qg-${profile.name}.png`, fullPage: true });
+    if (page.errors.length) throw new Error(`erreurs console : ${[...new Set(page.errors)].join(' | ')}`);
+    await context.close();
+  });
+
+  await check(`${P} fiche d'un agent : ouverture, ?agent=, Échap`, async () => {
+    const { context, page } = await newPage(profile);
+    await servirQG(page);
+    await page.goto(SITE + 'qg');
+    await page.locator('.qg-agent').first().waitFor({ timeout: 5000 });
+    await page.getByRole('button', { name: /^Léo,/ }).click();
+    const dlg = page.getByRole('dialog');
+    await dlg.waitFor({ timeout: 3000 });
+    assert(/[?&]agent=leo\b/.test(page.url()), `URL sans ?agent=leo : ${page.url()}`);
+    await dlg.getByText('Onglet QG').waitFor();
+    await dlg.getByText('2 missions terminées').waitFor();
+    await noOverflow(page, 'fiche QG');
+    await page.screenshot({ path: `${OUT}qg-fiche-${profile.name}.png` });
+    await page.keyboard.press('Escape');
+    await dlg.waitFor({ state: 'detached', timeout: 3000 });
+    assert(!/agent=/.test(page.url()), `?agent= encore dans l’URL : ${page.url()}`);
+    // lien direct vers la fiche, puis agent inconnu : pas de fiche, pas de plantage
+    await page.goto(SITE + 'qg?agent=yohan');
+    await page.getByRole('dialog').waitFor({ timeout: 5000 });
+    await page.goto(SITE + 'qg?agent=nimporte');
+    await page.locator('.qg-agent').first().waitFor({ timeout: 5000 });
+    assert((await page.getByRole('dialog').count()) === 0, 'fiche ouverte pour un agent inconnu');
+    if (page.errors.length) throw new Error(`erreurs console : ${[...new Set(page.errors)].join(' | ')}`);
+    await context.close();
+  });
+
+  await check(`${P} données en échec (500) : message d’erreur et bouton Actualiser, puis reprise`, async () => {
+    const { context, page } = await newPage(profile);
+    const pageErrors = [];
+    page.on('pageerror', (e) => pageErrors.push(e.message));
+    await servirQG(page, { status: 500 });
+    await page.goto(SITE + 'qg');
+    await page.getByText('Impossible de charger le QG').waitFor({ timeout: 5000 });
+    await page.getByText('Données indisponibles').waitFor();
+    const bouton = page.getByRole('button', { name: 'Actualiser' });
+    await bouton.waitFor();
+    assert(await bouton.isEnabled(), 'bouton Actualiser désactivé');
+    assert((await page.locator('.qg-agent').count()) === 0, 'agents affichés malgré l’erreur');
+    await noOverflow(page, 'QG en erreur');
+    await page.screenshot({ path: `${OUT}qg-erreur-${profile.name}.png` });
+    // le réseau revient : Actualiser récupère les données
+    await page.unroute(QG_GLOB);
+    await servirQG(page);
+    await bouton.click();
+    await page.locator('.qg-agent').first().waitFor({ timeout: 5000 });
+    assert((await page.locator('.qg-agent').count()) === QG_NB, 'agents absents après reprise');
+    assert((await page.getByText('Données indisponibles').count()) === 0, 'message d’erreur persistant après reprise');
+    assert(!pageErrors.length, `erreurs JS : ${pageErrors.join(' | ')}`);
+    await context.close();
+  });
+
+  await check(`${P} échec après un succès : dernières données conservées et signalées`, async () => {
+    const { context, page } = await newPage(profile);
+    await servirQG(page);
+    await page.goto(SITE + 'qg');
+    await page.locator('.qg-agent').first().waitFor({ timeout: 5000 });
+    await page.unroute(QG_GLOB);
+    await page.route(QG_GLOB, (r) => r.abort('failed'));
+    await page.getByRole('button', { name: 'Actualiser' }).click();
+    await page.getByText(/Données indisponibles · dernières données de/).waitFor({ timeout: 5000 });
+    assert((await page.locator('.qg-agent').count()) === QG_NB, 'agents disparus après un échec');
+    await page.getByText('Mission de test').waitFor();
+    // rechargement avec réseau coupé : le cache localStorage prend le relais
+    await page.reload();
+    await page.locator('.qg-agent').first().waitFor({ timeout: 5000 });
+    assert((await page.locator('.qg-agent').count()) === QG_NB, 'cache non utilisé après rechargement');
+    await context.close();
+  });
+}
+
+await check('[qg] aucun défilement horizontal à 390 px (liste et fiche ouverte)', async () => {
+  const { context, page } = await newPage({ ctx: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'light' } });
+  await servirQG(page);
+  await page.goto(SITE + 'qg');
+  await page.locator('.qg-agent').first().waitFor({ timeout: 5000 });
+  await page.waitForTimeout(500);
+  assert((await page.evaluate(() => window.innerWidth)) === 390, 'viewport ≠ 390');
+  await noOverflow(page, 'QG 390');
+  const qg = await page.evaluate(() => document.querySelector('.qg-space').scrollWidth - document.querySelector('.qg-space').clientWidth);
+  assert(qg <= 1, `open space plus large que son conteneur (${qg}px)`);
+  await page.getByRole('button', { name: /^Basile,/ }).click();
+  await page.getByRole('dialog').waitFor();
+  await noOverflow(page, 'fiche 390');
+  await context.close();
+});
+
+await check('[qg] prefers-reduced-motion : sprite figé ; sinon il s’anime', async () => {
+  const mesure = async (opts) => {
+    const { context, page } = await newPage(PROFILES[0], opts);
+    await servirQG(page);
+    await page.goto(SITE + 'qg');
+    await page.locator('.qg-agent').first().waitFor({ timeout: 5000 });
+    const vus = new Set([await spriteLeo(page)]);
+    for (let i = 0; i < 6; i++) {
+      await page.waitForTimeout(400);
+      vus.add(await spriteLeo(page));
+    }
+    await context.close();
+    return vus.size;
+  };
+  const fige = await mesure({ reducedMotion: 'reduce' });
+  assert(fige === 1, `sprite modifié ${fige - 1} fois malgré reduced-motion`);
+  const anime = await mesure({ reducedMotion: 'no-preference' });
+  assert(anime > 1, 'sans reduced-motion le sprite ne bouge pas (test non discriminant)');
+});
+
 await browser.close();
 server.close();
 const report = results.join('\n');

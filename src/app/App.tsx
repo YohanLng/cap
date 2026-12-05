@@ -10,6 +10,7 @@ import Today from '../screens/Today';
 const Budget = lazy(() => import('../screens/Budget'));
 const Agenda = lazy(() => import('../screens/Agenda'));
 const Mails = lazy(() => import('../screens/Mails'));
+const QG = lazy(() => import('../qg/QG'));
 const Settings = lazy(() => import('../screens/Settings'));
 
 const TITLES: Record<Route, string> = {
@@ -17,6 +18,7 @@ const TITLES: Record<Route, string> = {
   budget: 'Budget',
   agenda: 'Agenda',
   mails: 'Mails',
+  qg: 'QG',
   settings: 'Paramètres',
 };
 
@@ -28,6 +30,8 @@ function Screen({ route }: { route: Route }) {
       return <Agenda />;
     case 'mails':
       return <Mails />;
+    case 'qg':
+      return <QG />;
     case 'settings':
       return <Settings />;
     default:
