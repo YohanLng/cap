@@ -6,9 +6,9 @@
  },
  "agents": {
   "yohan": {
-   "statut": "travail",
+   "statut": "attente",
    "tache": "Bureau V1",
-   "depuis": "2026-12-05T03:46:46+00:00",
+   "depuis": "2026-12-05T03:47:57+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -22,9 +22,31 @@
    "tache": null,
    "depuis": "2026-12-05T03:46:46+00:00",
    "missions_terminees": 1
+  },
+  "basile": {
+   "statut": "travail",
+   "tache": "Relecture de l'onglet QG",
+   "depuis": "2026-12-05T03:47:51+00:00",
+   "missions_terminees": 0
+  },
+  "nora": {
+   "statut": "travail",
+   "tache": "Tests de l'onglet QG",
+   "depuis": "2026-12-05T03:47:51+00:00",
+   "missions_terminees": 0
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T03:47:51+00:00",
+   "agent": "nora",
+   "texte": "commence : Tests de l'onglet QG"
+  },
+  {
+   "quand": "2026-12-05T03:47:51+00:00",
+   "agent": "basile",
+   "texte": "commence : Relecture de l'onglet QG"
+  },
   {
    "quand": "2026-12-05T03:46:46+00:00",
    "agent": "lou",
@@ -56,8 +78,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T03:47:38+00:00",
- "en_attente": {
-  "nora": "Tests de l'onglet QG"
- }
+ "mis_a_jour": "2026-12-05T03:47:58+00:00",
+ "en_attente": {}
 }
