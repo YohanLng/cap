@@ -8,7 +8,7 @@
   "yohan": {
    "statut": "attente",
    "tache": "Bureau V1",
-   "depuis": "2026-12-05T03:47:57+00:00",
+   "depuis": "2026-12-05T03:52:07+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -24,10 +24,10 @@
    "missions_terminees": 1
   },
   "basile": {
-   "statut": "travail",
-   "tache": "Relecture de l'onglet QG",
-   "depuis": "2026-12-05T03:47:51+00:00",
-   "missions_terminees": 0
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-05T03:52:04+00:00",
+   "missions_terminees": 1
   },
   "nora": {
    "statut": "travail",
@@ -37,6 +37,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T03:52:04+00:00",
+   "agent": "basile",
+   "texte": "termine : Relecture de l'onglet QG"
+  },
   {
    "quand": "2026-12-05T03:47:51+00:00",
    "agent": "nora",
@@ -78,6 +83,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T03:47:58+00:00",
+ "mis_a_jour": "2026-12-05T03:52:07+00:00",
  "en_attente": {}
 }
