@@ -6,9 +6,9 @@
  },
  "agents": {
   "yohan": {
-   "statut": "attente",
+   "statut": "travail",
    "tache": "Bureau V2 et refonte de Cap",
-   "depuis": "2026-12-05T11:20:41+00:00",
+   "depuis": "2026-12-05T11:21:50+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -48,13 +48,18 @@
    "missions_terminees": 1
   },
   "jade": {
-   "statut": "travail",
-   "tache": "Maquettes des 2 pistes de Cap",
-   "depuis": "2026-12-05T11:12:32+00:00",
-   "missions_terminees": 0
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-05T11:21:50+00:00",
+   "missions_terminees": 1
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T11:21:50+00:00",
+   "agent": "jade",
+   "texte": "termine : Maquettes des 2 pistes de Cap"
+  },
   {
    "quand": "2026-12-05T11:20:17+00:00",
    "agent": "sacha",
@@ -151,6 +156,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T11:20:42+00:00",
+ "mis_a_jour": "2026-12-05T11:21:50+00:00",
  "en_attente": {}
 }
