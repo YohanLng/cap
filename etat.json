@@ -24,9 +24,9 @@
    "missions_terminees": 2
   },
   "basile": {
-   "statut": "pause",
-   "tache": null,
-   "depuis": "2026-12-05T11:41:09+00:00",
+   "statut": "travail",
+   "tache": "Relecture bureau V2 iso",
+   "depuis": "2026-12-05T12:00:45+00:00",
    "missions_terminees": 2
   },
   "nora": {
@@ -55,6 +55,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T12:00:45+00:00",
+   "agent": "basile",
+   "texte": "commence : Relecture bureau V2 iso"
+  },
   {
    "quand": "2026-12-05T12:00:28+00:00",
    "agent": "sacha",
@@ -236,6 +241,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T12:00:28+00:00",
+ "mis_a_jour": "2026-12-05T12:00:45+00:00",
  "en_attente": {}
 }
