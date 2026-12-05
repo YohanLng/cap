@@ -1,1 +1,58 @@
-{"version": 1, "mission": null, "agents": {}, "activite": []}
+{
+ "version": 1,
+ "mission": null,
+ "agents": {
+  "yohan": {
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-05T03:27:45+00:00",
+   "missions_terminees": 0
+  },
+  "ines": {
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-05T03:27:45+00:00",
+   "missions_terminees": 1
+  },
+  "lou": {
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-05T03:27:45+00:00",
+   "missions_terminees": 0
+  }
+ },
+ "activite": [
+  {
+   "quand": "2026-12-05T03:27:45+00:00",
+   "agent": "yohan",
+   "texte": "mission terminée : Test : chaîne du bureau"
+  },
+  {
+   "quand": "2026-12-05T03:27:45+00:00",
+   "agent": "lou",
+   "texte": "attend ton accord : Valider le sprite"
+  },
+  {
+   "quand": "2026-12-05T03:27:45+00:00",
+   "agent": "ines",
+   "texte": "termine : Cahier des charges du test"
+  },
+  {
+   "quand": "2026-12-05T03:27:45+00:00",
+   "agent": "lou",
+   "texte": "commence : Sprite de test"
+  },
+  {
+   "quand": "2026-12-05T03:27:45+00:00",
+   "agent": "ines",
+   "texte": "commence : Cahier des charges du test"
+  },
+  {
+   "quand": "2026-12-05T03:27:45+00:00",
+   "agent": "yohan",
+   "texte": "lance la mission : Test : chaîne du bureau"
+  }
+ ],
+ "mis_a_jour": "2026-12-05T03:27:45+00:00",
+ "en_attente": {}
+}
