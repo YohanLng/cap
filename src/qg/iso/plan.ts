@@ -54,7 +54,7 @@ const MARGE = 1; // allée périphérique (haut et gauche)
 const ECART_H = 1; // allée entre deux salles d'une même rangée
 const ECART_V = 2; // allée entre deux rangées (et en bas)
 const COULEUR_NEUTRE = '#6c757d';
-const BLOQUANTS = new Set<TypeObjet>(['bureau', 'bureau-directeur', 'machine-cafe', 'comptoir', 'table-haute', 'table-reunion', 'toilettes', 'lavabo', 'plante', 'etagere', 'tableau-blanc']);
+const BLOQUANTS = new Set<TypeObjet>(['machine-cafe', 'comptoir', 'table-haute', 'table-reunion', 'toilettes', 'lavabo', 'plante', 'etagere', 'tableau-blanc']);
 
 export const estDirecteur = (a: Pick<AgentDef, 'id' | 'poste'>): boolean => a.id === 'yohan' || a.poste.trim().toLowerCase() === 'directeur';
 
@@ -82,8 +82,14 @@ class Batisseur {
   lieu(type: TypeLieu, x: number, y: number, direction: Direction): void {
     this.lieux.push({ type, gx: x, gy: y, direction });
   }
-  poste(agentId: string, pole: string, x: number, y: number, direction: Direction): void {
-    this.postes.push({ agentId, pole, gx: x, gy: y, direction });
+  /**
+   * Un poste porte son meuble : le sprite `bureau` (chaise + bureau + écran) s'ancre sur la case d'assise et se tourne vers `direction`.
+   * Aucun objet n'est posé ; la case devant l'assise (le plateau du bureau) devient simplement non marchable.
+   */
+  poste(agentId: string, pole: string, x: number, y: number, direction: Direction, directeur = false): void {
+    this.postes.push(directeur ? { agentId, pole, gx: x, gy: y, direction, directeur } : { agentId, pole, gx: x, gy: y, direction });
+    const v = VECTEUR[direction];
+    this.case(x + v.dx, y + v.dy).marchable = false;
   }
   /** Mur sur l'arête nord (haut-droite) de la case. */
   murN(x: number, y: number): void {
@@ -121,8 +127,7 @@ function salleBureauIndividuel(id: string, nom: string, couleur: string, agent: 
     teinte: couleur,
     porteX: 1,
     remplir(b, ox, oy) {
-      b.objet(estDirecteur(agent) ? 'bureau-directeur' : 'bureau', ox + 1, oy, 'so', couleur);
-      b.poste(agent.id, id, ox + 1, oy + 1, 'ne');
+      b.poste(agent.id, id, ox + 1, oy + 1, 'ne', estDirecteur(agent));
       b.objet('plante', ox, oy, 'so');
       b.objet('etagere', ox + 2, oy, 'so');
     },
@@ -138,7 +143,7 @@ function salleIlot(id: string, nom: string, couleur: string, agents: AgentDef[])
     nom,
     couleur,
     w,
-    h: 5,
+    h: 4,
     sol: 'moquette',
     teinte: couleur,
     porteX: 0,
@@ -146,9 +151,8 @@ function salleIlot(id: string, nom: string, couleur: string, agents: AgentDef[])
       agents.forEach((a, i) => {
         const x = ox + 1 + 2 * Math.floor(i / 2);
         const bas = i % 2 === 1;
-        // Haut : siège (y=1) puis bureau (y=2). Bas : bureau (y=3) puis siège (y=4). Les deux bureaux se touchent.
-        b.objet(estDirecteur(a) ? 'bureau-directeur' : 'bureau', x, oy + (bas ? 3 : 2), bas ? 'so' : 'ne', couleur);
-        b.poste(a.id, id, x, oy + (bas ? 4 : 1), bas ? 'ne' : 'so');
+        // Haut : siège (y=1) regardant au sud ; bas : siège regardant au nord. Les plateaux se partagent la case centrale (y=2).
+        b.poste(a.id, id, x, oy + (bas ? 3 : 1), bas ? 'ne' : 'so', estDirecteur(a));
       });
       b.objet('plante', ox, oy, 'so');
       b.objet('etagere', ox + w - 1, oy, 'so');
@@ -360,6 +364,12 @@ const SYMBOLE_OBJET: Record<TypeObjet, string> = {
 export function planEnTexte(plan: Plan): string {
   const postes = new Map(plan.postes.map((p) => [indexCase(plan, p.gx, p.gy), p]));
   const lieux = new Set(plan.lieux.map((l) => indexCase(plan, l.gx, l.gy)));
+  // Plateau de chaque bureau : la case située devant l'assise du poste.
+  const plateaux = new Map<number, string>();
+  for (const p of plan.postes) {
+    const k = indexCase(plan, p.gx + VECTEUR[p.direction].dx, p.gy + VECTEUR[p.direction].dy);
+    if (p.directeur || !plateaux.has(k)) plateaux.set(k, p.directeur ? 'DIR' : 'BUR');
+  }
   const objets = new Map<number, Objet>();
   for (const o of plan.objets) objets.set(indexCase(plan, o.gx, o.gy), o);
   const lignes: string[] = [];
@@ -373,6 +383,7 @@ export function planEnTexte(plan: Plan): string {
       const p = postes.get(k);
       let contenu: string;
       if (p) contenu = `<${p.agentId[0] ?? '?'}>`;
+      else if (plateaux.has(k)) contenu = plateaux.get(k)!;
       else if (o) contenu = SYMBOLE_OBJET[o.type];
       else if (lieux.has(k)) contenu = ' * ';
       else contenu = c.sol === 'moquette' ? ' . ' : c.sol === 'carrelage' ? ' : ' : '   ';

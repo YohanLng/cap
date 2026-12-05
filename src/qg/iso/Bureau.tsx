@@ -9,7 +9,7 @@ import { MOBILE, useMedia } from '../../lib/useMedia';
 import type { AgentsData, AgentVue } from '../donnees';
 import { REDUIT } from '../useFrame';
 import { cadreDuPlan, deplacer, limiterVue, limiterZoom, vueCentree, versMonde, versPixel, zoomerSur, zoomInitial, ZOOM_MAX, ZOOM_MIN, type Vue } from './camera';
-import { estDirecteur, genererPlan } from './plan';
+import { genererPlan } from './plan';
 import { resumeBureau, Scene, type OptionsImage } from './rendu';
 import { creerSimulation } from './simulation';
 
@@ -48,7 +48,7 @@ function Bureau({ def, agents, choisi, onOpen }: { def: AgentsData; agents: Agen
   const scene = useMemo(() => {
     const d = defRef.current;
     const couleurs = new Map(d.agents.map((a) => [a.id, d.poles.find((p) => p.id === a.pole)?.couleur ?? '#6c757d']));
-    return new Scene(plan, couleurs, new Map(d.agents.map((a) => [a.id, a.prenom])), new Set(d.agents.filter(estDirecteur).map((a) => a.id)));
+    return new Scene(plan, couleurs, new Map(d.agents.map((a) => [a.id, a.prenom])));
   }, [plan]);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);

@@ -186,7 +186,6 @@ export class Scene {
     readonly plan: Plan,
     private readonly couleurDe: Map<string, string>,
     private readonly prenomDe: Map<string, string>,
-    private readonly directeurs: Set<string>,
   ) {
     this.cadre = cadreDuPlan(plan);
     for (const p of plan.postes) this.posteDe.set(p.agentId, { gx: p.gx, gy: p.gy });
@@ -246,14 +245,11 @@ export class Scene {
         if (k.murO) ajouter(spriteMur('O', k.teinte), gx, gy, 0);
       }
     }
-    for (const o of plan.objets) {
-      // Le sprite « bureau » contient déjà la chaise et le bureau, et s'ancre sur la case du poste (voir plus bas).
-      if (o.type === 'bureau' || o.type === 'bureau-directeur') continue;
-      ajouter(spriteObjet(o.type, o.direction, o.teinte), o.gx, o.gy, 1);
-    }
+    for (const o of plan.objets) ajouter(spriteObjet(o.type, o.direction, o.teinte), o.gx, o.gy, 1);
+    // Le poste porte son meuble : le sprite « bureau » (chaise + bureau + écran) s'ancre sur la case d'assise.
     for (const p of plan.postes) {
       const couleur = plan.zones.find((z) => z.id === p.pole)?.couleur;
-      ajouter(spriteObjet(this.directeurs.has(p.agentId) ? 'bureau-directeur' : 'bureau', p.direction, couleur), p.gx, p.gy, 1);
+      ajouter(spriteObjet(p.directeur ? 'bureau-directeur' : 'bureau', p.direction, couleur), p.gx, p.gy, 1);
     }
     // Tri stable : profondeur, puis murs avant meubles (l'ordre d'insertion départage le reste).
     this.statiques.sort((a, b) => a.d - b.d || a.o - b.o);

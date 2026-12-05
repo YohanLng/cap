@@ -102,7 +102,9 @@ export function creerSimulation(plan: Plan, agentsInit: AgentVue[], graine = 0x2
   };
   const cabines = plan.lieux.filter((l) => l.type === 'toilettes' && devant(l) === 'toilettes');
   const lavabos = plan.lieux.filter((l) => l.type === 'toilettes' && devant(l) === 'lavabo');
-  const bureauDirecteur = plan.objets.find((o) => o.type === 'bureau-directeur') ?? null;
+  // Le plateau du bureau du Directeur est la case située devant son assise.
+  const posteDir = plan.postes.find((p) => p.directeur);
+  const bureauDirecteur = posteDir ? { gx: posteDir.gx + VECTEUR[posteDir.direction].dx, gy: posteDir.gy + VECTEUR[posteDir.direction].dy } : null;
 
   /* ---------- outils ---------- */
   const cellule = (a: Ag): Pt => ({ gx: Math.floor(a.x), gy: Math.floor(a.y) });

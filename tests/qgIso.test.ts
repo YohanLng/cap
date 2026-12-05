@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { AgentDef, AgentsData, AgentVue } from '../src/qg/donnees';
 import type { Plan, Pose } from '../src/qg/iso/contrat';
 import { casesAtteignables, trouverChemin } from '../src/qg/iso/chemins';
-import { genererPlan, indexCase, peutPasser, planEnTexte } from '../src/qg/iso/plan';
+import { VECTEUR, genererPlan, indexCase, peutPasser, planEnTexte } from '../src/qg/iso/plan';
 import { creerSimulation, type EtatSim } from '../src/qg/iso/simulation';
 import type { StatutAgent } from '../src/qg/sprites';
 
@@ -49,26 +49,43 @@ describe('plan', () => {
 
   it('a la taille attendue pour l’équipe actuelle et des cases cohérentes', () => {
     expect(plan.largeur).toBe(30);
-    expect(plan.hauteur).toBe(22);
+    expect(plan.hauteur).toBe(20);
     expect(plan.cases).toHaveLength(plan.largeur * plan.hauteur);
     expect(plan.cases.every((c) => c.sol !== null)).toBe(true);
   });
 
-  it('donne un poste unique à chaque agent, avec une assise marchable orientée vers son bureau', () => {
+  it('donne un poste unique à chaque agent, avec une assise marchable et un plateau de bureau bloquant devant elle', () => {
     expect(plan.postes.map((p) => p.agentId).sort()).toEqual(def.agents.map((a) => a.id).sort());
-    const vecteurs = { ne: [0, -1], no: [-1, 0], se: [1, 0], so: [0, 1] } as const;
     for (const p of plan.postes) {
       expect(plan.cases[indexCase(plan, p.gx, p.gy)].marchable).toBe(true);
-      const [dx, dy] = vecteurs[p.direction];
-      const bureau = plan.objets.find((o) => o.gx === p.gx + dx && o.gy === p.gy + dy);
-      expect(['bureau', 'bureau-directeur']).toContain(bureau?.type);
+      const { dx, dy } = VECTEUR[p.direction];
+      // Le poste porte son meuble : le plateau est la case devant l'assise, non marchable, sans objet « bureau » en double.
+      expect(plan.cases[indexCase(plan, p.gx + dx, p.gy + dy)].marchable).toBe(false);
+      expect(plan.objets.some((o) => o.gx === p.gx + dx && o.gy === p.gy + dy && (o.type === 'bureau' || o.type === 'bureau-directeur'))).toBe(false);
     }
+    expect(plan.objets.filter((o) => o.type === 'bureau' || o.type === 'bureau-directeur')).toHaveLength(0);
+    expect(plan.postes.filter((p) => p.directeur).map((p) => p.agentId)).toEqual(['yohan']);
+  });
+
+  it('resserre les îlots : postes face à face à 2 cases, plateau partagé, rien d’autre entre eux', () => {
+    const dev = plan.postes.filter((p) => p.pole === 'dev');
+    expect(dev).toHaveLength(4);
+    const haut = dev.filter((p) => p.direction === 'so');
+    const bas = dev.filter((p) => p.direction === 'ne');
+    expect(haut).toHaveLength(2);
+    for (const h of haut) {
+      const b = bas.find((x) => x.gx === h.gx)!;
+      expect(b.gy - h.gy).toBe(2);
+    }
+    // Deux colonnes voisines : une case d'allée libre entre elles (pas de chevauchement des sprites).
+    expect(Math.abs(haut[0].gx - haut[1].gx)).toBe(2);
+    expect(plan.cases[indexCase(plan, haut[0].gx + 1, haut[0].gy)].marchable).toBe(true);
   });
 
   it('ne pose aucun objet sur la case d’un poste (ni sur les lieux sans meuble de siège)', () => {
     for (const p of plan.postes) expect(plan.objets.some((o) => o.gx === p.gx && o.gy === p.gy)).toBe(false);
     for (const o of plan.objets) {
-      if (['bureau', 'bureau-directeur', 'table-reunion', 'machine-cafe', 'comptoir', 'toilettes', 'lavabo'].includes(o.type)) {
+      if (['table-reunion', 'machine-cafe', 'comptoir', 'toilettes', 'lavabo'].includes(o.type)) {
         expect(plan.cases[indexCase(plan, o.gx, o.gy)].marchable).toBe(false);
       }
     }
@@ -89,8 +106,8 @@ describe('plan', () => {
 
   it('contient la cafétéria, les toilettes, la détente, le bureau du Directeur et une salle de réunion', () => {
     const types = (t: string) => plan.objets.filter((o) => o.type === t).length;
+    expect(plan.postes.filter((p) => p.directeur)).toHaveLength(1);
     expect(plan.zones.map((z) => z.id)).toEqual(expect.arrayContaining(['cafeteria', 'toilettes', 'detente', 'reunion']));
-    expect(types('bureau-directeur')).toBe(1);
     expect(types('toilettes')).toBe(2);
     expect(types('lavabo')).toBeGreaterThan(0);
     for (const t of ['machine-cafe', 'comptoir', 'table-haute', 'table-reunion', 'chaise', 'canape']) expect(types(t)).toBeGreaterThan(0);
@@ -189,8 +206,9 @@ describe('chemins (A*)', () => {
   });
 
   it('refuse les cases non marchables et hors plan, et optimise sur un petit plan à la main', () => {
-    const bureau = plan.objets.find((o) => o.type === 'bureau')!;
-    expect(trouverChemin(plan, { gx: 0, gy: 0 }, bureau)).toBeNull();
+    const p0 = plan.postes[0];
+    const { dx, dy } = VECTEUR[p0.direction];
+    expect(trouverChemin(plan, { gx: 0, gy: 0 }, { gx: p0.gx + dx, gy: p0.gy + dy })).toBeNull(); // plateau du bureau
     expect(trouverChemin(plan, { gx: 0, gy: 0 }, { gx: 99, gy: 0 })).toBeNull();
     // Plan 5×3 avec un mur vertical (murO sur x=2, y=0..1) : on doit passer par la ligne du bas.
     const cases = Array.from({ length: 15 }, () => ({ sol: 'parquet' as const, marchable: true }));
@@ -346,7 +364,8 @@ describe('simulation', () => {
     const pDev0 = plan.postes.find((p) => p.agentId === 'dev0')!;
     expect(e('dev0')).toMatchObject({ activite: 'au-poste', bulle: 'accord', pose: 'assis' });
     expect([Math.floor(e('dev0').x), Math.floor(e('dev0').y)]).toEqual([pDev0.gx, pDev0.gy]);
-    const dir = plan.objets.find((o) => o.type === 'bureau-directeur')!;
+    const pDir = plan.postes.find((p) => p.directeur)!;
+    const dir = { gx: pDir.gx + VECTEUR[pDir.direction].dx, gy: pDir.gy + VECTEUR[pDir.direction].dy };
     const attendu = Math.abs(dir.gx - pDev0.gx) >= Math.abs(dir.gy - pDev0.gy) ? (dir.gx >= pDev0.gx ? 'se' : 'no') : dir.gy >= pDev0.gy ? 'so' : 'ne';
     expect(e('dev0').direction).toBe(attendu);
     expect(e('dev1')).toMatchObject({ activite: 'au-poste', bulle: 'attente' });

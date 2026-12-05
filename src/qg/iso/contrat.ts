@@ -37,8 +37,8 @@ export type Pose = 'debout' | 'marche' | 'assis' | 'tape' | 'tasse' | 'discute';
 export type TypeSol = 'parquet' | 'moquette' | 'carrelage' | 'beton';
 /** Meubles et objets posés sur une case (orientés par Direction). */
 export type TypeObjet =
-  | 'bureau' // poste : bureau + écran + chaise (la chaise est la case d'assise)
-  | 'bureau-directeur'
+  | 'bureau' // meuble d'un poste (bureau + écran + chaise), ancré sur la case d'assise : dessiné à partir de `Poste`, jamais posé dans `Plan.objets`
+  | 'bureau-directeur' // idem, pour le poste du Directeur (`Poste.directeur`)
   | 'machine-cafe'
   | 'comptoir'
   | 'table-haute'
@@ -89,6 +89,8 @@ export interface Poste {
   gx: number;
   gy: number;
   direction: Direction;
+  /** Poste du Directeur : le meuble dessiné est `bureau-directeur` (sinon `bureau`). */
+  directeur?: boolean;
 }
 
 export interface Zone {
