@@ -12,7 +12,8 @@
   display: grid;
   place-items: center;
   background: var(--accent-soft);
-  color: var(--accent);
+  border: 1px solid var(--line);
+  color: var(--accent-text);
 }
 
 .unlock-icon svg {
@@ -47,26 +48,25 @@
 
 .vault-search > svg {
   position: absolute;
-  left: 16px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   color: var(--ink-3);
 }
 
 .vault-search .input {
-  padding-left: 46px;
-  min-height: 52px;
-  font-size: 17px;
-  border-radius: var(--r-md);
+  padding-left: 44px;
+  min-height: 44px;
+  font-size: 16px;
 }
 
 .vault-row {
   display: flex;
   align-items: center;
   gap: var(--s-3);
-  min-height: 64px;
+  min-height: 56px;
   padding: var(--s-2) 0;
 }
 
@@ -81,8 +81,9 @@
   flex: none;
   display: grid;
   place-items: center;
-  background: var(--surface-3);
-  font-weight: 700;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-weight: 650;
   color: var(--ink-2);
 }
 
@@ -98,10 +99,11 @@
   display: flex;
   gap: var(--s-3);
   padding: var(--s-2) var(--s-4);
-  font-size: 15px;
+  font-size: var(--fs-md);
   margin-bottom: var(--s-4);
   border-radius: var(--r-md);
   background: var(--now-soft);
+  border: 1px solid var(--now);
   color: var(--now-text);
   font-weight: 600;
   overflow: hidden;

@@ -12,9 +12,12 @@ export function applyTheme(pref: ThemePref): void {
   } catch {
     /* navigation privée : sans conséquence */
   }
-  const meta = document.querySelector('meta[name="theme-color"]');
-  const dark = pref === 'dark' || (pref === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-  meta?.setAttribute('content', dark ? '#0f1412' : '#eceee9');
+  // Auto : chaque balise garde sa couleur (le navigateur choisit selon l'appareil) ; sinon le réglage de Cap prime sur les deux.
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+    const media = m.getAttribute('media') ?? '';
+    const dark = pref === 'auto' ? media.includes('dark') : pref === 'dark';
+    m.setAttribute('content', dark ? '#0a0a0f' : '#e9e9ee');
+  });
 }
 
 export function storedTheme(): ThemePref {

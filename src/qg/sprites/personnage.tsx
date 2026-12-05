@@ -22,7 +22,7 @@ const FRAPPE_D = [15, 14, 14, 15];
 const FRAPPE_G = [14, 15, 14, 15];
 
 function dessiner(id: string, couleur: string, statut: StatutAgent, f: number): Toile {
-  const a = PERSOS[id] ?? PERSO_GENERIQUE;
+  const a = Object.hasOwn(PERSOS, id) ? PERSOS[id] : PERSO_GENERIQUE;
   const pal: Record<string, string> = { ...paletteTeinte(couleur), s: PEAUX[a.peau] ?? PEAUX[1]!, h: CHEVEUX[a.cheveux] ?? PAL.k!, p: PAL[a.bas] ?? PAL.p! };
   const t = new Toile(PERSO_L, PERSO_H);
   const pose = (pts: readonly Pt[]) => pts.forEach(([ch, x, y]) => t.point(x, y, pal[ch]));
