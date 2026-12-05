@@ -24,15 +24,15 @@
    "missions_terminees": 2
   },
   "basile": {
-   "statut": "pause",
-   "tache": null,
-   "depuis": "2026-12-05T04:13:52+00:00",
+   "statut": "travail",
+   "tache": "Relecture refonte Obsidienne",
+   "depuis": "2026-12-05T11:37:04+00:00",
    "missions_terminees": 1
   },
   "nora": {
-   "statut": "pause",
-   "tache": null,
-   "depuis": "2026-12-05T04:13:52+00:00",
+   "statut": "travail",
+   "tache": "Tests refonte Obsidienne",
+   "depuis": "2026-12-05T11:37:04+00:00",
    "missions_terminees": 1
   },
   "oscar": {
@@ -55,6 +55,16 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T11:37:04+00:00",
+   "agent": "nora",
+   "texte": "commence : Tests refonte Obsidienne"
+  },
+  {
+   "quand": "2026-12-05T11:37:04+00:00",
+   "agent": "basile",
+   "texte": "commence : Relecture refonte Obsidienne"
+  },
   {
    "quand": "2026-12-05T11:36:19+00:00",
    "agent": "leo",
@@ -186,6 +196,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T11:36:19+00:00",
+ "mis_a_jour": "2026-12-05T11:37:04+00:00",
  "en_attente": {}
 }
