@@ -11,12 +11,6 @@
    "depuis": "2026-12-05T03:41:05+00:00",
    "missions_terminees": 0
   },
-  "general-purpose": {
-   "statut": "pause",
-   "tache": null,
-   "depuis": "2026-12-05T03:37:22+00:00",
-   "missions_terminees": 2
-  },
   "leo": {
    "statut": "pause",
    "tache": null,
@@ -37,11 +31,6 @@
    "texte": "termine : Onglet QG de Cap"
   },
   {
-   "quand": "2026-12-05T03:37:22+00:00",
-   "agent": "general-purpose",
-   "texte": "termine : sa tâche"
-  },
-  {
    "quand": "2026-12-05T03:37:11+00:00",
    "agent": "lou",
    "texte": "commence : Sprites du bureau QG"
@@ -55,11 +44,6 @@
    "quand": "2026-12-05T03:35:49+00:00",
    "agent": "yohan",
    "texte": "lance la mission : Bureau V1"
-  },
-  {
-   "quand": "2026-12-05T03:33:35+00:00",
-   "agent": "general-purpose",
-   "texte": "termine : sa tâche"
   },
   {
    "quand": "2026-12-05T03:28:20+00:00",
