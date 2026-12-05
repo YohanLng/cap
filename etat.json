@@ -8,7 +8,7 @@
   "yohan": {
    "statut": "attente",
    "tache": "Bureau V1",
-   "depuis": "2026-12-05T03:52:07+00:00",
+   "depuis": "2026-12-05T03:52:16+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -83,6 +83,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T03:52:07+00:00",
+ "mis_a_jour": "2026-12-05T03:52:17+00:00",
  "en_attente": {}
 }
