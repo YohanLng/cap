@@ -12,9 +12,9 @@
    "missions_terminees": 0
   },
   "leo": {
-   "statut": "pause",
-   "tache": null,
-   "depuis": "2026-12-05T11:54:24+00:00",
+   "statut": "travail",
+   "tache": "Corrections V2 et fusion refonte",
+   "depuis": "2026-12-05T12:06:16+00:00",
    "missions_terminees": 5
   },
   "lou": {
@@ -55,6 +55,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T12:06:16+00:00",
+   "agent": "leo",
+   "texte": "commence : Corrections V2 et fusion refonte"
+  },
   {
    "quand": "2026-12-05T12:05:55+00:00",
    "agent": "basile",
@@ -246,6 +251,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T12:05:56+00:00",
+ "mis_a_jour": "2026-12-05T12:06:16+00:00",
  "en_attente": {}
 }
