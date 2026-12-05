@@ -1500,6 +1500,9 @@
 }
 
 @media (max-width: 759px) {
+  .allday-chip {
+    min-height: 44px;
+  }
   .agenda-actions {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

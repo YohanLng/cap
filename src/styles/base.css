@@ -85,7 +85,6 @@ svg {
 .num,
 .amount {
   font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum';
 }
 
 /* Focus visible au clavier uniquement, net dans les deux thèmes. */
@@ -94,9 +93,9 @@ svg {
 }
 
 :focus-visible {
-  /* Anneau à double bord ; le contour transparent reste visible en mode contraste forcé */
-  outline: 2px solid transparent;
-  box-shadow: var(--focus-ring);
+  /* Vrai contour (non écrasable par un box-shadow) ; le décalage laisse voir le fond de page : double anneau */
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .sr-only {
