@@ -7,13 +7,14 @@ import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 
  */
 export const BASE = import.meta.env.BASE_URL;
 
-export type Route = 'today' | 'budget' | 'agenda' | 'mails' | 'settings';
+export type Route = 'today' | 'budget' | 'agenda' | 'mails' | 'qg' | 'settings';
 
 export const ROUTES: Record<Route, string> = {
   today: '',
   budget: 'budget',
   agenda: 'agenda',
   mails: 'mails',
+  qg: 'qg',
   settings: 'parametres',
 };
 

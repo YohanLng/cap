@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CalendarDays, KeyRound, Mail, Settings, Sunrise, Wallet, type LucideIcon } from 'lucide-react';
+import { Building2, CalendarDays, KeyRound, Mail, Settings, Sunrise, Wallet, type LucideIcon } from 'lucide-react';
 import { href, Link, VAULT_HREF, type Route } from './router';
 import { BrandMark } from '../ui/icons';
 import { useApp } from './AppState';
@@ -16,6 +16,7 @@ const NAV: NavDef[] = [
   { route: 'budget', label: 'Budget', icon: Wallet },
   { route: 'agenda', label: 'Agenda', icon: CalendarDays },
   { route: 'mails', label: 'Mails', icon: Mail },
+  { route: 'qg', label: 'QG', icon: Building2 },
   { route: 'vault', label: 'Coffre', icon: KeyRound },
 ];
 

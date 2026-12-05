@@ -208,7 +208,7 @@
     bottom: 0;
     z-index: 30;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     padding: 6px var(--s-2) calc(6px + var(--safe-bottom));
     background: var(--glass);
     -webkit-backdrop-filter: saturate(170%) blur(22px);
