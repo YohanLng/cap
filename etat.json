@@ -6,9 +6,9 @@
  },
  "agents": {
   "yohan": {
-   "statut": "attente",
+   "statut": "travail",
    "tache": "Bureau V1",
-   "depuis": "2026-12-05T04:12:21+00:00",
+   "depuis": "2026-12-05T04:12:38+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -93,6 +93,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T04:12:22+00:00",
+ "mis_a_jour": "2026-12-05T04:12:38+00:00",
  "en_attente": {}
 }
