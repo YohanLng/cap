@@ -6,15 +6,15 @@
  },
  "agents": {
   "yohan": {
-   "statut": "travail",
+   "statut": "attente",
    "tache": "Bureau V2 et refonte de Cap",
-   "depuis": "2026-12-05T11:26:30+00:00",
+   "depuis": "2026-12-05T11:27:19+00:00",
    "missions_terminees": 0
   },
   "leo": {
    "statut": "travail",
-   "tache": "Refonte visuelle de Cap (piste A)",
-   "depuis": "2026-12-05T11:26:01+00:00",
+   "tache": "Rendu du bureau isométrique V2",
+   "depuis": "2026-12-05T11:27:14+00:00",
    "missions_terminees": 1
   },
   "lou": {
@@ -55,6 +55,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T11:27:14+00:00",
+   "agent": "leo",
+   "texte": "commence : Rendu du bureau isométrique V2"
+  },
   {
    "quand": "2026-12-05T11:26:30+00:00",
    "agent": "lou",
@@ -176,6 +181,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T11:26:30+00:00",
+ "mis_a_jour": "2026-12-05T11:27:20+00:00",
  "en_attente": {}
 }
