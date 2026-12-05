@@ -103,8 +103,9 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T11:08:30+00:00",
+ "mis_a_jour": "2026-12-05T11:08:51+00:00",
  "en_attente": {
-  "oscar": "Direction artistique de Cap"
+  "oscar": "Direction artistique de Cap",
+  "lou": "Sprites isométriques du bureau V2"
  }
 }
