@@ -1,17 +1,29 @@
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Building2, CloudOff, RefreshCw, TriangleAlert } from 'lucide-react';
 import { setQuery, useLocation } from '../app/router';
 import { MOBILE, useMedia } from '../lib/useMedia';
 import { useNow } from '../lib/useNow';
-import { Skeleton } from '../ui/controls';
+import { Segmented, Skeleton } from '../ui/controls';
 import { compter, fusionner, grouperParPole, useQG } from './donnees';
 import { useFrame } from './useFrame';
 import { OpenSpace } from './OpenSpace';
+import Bureau from './iso/Bureau';
 import { FicheAgent } from './FicheAgent';
 import { heureOuDate, heureParis } from './temps';
 import './qg.css';
 
 const NB_FIL = 15;
+const CLE_VUE = 'cap.qg.vue';
+type ModeVue = 'plan' | 'liste';
+
+/** Vue mémorisée (plan par défaut) : la liste reste l'alternative pour le clavier et les lecteurs d'écran. */
+function lireVue(): ModeVue {
+  try {
+    return localStorage.getItem(CLE_VUE) === 'liste' ? 'liste' : 'plan';
+  } catch {
+    return 'plan';
+  }
+}
 
 export default function QG() {
   const { query } = useLocation();
@@ -20,6 +32,15 @@ export default function QG() {
   const mobile = useMedia(MOBILE);
   const now = useNow(30_000).getTime();
   const echelle = mobile ? 2 : 3;
+  const [mode, setMode] = useState<ModeVue>(lireVue);
+  const changerVue = (m: ModeVue) => {
+    setMode(m);
+    try {
+      localStorage.setItem(CLE_VUE, m);
+    } catch {
+      /* stockage indisponible : le choix vaut pour cette session */
+    }
+  };
 
   const vue = useMemo(() => {
     if (!donnees) return null;
@@ -99,8 +120,21 @@ export default function QG() {
           {statut === 'erreur' ? <p>Impossible de charger le QG pour l’instant. Réessaie avec « Actualiser ».</p> : <Skeleton lines={5} />}
         </div>
       ) : (
-        <div className="qg-layout">
-          <OpenSpace poles={vue.poles} echelle={echelle} frame={frame} onOpen={ouvrir} />
+        <div className={`qg-layout${mode === 'plan' ? ' qg-layout-plan' : ''}`}>
+          <div className="qg-principal">
+            <div className="qg-vue-barre">
+              <Segmented<ModeVue>
+                label="Affichage du bureau"
+                value={mode}
+                onChange={changerVue}
+                options={[
+                  { value: 'plan', label: 'Vue plan' },
+                  { value: 'liste', label: 'Vue liste' },
+                ]}
+              />
+            </div>
+            {mode === 'plan' ? <Bureau def={donnees!.agents} agents={vue.agents} choisi={choisi?.id ?? null} onOpen={ouvrir} /> : <OpenSpace poles={vue.poles} echelle={echelle} frame={frame} onOpen={ouvrir} />}
+          </div>
           <aside className="qg-aside panel" aria-labelledby="qg-fil-titre">
             <h2 className="panel-title" id="qg-fil-titre">
               Activité

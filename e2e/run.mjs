@@ -305,7 +305,9 @@ const QG_NB = JSON.parse(QG_AGENTS).agents.length;
 const QG_PAUSE = QG_NB - 2 - 2 - 2;
 const QG_GLOB = '**/YohanLng/cap/etat/*.json*';
 
-async function servirQG(page, { agents = QG_AGENTS, etat = QG_ETAT, status = 200, hits } = {}) {
+// Vue liste (open space V1, accessible au clavier) ou vue plan (canvas isométrique, par défaut). Les contrôles V1 passent par la liste.
+async function servirQG(page, { agents = QG_AGENTS, etat = QG_ETAT, status = 200, hits, vue = 'liste' } = {}) {
+  if (vue === 'liste') await page.addInitScript(() => localStorage.setItem('cap.qg.vue', 'liste'));
   await page.route(QG_GLOB, (route) => {
     const url = route.request().url();
     hits?.push(url);
@@ -417,6 +419,273 @@ for (const profile of [PROFILES[0], PROFILES[1]]) {
     await context.close();
   });
 }
+
+// ---------------------------------------------------------------- onglet QG : vue plan isométrique (canvas)
+const QG_PLAN_ETAT = JSON.stringify({ ...JSON.parse(QG_ETAT), agents: { ...JSON.parse(QG_ETAT).agents, ...Object.fromEntries(['sacha', 'hugo', 'max', 'oscar', 'jade', 'lou'].map((id) => [id, { statut: 'travail', tache: 'Onglet QG', depuis: '2026-12-05T03:37:11+00:00', missions_terminees: 0 }])) } });
+const canvasQG = (page) => page.locator('canvas.qg-bureau-toile');
+/** Nombre de couleurs distinctes (échantillon) du canvas : 0 ou 1 = vide. */
+const couleursCanvas = (page) =>
+  page.evaluate(() => {
+    const c = document.querySelector('canvas.qg-bureau-toile');
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    const vus = new Set();
+    for (let i = 0; i < d.length; i += 4 * 97) vus.add((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]);
+    return vus.size;
+  });
+const empreinteCanvas = (page) => page.evaluate(() => document.querySelector('canvas.qg-bureau-toile').toDataURL());
+/** Centre le plan sur l'agent (aide de test), puis renvoie sa position écran dans la page. */
+async function positionAgent(page, id) {
+  await page.evaluate((id) => window.__qgBureau.centrer(id), id);
+  await page.waitForTimeout(80);
+  const p = await page.evaluate((id) => window.__qgBureau.ecran(id), id);
+  assert(p, `${id} introuvable dans le plan`);
+  return p;
+}
+
+for (const profile of [PROFILES[0], PROFILES[1]]) {
+  const mobile = !!profile.ctx.isMobile;
+  const P = `[qg plan ${profile.name}]`;
+
+  await check(`${P} canvas présent, non vide, aria-label, aucune erreur console`, async () => {
+    const { context, page } = await newPage(profile);
+    await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
+    await page.goto(SITE + 'qg');
+    const toile = canvasQG(page);
+    await toile.waitFor({ timeout: 5000 });
+    assert((await page.locator('.qg-agent').count()) === 0, 'la liste est affichée en vue plan');
+    await page.waitForTimeout(800);
+    assert((await toile.getAttribute('role')) === 'img', 'role="img" absent');
+    const label = (await toile.getAttribute('aria-label')) ?? '';
+    assert(/^Bureau : 8 au travail, \d+ en pause, 2 attendent ton accord/.test(label), `aria-label : ${label}`);
+    const n = await couleursCanvas(page);
+    assert(n > 12, `canvas quasi uniforme (${n} couleurs)`);
+    const taille = await toile.evaluate((c) => [c.width, c.height, c.getBoundingClientRect().height, innerHeight]);
+    assert(taille[0] > 100 && taille[1] > 100, `canvas vide : ${taille}`);
+    const part = taille[2] / taille[3];
+    assert(mobile ? part > 0.4 && part < 0.75 : part > 0.5 && part < 0.8, `hauteur du canvas ${Math.round(part * 100)} % de la fenêtre`);
+    await noOverflow(page, 'QG plan');
+    await toile.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${OUT}qg-plan-${profile.name}.png` });
+    if (page.errors.length) throw new Error(`erreurs console : ${[...new Set(page.errors)].join(' | ')}`);
+    await context.close();
+  });
+
+  await check(`${P} un clic sur un agent ouvre sa fiche`, async () => {
+    const { context, page } = await newPage(profile);
+    await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
+    await page.goto(SITE + 'qg');
+    await canvasQG(page).waitFor({ timeout: 5000 });
+    await page.waitForTimeout(500);
+    await canvasQG(page).scrollIntoViewIfNeeded();
+    for (const [id, re] of [['leo', /Léo/], ['yohan', /Yohan/]]) {
+      const p = await positionAgent(page, id);
+      if (mobile) await page.touchscreen.tap(p.x, p.y);
+      else await page.mouse.click(p.x, p.y);
+      const dlg = page.getByRole('dialog');
+      await dlg.waitFor({ timeout: 3000 });
+      assert(new RegExp(`[?&]agent=${id}\\b`).test(page.url()), `URL sans ?agent=${id} : ${page.url()}`);
+      await dlg.getByText(re).first().waitFor();
+      await page.keyboard.press('Escape');
+      await dlg.waitFor({ state: 'detached', timeout: 3000 });
+    }
+    // un clic dans le vide n'ouvre rien
+    const r = await canvasQG(page).boundingBox();
+    if (mobile) await page.touchscreen.tap(r.x + 6, r.y + 6);
+    else await page.mouse.click(r.x + 6, r.y + 6);
+    await page.waitForTimeout(200);
+    assert((await page.getByRole('dialog').count()) === 0, 'fiche ouverte par un clic dans le vide');
+    if (page.errors.length) throw new Error(`erreurs console : ${[...new Set(page.errors)].join(' | ')}`);
+    await context.close();
+  });
+
+  await check(`${P} zoom par les boutons (×1 à ×6) et recentrage`, async () => {
+    const { context, page } = await newPage(profile);
+    await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
+    await page.goto(SITE + 'qg');
+    await canvasQG(page).waitFor({ timeout: 5000 });
+    await page.waitForTimeout(400);
+    const zoom = async () => Number(await canvasQG(page).getAttribute('data-zoom'));
+    const z0 = await zoom();
+    assert(z0 >= 1 && z0 <= (mobile ? 2 : 4), `zoom de départ ×${z0}`);
+    const plus = page.getByRole('button', { name: 'Zoom avant' });
+    const moins = page.getByRole('button', { name: 'Zoom arrière' });
+    await plus.click();
+    assert((await zoom()) === z0 + 1, `« + » : ×${await zoom()} (attendu ×${z0 + 1})`);
+    for (let i = 0; i < 8; i++) if (await plus.isEnabled()) await plus.click();
+    assert((await zoom()) === 6, `zoom maximal ×${await zoom()}`);
+    assert(!(await plus.isEnabled()), '« + » actif à ×6');
+    await moins.click();
+    assert((await zoom()) === 5, '« − » sans effet');
+    for (let i = 0; i < 8; i++) if (await moins.isEnabled()) await moins.click();
+    assert((await zoom()) === 1 && !(await moins.isEnabled()), 'zoom minimal ×1');
+    await page.getByRole('button', { name: 'Recentrer' }).click();
+    assert((await zoom()) === z0, `recentrer : ×${await zoom()} (attendu ×${z0})`);
+    await context.close();
+  });
+}
+
+await check('[qg plan] molette (zoom sur le pointeur) et glisser (déplacement sans ouvrir de fiche)', async () => {
+  const { context, page } = await newPage(PROFILES[0]);
+  await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
+  await page.goto(SITE + 'qg');
+  await canvasQG(page).waitFor({ timeout: 5000 });
+  await page.waitForTimeout(400);
+  const r = await canvasQG(page).boundingBox();
+  const zoom = async () => Number(await canvasQG(page).getAttribute('data-zoom'));
+  const z0 = await zoom();
+  await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+  await page.mouse.wheel(0, -120);
+  await page.waitForTimeout(200);
+  assert((await zoom()) === z0 + 1, `molette : ×${await zoom()} (attendu ×${z0 + 1})`);
+  await page.mouse.wheel(0, 120);
+  await page.waitForTimeout(200);
+  assert((await zoom()) === z0, 'molette vers le bas sans effet');
+  // glisser : le contenu change, aucune fiche
+  await page.getByRole('button', { name: 'Zoom avant' }).click();
+  await page.waitForTimeout(100);
+  const avant = await empreinteCanvas(page);
+  await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(r.x + r.width / 2 - 120, r.y + r.height / 2 - 60, { steps: 6 });
+  await page.mouse.up();
+  await page.waitForTimeout(150);
+  assert((await empreinteCanvas(page)) !== avant, 'le glisser ne déplace pas la vue');
+  assert((await page.getByRole('dialog').count()) === 0, 'un glisser a ouvert une fiche');
+  await context.close();
+});
+
+await check('[qg plan] doigts : glisser à un doigt et pincement à deux doigts (paliers entiers)', async () => {
+  const { context, page } = await newPage({ ctx: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: 'dark' } });
+  await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
+  await page.goto(SITE + 'qg');
+  await canvasQG(page).waitFor({ timeout: 5000 });
+  await page.waitForTimeout(400);
+  await canvasQG(page).scrollIntoViewIfNeeded();
+  // Événements pointeur synthétiques (Playwright ne simule pas deux doigts) : mêmes chemins que le tactile réel.
+  const geste = (evts) =>
+    page.evaluate((evts) => {
+      const c = document.querySelector('canvas.qg-bureau-toile');
+      const r = c.getBoundingClientRect();
+      for (const [type, id, x, y] of evts) {
+        c.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', isPrimary: id === 1, clientX: r.left + x, clientY: r.top + y, bubbles: true, button: 0 }));
+      }
+    }, evts);
+  const zoom = async () => Number(await canvasQG(page).getAttribute('data-zoom'));
+  const z0 = await zoom();
+  const avant = await empreinteCanvas(page);
+  await geste([['pointerdown', 1, 200, 200], ['pointermove', 1, 170, 180], ['pointermove', 1, 120, 150], ['pointermove', 1, 90, 120], ['pointerup', 1, 90, 120]]);
+  await page.waitForTimeout(120);
+  assert((await empreinteCanvas(page)) !== avant, 'le glisser au doigt ne déplace pas la vue');
+  assert((await page.getByRole('dialog').count()) === 0, 'un glisser au doigt a ouvert une fiche');
+  assert((await zoom()) === z0, 'un glisser a changé le zoom');
+  // écartement : la distance double (au moins) → +1 palier ou plus
+  await geste([['pointerdown', 1, 150, 200], ['pointerdown', 2, 230, 200], ['pointermove', 1, 110, 200], ['pointermove', 2, 270, 200], ['pointermove', 1, 70, 200], ['pointermove', 2, 310, 200], ['pointerup', 1, 70, 200], ['pointerup', 2, 310, 200]]);
+  await page.waitForTimeout(120);
+  const z1 = await zoom();
+  assert(z1 >= z0 + 2 && Number.isInteger(z1), `pincement : ×${z0} → ×${z1}`);
+  // rapprochement
+  await geste([['pointerdown', 1, 70, 200], ['pointerdown', 2, 310, 200], ['pointermove', 1, 150, 200], ['pointermove', 2, 230, 200], ['pointerup', 1, 150, 200], ['pointerup', 2, 230, 200]]);
+  await page.waitForTimeout(120);
+  assert((await zoom()) < z1, 'le rapprochement des doigts ne dézoome pas');
+  assert((await page.getByRole('dialog').count()) === 0, 'un pincement a ouvert une fiche');
+  await context.close();
+});
+
+await check('[qg plan] la boucle de rendu s’arrête quand le canvas est hors écran et reprend à son retour', async () => {
+  const { context, page } = await newPage({ ctx: { viewport: { width: 390, height: 300 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, colorScheme: 'dark' } });
+  await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
+  await page.goto(SITE + 'qg');
+  await canvasQG(page).waitFor({ timeout: 5000 });
+  const images = () => page.evaluate(() => window.__qgBureau.images());
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(500);
+  const hors = await canvasQG(page).evaluate((c) => c.getBoundingClientRect().top > innerHeight);
+  assert(hors, 'le canvas est encore visible (test non discriminant)');
+  const a = await images();
+  await page.waitForTimeout(800);
+  assert((await images()) === a, 'le canvas hors écran continue de se dessiner');
+  await canvasQG(page).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  assert((await images()) > a + 5, 'le rendu ne reprend pas au retour du canvas');
+  await context.close();
+});
+
+await check('[qg plan] survol : curseur pointer sur un agent', async () => {
+  const { context, page } = await newPage(PROFILES[0]);
+  await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
+  await page.goto(SITE + 'qg');
+  await canvasQG(page).waitFor({ timeout: 5000 });
+  await page.waitForTimeout(400);
+  const p = await positionAgent(page, 'leo');
+  await page.mouse.move(p.x - 40, p.y - 40);
+  await page.mouse.move(p.x, p.y);
+  await page.waitForTimeout(100);
+  assert((await canvasQG(page).evaluate((c) => c.style.cursor)) === 'pointer', 'curseur ≠ pointer sur un agent');
+  await context.close();
+});
+
+await check('[qg plan] vue liste : bascule, mémorisation, liste complète au clavier', async () => {
+  const { context, page } = await newPage(PROFILES[0]);
+  await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
+  await page.goto(SITE + 'qg');
+  await canvasQG(page).waitFor({ timeout: 5000 });
+  await page.getByRole('button', { name: 'Vue liste' }).click();
+  await page.locator('.qg-agent').first().waitFor({ timeout: 3000 });
+  assert((await page.locator('.qg-agent').count()) === QG_NB, 'liste incomplète');
+  assert((await canvasQG(page).count()) === 0, 'canvas encore affiché en vue liste');
+  await page.reload();
+  await page.locator('.qg-agent').first().waitFor({ timeout: 5000 });
+  assert((await page.evaluate(() => localStorage.getItem('cap.qg.vue'))) === 'liste', 'choix non mémorisé');
+  await page.getByRole('button', { name: 'Vue plan' }).click();
+  await canvasQG(page).waitFor({ timeout: 3000 });
+  assert((await page.evaluate(() => localStorage.getItem('cap.qg.vue'))) === 'plan', 'retour en vue plan non mémorisé');
+  await context.close();
+});
+
+await check('[qg plan] aucun défilement horizontal à 390 px, page défilable autour du canvas', async () => {
+  const { context, page } = await newPage({ ctx: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'light' } });
+  await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
+  await page.goto(SITE + 'qg');
+  await canvasQG(page).waitFor({ timeout: 5000 });
+  await page.waitForTimeout(500);
+  assert((await page.evaluate(() => window.innerWidth)) === 390, 'viewport ≠ 390');
+  await noOverflow(page, 'QG plan 390');
+  const l = await page.evaluate(() => document.querySelector('.qg-bureau').getBoundingClientRect().width);
+  assert(l <= 390, `cadre du plan plus large que l'écran (${l}px)`);
+  assert((await canvasQG(page).evaluate((c) => getComputedStyle(c).touchAction)) === 'none', 'touch-action ≠ none sur le canvas');
+  assert((await page.evaluate(() => document.documentElement.scrollHeight)) > 844, 'page non défilable');
+  await context.close();
+});
+
+await check('[qg plan] prefers-reduced-motion : rendu statique, agents placés', async () => {
+  const { context, page } = await newPage(PROFILES[0], { reducedMotion: 'reduce' });
+  await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
+  await page.goto(SITE + 'qg');
+  await canvasQG(page).waitFor({ timeout: 5000 });
+  await page.waitForTimeout(600);
+  const a = await empreinteCanvas(page);
+  const images = await page.evaluate(() => window.__qgBureau.images());
+  await page.waitForTimeout(1500);
+  assert((await empreinteCanvas(page)) === a, 'le canvas change malgré reduced-motion');
+  assert((await page.evaluate(() => window.__qgBureau.images())) === images, 'boucle de rendu active malgré reduced-motion');
+  assert((await page.evaluate(() => window.__qgBureau.ecran('leo'))) !== null, 'Léo non placé');
+  assert((await couleursCanvas(page)) > 12, 'canvas vide');
+  await context.close();
+});
+
+await check('[qg plan] sans reduced-motion, la scène s’anime (le canvas change)', async () => {
+  const { context, page } = await newPage(PROFILES[0], { reducedMotion: 'no-preference' });
+  await servirQG(page, { etat: QG_PLAN_ETAT, vue: 'plan' });
+  await page.goto(SITE + 'qg');
+  await canvasQG(page).waitFor({ timeout: 5000 });
+  const vus = new Set();
+  for (let i = 0; i < 6; i++) {
+    await page.waitForTimeout(300);
+    vus.add(await empreinteCanvas(page));
+  }
+  assert(vus.size > 1, 'le canvas ne change jamais (aucune animation)');
+  await context.close();
+});
 
 await check('[qg] aucun défilement horizontal à 390 px (liste et fiche ouverte)', async () => {
   const { context, page } = await newPage({ ctx: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'light' } });
