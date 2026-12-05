@@ -113,7 +113,8 @@ export function normaliserEtat(raw: unknown): EtatData {
   const o = isObj(raw) ? raw : {};
   const m = isObj(o.mission) ? o.mission : null;
   const titre = m ? strOrNull(m.titre) : null;
-  const agents: Record<string, EtatAgent> = {};
+  // Objet sans prototype : un id « __proto__ » ou « constructor » reste une simple clé.
+  const agents: Record<string, EtatAgent> = Object.create(null);
   if (isObj(o.agents)) {
     for (const [id, v] of Object.entries(o.agents)) {
       if (!isObj(v)) continue;
@@ -137,7 +138,8 @@ export function normaliserEtat(raw: unknown): EtatData {
 /** Un agent absent de l'état est « en pause », ou « absent » s'il l'est par défaut. */
 export function fusionner(def: AgentsData, etat: EtatData): AgentVue[] {
   return def.agents.map((a) => {
-    const e = etat.agents[a.id];
+    // hasOwn : un id comme « toString » ne doit pas retrouver une propriété héritée d'Object.
+    const e = Object.hasOwn(etat.agents, a.id) ? etat.agents[a.id] : undefined;
     return {
       ...a,
       statut: e ? e.statut : a.absentParDefaut ? 'absent' : 'pause',
@@ -174,7 +176,7 @@ export function libelleAgent(a: AgentVue): string {
 
 /** « depuis 3 min », « depuis 2 h 05 », « depuis 4 j ». */
 export function dureeDepuis(depuis: string | null, now: number = Date.now()): string {
-  if (!depuis) return '';
+  if (!depuis || Number.isNaN(Date.parse(depuis))) return '';
   const min = Math.max(0, Math.floor((now - Date.parse(depuis)) / 60_000));
   if (min < 1) return 'à l’instant';
   if (min < 60) return `depuis ${min} min`;
@@ -240,6 +242,7 @@ export function useQG(): QG {
 
   const actualiser = useCallback(() => {
     const n = ++enCours.current;
+    setStatut('chargement'); // retour visible (icône qui tourne) à chaque actualisation
     Promise.all([chargerJson(AGENTS_URL), chargerJson(ETAT_URL)])
       .then(([a, e]) => {
         if (n !== enCours.current) return;
