@@ -185,7 +185,8 @@ await check('[pc] navigation clavier et focus visible', async () => {
   await page.keyboard.press('Tab');
   const outline = await page.evaluate(() => {
     const s = getComputedStyle(document.activeElement);
-    return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 ? 'ok' : `${s.outlineStyle} ${s.outlineWidth}`;
+    // Nouveau style : anneau à double bord en box-shadow (--focus-ring), plus de contour opaque.
+    return s.boxShadow !== 'none' && /\b2px\b.*\b4px\b|\b4px\b.*\b2px\b/.test(s.boxShadow) ? 'ok' : `box-shadow ${s.boxShadow}`;
   });
   assert(outline === 'ok', `focus peu visible : ${outline}`);
   await page.keyboard.press('Enter'); // ouvre l'élément de navigation focalisé

@@ -12,9 +12,9 @@ export function applyTheme(pref: ThemePref): void {
   } catch {
     /* navigation privée : sans conséquence */
   }
-  const meta = document.querySelector('meta[name="theme-color"]');
+  // Les deux balises (clair / sombre) reçoivent la même couleur : le réglage de Cap prime sur celui de l'appareil.
   const dark = pref === 'dark' || (pref === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-  meta?.setAttribute('content', dark ? '#0f1412' : '#eceee9');
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', dark ? '#0a0a0f' : '#e9e9ee'));
 }
 
 export function storedTheme(): ThemePref {

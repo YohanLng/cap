@@ -1,3 +1,22 @@
+/* Inter variable, auto-hébergée (aucun service externe). Sous-ensembles latin et latin étendu. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 *,
 *::before,
 *::after {
@@ -20,7 +39,7 @@ body {
   line-height: var(--lh);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: 'kern', 'ss01';
+  font-feature-settings: 'kern', 'cv11', 'ss03';
   overflow-x: hidden;
 }
 
@@ -36,9 +55,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   font-weight: 650;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 a {
@@ -75,9 +94,9 @@ svg {
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--focus);
-  outline-offset: 2px;
-  border-radius: var(--r-xs);
+  /* Anneau à double bord ; le contour transparent reste visible en mode contraste forcé */
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
 }
 
 .sr-only {
@@ -98,7 +117,7 @@ svg {
   top: calc(-1 * var(--s-12, 96px));
   z-index: 200;
   padding: var(--s-2) var(--s-4);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-md);
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 600;
@@ -113,12 +132,6 @@ svg {
 
 ::selection {
   background: var(--accent-soft);
-}
-
-@media (max-width: 759px) {
-  body {
-    font-size: 16px;
-  }
 }
 
 /* Le focus programmatique du contenu (changement d'écran) ne dessine pas de contour. */

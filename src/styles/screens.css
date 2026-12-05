@@ -8,20 +8,21 @@
   justify-content: space-between;
   gap: var(--s-4);
   flex-wrap: wrap;
-  margin-bottom: var(--s-6);
+  margin-bottom: var(--s-5);
 }
 
 .today-greeting {
   color: var(--ink-3);
-  font-weight: 600;
-  font-size: var(--fs-lg);
+  font-weight: 400;
+  font-size: var(--fs-md);
 }
 
+/* Sur « Aujourd'hui », la date est le titre de la page */
 .today-date {
-  font-size: var(--fs-hero);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.02;
+  font-size: var(--fs-2xl);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 .today-date::first-letter {
@@ -37,14 +38,11 @@
 }
 
 .welcome {
+  --panel-pad: var(--s-5);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--s-5);
-  padding: var(--s-6);
-  background:
-    radial-gradient(120% 140% at 100% 0%, var(--accent-soft) 0%, transparent 55%),
-    var(--surface);
 }
 
 .welcome h2 {
@@ -63,25 +61,24 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--s-4);
   align-items: stretch;
-  padding: var(--s-5);
-  border-radius: var(--r-xl);
 }
 
 .hero-kicker {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--fs-sm);
-  font-weight: 650;
-  color: var(--now-text);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
   margin-bottom: var(--s-3);
   font-family: var(--font);
-  letter-spacing: 0;
 }
 
 .hero-kicker svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .next-card {
@@ -91,22 +88,22 @@
   gap: var(--s-4);
   padding: var(--s-3);
   margin: calc(-1 * var(--s-3));
-  border-radius: var(--r-lg);
+  border-radius: var(--r-md);
   color: inherit;
   text-decoration: none;
   transition: background-color var(--dur-tap) var(--ease-out);
 }
 
 .next-card:hover {
-  background: rgb(127 127 127 / 0.07);
+  background: var(--surface-2);
 }
 
 .next-time {
   font-family: var(--font-display);
-  font-size: 40px;
+  font-size: var(--fs-hero);
   line-height: 1;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 650;
+  letter-spacing: -0.02em;
   color: var(--ink);
   white-space: nowrap;
 }
@@ -119,8 +116,9 @@
 }
 
 .next-title {
-  font-size: var(--fs-lg);
-  font-weight: 650;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.25;
 }
 
@@ -209,24 +207,21 @@
   top: calc(var(--lane) * (var(--lane-h) + 6px));
   height: var(--lane-h);
   min-width: 10px;
-  border-radius: 9px;
+  border-radius: var(--r-xs);
   background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border: 1px solid var(--accent);
   color: var(--accent-text);
   text-decoration: none;
   font-size: var(--fs-xs);
-  font-weight: 650;
+  font-weight: 600;
   display: flex;
   align-items: center;
   padding: 0 8px;
   overflow: hidden;
-  transition:
-    transform var(--dur-tap) var(--ease-out),
-    background-color var(--dur-tap) var(--ease-out);
+  transition: background-color var(--dur-tap) var(--ease-out);
 }
 
 .ribbon-event:hover {
-  transform: translateY(-1px);
   background: color-mix(in srgb, var(--accent-soft) 70%, var(--accent));
 }
 
@@ -244,7 +239,7 @@
 
 .ribbon-event.current {
   background: var(--now-soft);
-  border-color: color-mix(in srgb, var(--now) 45%, transparent);
+  border-color: var(--now);
   color: var(--now-text);
 }
 
@@ -277,23 +272,14 @@
   transform: translateX(-50%);
   padding: 0 6px;
   border-radius: var(--r-pill);
-  background: var(--now);
-  color: #fff;
+  background: var(--now-soft);
+  border: 1px solid var(--now);
+  color: var(--now-text);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 16px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-}
-
-:root[data-theme='dark'] .ribbon-now-label {
-  color: #2a1a08;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .ribbon-now-label {
-    color: #2a1a08;
-  }
 }
 
 /* Grille Aujourd'hui */
@@ -361,9 +347,9 @@
 
 .money-amount {
   font-family: var(--font-display);
-  font-size: 40px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: var(--fs-hero);
+  font-weight: 650;
+  letter-spacing: -0.02em;
   line-height: 1.05;
 }
 
@@ -379,9 +365,9 @@
 
 .money-bar {
   display: flex;
-  height: 10px;
+  height: 8px;
   border-radius: var(--r-pill);
-  background: var(--positive-soft);
+  background: var(--surface-3);
   overflow: hidden;
 }
 
@@ -391,13 +377,13 @@
 
 .seg.paid,
 .sw.paid {
-  background: var(--ink-2);
+  background: var(--accent);
 }
 
 .seg.upcoming,
 .sw.upcoming {
-  background: repeating-linear-gradient(135deg, var(--ink-3) 0 3px, transparent 3px 6px);
-  box-shadow: inset 0 0 0 1px var(--ink-3);
+  background: repeating-linear-gradient(135deg, var(--accent) 0 2px, transparent 2px 5px);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .money-legend {
@@ -420,8 +406,8 @@
 }
 
 .sw.left {
-  background: var(--positive-soft);
-  box-shadow: inset 0 0 0 1px var(--positive);
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .sug-icon {
@@ -432,6 +418,7 @@
   place-items: center;
   flex: none;
   background: var(--accent-soft);
+  border: 1px solid var(--line);
   color: var(--accent-text);
 }
 
@@ -462,19 +449,11 @@
   .today-greeting {
     font-size: var(--fs-md);
   }
-  .today-date {
-    font-size: 34px;
-  }
   .welcome {
     grid-template-columns: minmax(0, 1fr);
-    padding: var(--s-5);
   }
   .welcome .btn {
     flex: 1;
-  }
-  .hero {
-    padding: var(--s-4);
-    border-radius: var(--r-lg);
   }
   .ribbon {
     --lane-h: 22px;
@@ -486,10 +465,10 @@
     opacity: 0;
   }
   .next-time {
-    font-size: 34px;
+    font-size: 32px;
   }
   .money-amount {
-    font-size: 34px;
+    font-size: 32px;
   }
 }
 
@@ -503,7 +482,8 @@
   gap: 2px;
   padding: 4px 4px 4px 10px;
   border-radius: var(--r-md);
-  background: rgb(127 127 127 / 0.07);
+  background: var(--surface);
+  border: 1px solid var(--line);
   margin-bottom: var(--s-2);
 }
 
@@ -563,7 +543,7 @@
   place-items: center;
   width: var(--touch);
   height: var(--touch);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
 }
 
 .sync-dot svg {
@@ -608,9 +588,10 @@
 .quick-add {
   display: grid;
   gap: var(--s-2);
-  padding: var(--s-4);
+  padding: var(--s-3) var(--s-4);
   border-radius: var(--r-md);
   background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
 }
 
 .quick-input {
@@ -676,8 +657,8 @@
   display: grid;
   gap: 2px;
   padding: 8px 12px;
-  border-radius: var(--r-sm);
-  background: var(--surface);
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-2);
   font-size: var(--fs-sm);
@@ -799,15 +780,16 @@
   align-items: center;
   gap: 2px;
   padding: 2px;
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
 }
 
 .month-label {
   min-width: 140px;
   text-align: center;
-  font-weight: 650;
+  font-weight: 600;
+  font-size: var(--fs-md);
 }
 
 .budget-grid {
@@ -829,8 +811,8 @@
 .summary-amount {
   font-family: var(--font-display);
   font-size: var(--fs-hero);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 650;
+  letter-spacing: -0.02em;
   line-height: 1.05;
   margin-bottom: var(--s-4);
 }
@@ -842,16 +824,17 @@
 .formula {
   margin: 0;
   display: grid;
-  gap: 6px;
+  gap: 0;
 }
 
+/* Tableau à filets : confirmé = filet plein, prévu = filet pointillé */
 .f-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-3);
-  padding: 8px 12px;
-  border-radius: var(--r-sm);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .f-row dt {
@@ -864,33 +847,36 @@
 
 .f-row dd {
   margin: 0;
-  font-weight: 650;
+  font-weight: 600;
   white-space: nowrap;
 }
 
-.f-row.confirmed {
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-}
-
 .f-row.planned {
-  border: 1.5px dashed var(--line-strong);
+  border-bottom: 1px dashed var(--line-control);
 }
 
 .f-row.planned dd {
   color: var(--ink-2);
-  font-weight: 550;
+  font-weight: 500;
 }
 
 .f-row.total {
-  margin-top: 4px;
-  border-top: 2px solid var(--ink);
-  border-radius: 0;
-  padding-top: 12px;
+  margin-top: var(--s-2);
+  padding: 12px var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
 }
 
 .f-row.total dt {
   color: var(--ink);
+  font-weight: 600;
+  font-size: var(--fs-lg);
+}
+
+.f-row.total dd {
+  color: var(--accent-text);
+  font-size: var(--fs-lg);
   font-weight: 650;
 }
 
@@ -907,16 +893,16 @@
   display: inline-block;
   width: 18px;
   height: 12px;
-  border-radius: 4px;
+  border-radius: var(--r-xs);
 }
 
 .legend-solid {
   background: var(--surface-2);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-control);
 }
 
 .legend-dashed {
-  border: 1.5px dashed var(--line-strong);
+  border: 1.5px dashed var(--line-control);
 }
 
 .op-row {
@@ -970,13 +956,14 @@
 
 .goal-name {
   font-size: var(--fs-lg);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .goal-saved {
   font-family: var(--font-display);
   font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
 
 .contrib {
@@ -1013,7 +1000,7 @@
     padding: 0 var(--s-2);
   }
   .summary-amount {
-    font-size: 36px;
+    font-size: 32px;
   }
   .goals-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1073,7 +1060,9 @@
   gap: 2px;
   padding: var(--s-2);
   margin-bottom: var(--s-4);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
   isolation: isolate;
 }
 
@@ -1083,7 +1072,7 @@
   top: var(--s-2);
   bottom: var(--s-2);
   left: 0;
-  border-radius: var(--r-md);
+  border-radius: var(--r-sm);
   background: var(--accent);
   transition:
     transform var(--dur-panel) var(--ease-out),
@@ -1098,9 +1087,11 @@
   min-height: 64px;
   border: none;
   background: transparent;
-  border-radius: var(--r-md);
+  border-radius: var(--r-sm);
   color: var(--ink-2);
-  transition: color var(--dur-fast) var(--ease-out);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
 .date-cell-wd {
@@ -1140,7 +1131,7 @@
 }
 
 .date-cell:not([aria-pressed='true']):hover {
-  background: rgb(127 127 127 / 0.08);
+  background: var(--surface-3);
 }
 
 .day-list {
@@ -1149,6 +1140,7 @@
 
 .day-list-title {
   font-size: var(--fs-xl);
+  font-weight: 600;
   margin-bottom: var(--s-3);
 }
 
@@ -1167,7 +1159,7 @@
   min-height: 32px;
   max-width: 100%;
   padding: 0 12px;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-xs);
   border: none;
   background: color-mix(in srgb, var(--c) 16%, var(--surface));
   color: var(--ink);
@@ -1193,11 +1185,12 @@
   top: -10px;
   padding: 0 6px;
   border-radius: var(--r-pill);
-  background: var(--now);
-  color: #fff;
+  background: var(--now-soft);
+  border: 1px solid var(--now);
+  color: var(--now-text);
   font-size: 11px;
-  font-weight: 700;
-  line-height: 18px;
+  font-weight: 600;
+  line-height: 16px;
 }
 
 /* Grille semaine */
@@ -1229,17 +1222,19 @@
 
 .week-n {
   font-size: var(--fs-xl);
-  font-weight: 700;
+  font-weight: 650;
   width: 38px;
   height: 38px;
   display: grid;
   place-items: center;
   border-radius: 50%;
+  border: 1px solid transparent;
 }
 
 .week-day.is-today .week-n {
-  background: var(--now);
-  color: #fff;
+  background: var(--now-soft);
+  border-color: var(--now);
+  color: var(--now-text);
 }
 
 .week-allday {
@@ -1287,6 +1282,8 @@
 .week-hours span {
   position: absolute;
   right: 8px;
+  padding: 0 3px;
+  background: var(--surface);
   transform: translateY(-50%);
   font-size: 11px;
   color: var(--ink-3);
@@ -1305,7 +1302,7 @@
 }
 
 .week-col.is-today {
-  background: color-mix(in srgb, var(--now-soft) 40%, transparent);
+  background: color-mix(in srgb, var(--now-soft) 45%, var(--surface));
 }
 
 .week-event {
@@ -1316,7 +1313,7 @@
   gap: 1px;
   padding: 3px 6px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   background: color-mix(in srgb, var(--c) 18%, var(--surface));
   box-shadow:
     inset 3px 0 0 var(--c),
@@ -1422,20 +1419,17 @@
   min-width: 0;
   padding: 6px;
   border-radius: var(--r-sm);
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
   background: var(--surface-2);
   text-align: left;
   transition:
     background-color var(--dur-tap) var(--ease-out),
-    transform var(--dur-tap) var(--ease-out);
+    border-color var(--dur-tap) var(--ease-out);
 }
 
 .month-cell:hover {
   background: var(--surface-3);
-}
-
-.month-cell:active {
-  transform: scale(0.98);
+  border-color: var(--line-strong);
 }
 
 .month-cell.out {
@@ -1445,6 +1439,7 @@
 
 .month-cell.is-selected {
   border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .month-n {
@@ -1453,13 +1448,15 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
+  border: 1px solid transparent;
   font-weight: 650;
   font-size: var(--fs-sm);
 }
 
 .month-cell.is-today .month-n {
-  background: var(--now);
-  color: #fff;
+  background: var(--now-soft);
+  border-color: var(--now);
+  color: var(--now-text);
 }
 
 .month-events {
@@ -1472,8 +1469,8 @@
   font-size: 11.5px;
   line-height: 1.3;
   padding: 1px 5px;
-  border-radius: 5px;
-  background: color-mix(in srgb, var(--c) 14%, transparent);
+  border-radius: var(--r-xs);
+  background: color-mix(in srgb, var(--c) 18%, var(--surface-2));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1515,7 +1512,6 @@
   .date-strip {
     grid-template-columns: repeat(7, minmax(0, 1fr));
     padding: 6px;
-    border-radius: var(--r-md);
   }
   .strip-nav {
     display: none;
@@ -1547,10 +1543,12 @@
   padding: var(--s-4);
   border-radius: var(--r-md);
   background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
 }
 
 .proposal.ambiguous {
   background: var(--warning-soft);
+  border-color: var(--warning);
 }
 
 .proposal-icon {
@@ -1560,7 +1558,8 @@
   display: grid;
   place-items: center;
   background: var(--surface);
-  color: var(--accent);
+  border: 1px solid var(--line);
+  color: var(--accent-text);
   flex: none;
 }
 
@@ -1650,7 +1649,7 @@
 }
 
 .danger-zone {
-  border-color: color-mix(in srgb, var(--negative) 25%, var(--line));
+  border-color: var(--negative);
 }
 
 @media (max-width: 1080px) {
