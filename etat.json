@@ -1,13 +1,31 @@
 {
  "version": 1,
  "mission": null,
- "agents": {},
+ "agents": {
+  "yohan": {
+   "statut": "attente",
+   "tache": null,
+   "depuis": "2026-12-05T03:33:34+00:00",
+   "missions_terminees": 0
+  },
+  "general-purpose": {
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-05T03:33:35+00:00",
+   "missions_terminees": 1
+  }
+ },
  "activite": [
+  {
+   "quand": "2026-12-05T03:33:35+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-05T03:28:20+00:00",
    "agent": "yohan",
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T03:28:20+00:00"
+ "mis_a_jour": "2026-12-05T03:33:35+00:00"
 }
