@@ -6,9 +6,9 @@
  },
  "agents": {
   "yohan": {
-   "statut": "travail",
-   "tache": "Bureau V1",
-   "depuis": "2026-12-05T03:54:30+00:00",
+   "statut": "accord",
+   "tache": "Fusion du Bureau V1",
+   "depuis": "2026-12-05T03:56:34+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -37,6 +37,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-05T03:56:34+00:00",
+   "agent": "yohan",
+   "texte": "attend ton accord : Fusion du Bureau V1"
+  },
   {
    "quand": "2026-12-05T03:54:30+00:00",
    "agent": "nora",
@@ -88,6 +93,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T03:54:30+00:00",
+ "mis_a_jour": "2026-12-05T03:56:34+00:00",
  "en_attente": {}
 }
