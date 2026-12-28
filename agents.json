@@ -38,7 +38,7 @@
   },
   {
    "id": "studio3d",
-   "nom": "Studio 3D",
+   "nom": "Production 3D et création numérique",
    "couleur": "#7b5ea7"
   },
   {
@@ -668,16 +668,17 @@
    "presentation": "Voit le modèle fini avant le premier polygone. Découpe chaque création en étapes contrôlables.",
    "outils": [
     "Fichiers du projet",
-    "Recherche web"
+    "Recherche web",
+    "Rapports Blender"
    ],
    "absent_par_defaut": false,
    "skills": [
     "blender-pipeline",
-    "blender-workflow-recipes",
     "blender-scene-setup",
+    "blender-workflow-recipes",
     "caveman"
    ],
-   "modele": "sonnet"
+   "modele": "opus"
   },
   {
    "id": "forge",
@@ -686,15 +687,14 @@
    "poste": "Exécutant Blender",
    "presentation": "Les mains dans Blender. Construit pas à pas, sauvegarde tout, ne casse jamais une version.",
    "outils": [
+    "Blender (cloud, sans fenêtre)",
     "Terminal",
-    "Blender (PC de Yohan)",
     "Scripts Python"
    ],
-   "absent_par_defaut": true,
+   "absent_par_defaut": false,
    "skills": [
     "blender-pipeline",
     "blender-core",
-    "blender-pipeline-automation",
     "blender-pbr-materials",
     "caveman"
    ],
@@ -707,15 +707,53 @@
    "poste": "Inspectrice 3D",
    "presentation": "L'œil de lynx du studio. Compare chaque rendu aux critères et ne laisse rien passer.",
    "outils": [
-    "Fichiers du projet",
-    "Rendus et captures"
+    "Blender (lecture)",
+    "Rendus et captures",
+    "Fichiers du projet"
    ],
    "absent_par_defaut": false,
    "skills": [
     "blender-pipeline",
     "blender-asset-qa",
-    "blender-rendering",
-    "blender-lighting-lookdev",
+    "caveman"
+   ],
+   "modele": "opus"
+  },
+  {
+   "id": "nova",
+   "prenom": "Nova",
+   "pole": "studio3d",
+   "poste": "Artiste technique",
+   "presentation": "Transforme un problème artistique en trois nœuds bien branchés. Déteste refaire à la main ce qu'un outil sait faire.",
+   "outils": [
+    "Blender (cloud, sans fenêtre)",
+    "Terminal",
+    "Scripts Python"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "blender-pipeline",
+    "blender-core",
+    "blender-pbr-materials",
+    "caveman"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "axel",
+   "prenom": "Axel",
+   "pole": "studio3d",
+   "poste": "Animateur 3D et rigging",
+   "presentation": "Pose les os avant les gestes. Vérifie chaque pli du coude avant de faire bouger le bras.",
+   "outils": [
+    "Blender (cloud, sans fenêtre)",
+    "Terminal",
+    "Scripts Python"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "blender-pipeline",
+    "blender-core",
     "caveman"
    ],
    "modele": "sonnet"
