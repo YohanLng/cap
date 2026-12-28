@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "travail",
-   "tache": "Discute avec toi",
-   "depuis": "2026-12-28T19:03:53+00:00",
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-28T19:04:38+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -65,8 +65,8 @@
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T19:01:48+00:00",
-   "missions_terminees": 18
+   "depuis": "2026-12-28T19:04:38+00:00",
+   "missions_terminees": 19
   },
   "iris": {
    "statut": "pause",
@@ -94,6 +94,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T19:04:38+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-28T19:01:48+00:00",
    "agent": "general-purpose",
@@ -388,13 +393,8 @@
    "quand": "2026-12-05T12:28:22+00:00",
    "agent": "archie",
    "texte": "commence : Mise à jour BRAIN mission V2"
-  },
-  {
-   "quand": "2026-12-05T12:25:23+00:00",
-   "agent": "leo",
-   "texte": "termine : Corrections V2 et fusion refonte"
   }
  ],
- "mis_a_jour": "2026-12-28T19:03:53+00:00",
+ "mis_a_jour": "2026-12-28T19:04:38+00:00",
  "en_attente": {}
 }
