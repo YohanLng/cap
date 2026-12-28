@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "attente",
-   "tache": null,
-   "depuis": "2026-12-28T17:35:52+00:00",
+   "statut": "travail",
+   "tache": "Discute avec toi",
+   "depuis": "2026-12-28T17:38:01+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -57,9 +57,9 @@
    "missions_terminees": 2
   },
   "atlas": {
-   "statut": "pause",
+   "statut": "travail",
    "tache": null,
-   "depuis": "2026-12-28T17:08:37+00:00",
+   "depuis": "2026-12-28T17:37:58+00:00",
    "missions_terminees": 3
   },
   "general-purpose": {
@@ -69,10 +69,10 @@
    "missions_terminees": 12
   },
   "iris": {
-   "statut": "travail",
+   "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T17:35:46+00:00",
-   "missions_terminees": 3
+   "depuis": "2026-12-28T17:37:53+00:00",
+   "missions_terminees": 4
   },
   "forge": {
    "statut": "pause",
@@ -94,6 +94,16 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T17:37:58+00:00",
+   "agent": "atlas",
+   "texte": "commence : une tâche"
+  },
+  {
+   "quand": "2026-12-28T17:37:53+00:00",
+   "agent": "iris",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-28T17:35:46+00:00",
    "agent": "basile",
@@ -383,18 +393,8 @@
    "quand": "2026-12-05T11:26:30+00:00",
    "agent": "lou",
    "texte": "termine : Sprites isométriques du bureau V2"
-  },
-  {
-   "quand": "2026-12-05T11:26:01+00:00",
-   "agent": "leo",
-   "texte": "commence : Refonte visuelle de Cap (piste A)"
-  },
-  {
-   "quand": "2026-12-05T11:25:41+00:00",
-   "agent": "yohan",
-   "texte": "lance la mission : Bureau V2 et refonte de Cap"
   }
  ],
- "mis_a_jour": "2026-12-28T17:35:52+00:00",
+ "mis_a_jour": "2026-12-28T17:38:01+00:00",
  "en_attente": {}
 }
