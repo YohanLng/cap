@@ -5,7 +5,7 @@
   "yohan": {
    "statut": "travail",
    "tache": "Discute avec toi",
-   "depuis": "2026-12-28T17:38:18+00:00",
+   "depuis": "2026-12-28T18:31:39+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -23,7 +23,7 @@
   "basile": {
    "statut": "travail",
    "tache": null,
-   "depuis": "2026-12-28T17:35:46+00:00",
+   "depuis": "2026-12-28T18:31:47+00:00",
    "missions_terminees": 5
   },
   "nora": {
@@ -59,7 +59,7 @@
   "atlas": {
    "statut": "travail",
    "tache": null,
-   "depuis": "2026-12-28T17:37:58+00:00",
+   "depuis": "2026-12-28T18:31:46+00:00",
    "missions_terminees": 3
   },
   "general-purpose": {
@@ -94,6 +94,16 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T18:31:47+00:00",
+   "agent": "basile",
+   "texte": "commence : une tâche"
+  },
+  {
+   "quand": "2026-12-28T18:31:46+00:00",
+   "agent": "atlas",
+   "texte": "commence : une tâche"
+  },
   {
    "quand": "2026-12-28T17:37:58+00:00",
    "agent": "atlas",
@@ -383,18 +393,8 @@
    "quand": "2026-12-05T11:36:19+00:00",
    "agent": "leo",
    "texte": "termine : Rendu du bureau isométrique V2"
-  },
-  {
-   "quand": "2026-12-05T11:27:14+00:00",
-   "agent": "leo",
-   "texte": "commence : Rendu du bureau isométrique V2"
-  },
-  {
-   "quand": "2026-12-05T11:26:30+00:00",
-   "agent": "lou",
-   "texte": "termine : Sprites isométriques du bureau V2"
   }
  ],
- "mis_a_jour": "2026-12-28T17:38:18+00:00",
+ "mis_a_jour": "2026-12-28T18:31:47+00:00",
  "en_attente": {}
 }
