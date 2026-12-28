@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "travail",
-   "tache": "Discute avec toi",
-   "depuis": "2026-12-28T17:34:11+00:00",
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-28T17:35:25+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -65,8 +65,8 @@
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T17:26:03+00:00",
-   "missions_terminees": 11
+   "depuis": "2026-12-28T17:35:25+00:00",
+   "missions_terminees": 12
   },
   "iris": {
    "statut": "pause",
@@ -94,6 +94,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T17:35:25+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-28T17:34:10+00:00",
    "agent": "axel",
@@ -388,13 +393,8 @@
    "quand": "2026-12-05T11:21:50+00:00",
    "agent": "jade",
    "texte": "termine : Maquettes des 2 pistes de Cap"
-  },
-  {
-   "quand": "2026-12-05T11:20:17+00:00",
-   "agent": "sacha",
-   "texte": "termine : Plan et simulation du bureau V2"
   }
  ],
- "mis_a_jour": "2026-12-28T17:34:11+00:00",
+ "mis_a_jour": "2026-12-28T17:35:25+00:00",
  "en_attente": {}
 }
