@@ -57,10 +57,10 @@
    "missions_terminees": 2
   },
   "atlas": {
-   "statut": "travail",
+   "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T16:57:58+00:00",
-   "missions_terminees": 1
+   "depuis": "2026-12-28T16:58:22+00:00",
+   "missions_terminees": 2
   },
   "general-purpose": {
    "statut": "pause",
@@ -70,6 +70,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T16:58:22+00:00",
+   "agent": "atlas",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-28T16:57:58+00:00",
    "agent": "atlas",
@@ -316,6 +321,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-28T16:57:58+00:00",
+ "mis_a_jour": "2026-12-28T16:58:22+00:00",
  "en_attente": {}
 }
