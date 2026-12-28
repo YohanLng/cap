@@ -5,7 +5,7 @@
   "yohan": {
    "statut": "travail",
    "tache": "Discute avec toi",
-   "depuis": "2026-12-28T19:00:50+00:00",
+   "depuis": "2026-12-28T19:01:07+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -65,8 +65,8 @@
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T18:43:27+00:00",
-   "missions_terminees": 16
+   "depuis": "2026-12-28T19:01:05+00:00",
+   "missions_terminees": 17
   },
   "iris": {
    "statut": "pause",
@@ -94,6 +94,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T19:01:05+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-28T18:43:27+00:00",
    "agent": "general-purpose",
@@ -388,13 +393,8 @@
    "quand": "2026-12-05T12:06:16+00:00",
    "agent": "leo",
    "texte": "commence : Corrections V2 et fusion refonte"
-  },
-  {
-   "quand": "2026-12-05T12:05:55+00:00",
-   "agent": "basile",
-   "texte": "termine : Relecture bureau V2 iso"
   }
  ],
- "mis_a_jour": "2026-12-28T19:00:50+00:00",
+ "mis_a_jour": "2026-12-28T19:01:07+00:00",
  "en_attente": {}
 }
