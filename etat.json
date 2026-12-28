@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "pause",
+   "statut": "attente",
    "tache": null,
-   "depuis": "2026-12-28T19:07:11+00:00",
+   "depuis": "2026-12-28T19:11:19+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -65,8 +65,8 @@
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T19:07:11+00:00",
-   "missions_terminees": 20
+   "depuis": "2026-12-28T19:11:20+00:00",
+   "missions_terminees": 21
   },
   "iris": {
    "statut": "pause",
@@ -94,6 +94,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T19:11:20+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-28T19:07:11+00:00",
    "agent": "general-purpose",
@@ -388,13 +393,8 @@
    "quand": "2026-12-05T12:31:28+00:00",
    "agent": "yohan",
    "texte": "mission terminée : Bureau V2 et refonte de Cap"
-  },
-  {
-   "quand": "2026-12-05T12:31:25+00:00",
-   "agent": "archie",
-   "texte": "termine : Mise à jour BRAIN mission V2"
   }
  ],
- "mis_a_jour": "2026-12-28T19:07:11+00:00",
+ "mis_a_jour": "2026-12-28T19:11:20+00:00",
  "en_attente": {}
 }
