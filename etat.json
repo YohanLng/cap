@@ -55,9 +55,20 @@
    "tache": null,
    "depuis": "2026-12-05T13:01:04+00:00",
    "missions_terminees": 2
+  },
+  "atlas": {
+   "statut": "travail",
+   "tache": "Plan 3D de la lampe",
+   "depuis": "2026-12-28T16:53:34+00:00",
+   "missions_terminees": 0
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T16:53:34+00:00",
+   "agent": "atlas",
+   "texte": "commence : Plan 3D de la lampe"
+  },
   {
    "quand": "2026-12-05T13:01:04+00:00",
    "agent": "archie",
@@ -284,6 +295,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-05T17:08:31+00:00",
+ "mis_a_jour": "2026-12-28T16:53:34+00:00",
  "en_attente": {}
 }
