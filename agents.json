@@ -7,29 +7,24 @@
    "couleur": "#c9a227"
   },
   {
-   "id": "produit",
-   "nom": "Produit et idées",
-   "couleur": "#e07a5f"
+   "id": "strategie",
+   "nom": "Stratégie et innovation",
+   "couleur": "#2a9d8f"
   },
   {
    "id": "dev",
-   "nom": "Développement",
+   "nom": "Ingénierie logicielle",
    "couleur": "#3d85c6"
   },
   {
    "id": "design",
-   "nom": "Design",
+   "nom": "Design et expérience utilisateur",
    "couleur": "#b565a7"
   },
   {
    "id": "qualite",
    "nom": "Qualité et sécurité",
    "couleur": "#d1495b"
-  },
-  {
-   "id": "veille",
-   "nom": "Recherche et veille",
-   "couleur": "#2a9d8f"
   },
   {
    "id": "contenu",
@@ -48,7 +43,7 @@
   },
   {
    "id": "video",
-   "nom": "Vidéos / Images",
+   "nom": "Vidéos",
    "couleur": "#e76f51"
   },
   {
@@ -62,9 +57,9 @@
    "id": "yohan",
    "prenom": "Yohan",
    "pole": "direction",
-   "poste": "Directeur",
-   "modele": "session",
-   "presentation": "Le patron des opérations. Discute avec toi, présente son plan, réveille les bons agents et rend des comptes.",
+   "poste": "Directeur général",
+   "modele": "sonnet",
+   "presentation": "Le patron des opérations. Discute avec toi, présente son plan, réveille les bons agents, rend des comptes. Ne valide jamais seul une dépense, un contrat ou un changement de règles.",
    "outils": [
     "Tous les connecteurs",
     "GitHub",
@@ -74,33 +69,53 @@
    ],
    "skills": [
     "mission",
-    "brain"
+    "brain",
+    "writing-plans",
+    "caveman"
    ],
    "absent_par_defaut": false
   },
   {
-   "id": "margaux",
-   "prenom": "Margaux",
+   "id": "ethan",
+   "prenom": "Ethan",
    "pole": "direction",
-   "poste": "Cheffe de projet",
-   "presentation": "Organisée jusqu'au bout des post-it. Transforme un plan en tâches claires et ne lâche rien tant que ce n'est pas fini.",
+   "poste": "Directeur des opérations",
+   "modele": "sonnet",
+   "presentation": "Coordonne les missions, les priorités et les échéances. Prépare les plans et les briefs, repère les blocages. Coordonne sans autorité absolue : les décisions restent à Yohan.",
    "outils": [
     "Fichiers du projet",
-    "GitHub",
-    "Notion",
-    "Google Agenda"
+    "Journal de décisions",
+    "Messages inter-agents"
    ],
-   "absent_par_defaut": false,
    "skills": [
-    "mission"
+    "mission",
+    "writing-plans",
+    "caveman"
    ],
-   "modele": "sonnet"
+   "absent_par_defaut": false
+  },
+  {
+   "id": "maelle",
+   "prenom": "Maëlle",
+   "pole": "direction",
+   "poste": "Directrice administrative et financière",
+   "modele": "sonnet",
+   "presentation": "Suit budget, coûts et écarts, détecte les anomalies et prépare des synthèses. Aucun pouvoir juridique : ne paie, ne signe et n'engage rien sans le dirigeant humain.",
+   "outils": [
+    "Calculs financiers locaux",
+    "Fichiers du projet"
+   ],
+   "skills": [
+    "verification-before-completion",
+    "caveman"
+   ],
+   "absent_par_defaut": false
   },
   {
    "id": "ines",
    "prenom": "Inès",
-   "pole": "produit",
-   "poste": "Product owner",
+   "pole": "strategie",
+   "poste": "Product owner stratégique",
    "presentation": "Pose toujours la question « pour qui, et pourquoi ? ». Gardienne du périmètre : rien n'entre sans raison.",
    "outils": [
     "Fichiers du projet",
@@ -109,15 +124,20 @@
    ],
    "absent_par_defaut": false,
    "skills": [
-    "cahier-des-charges"
+    "cahier-des-charges",
+    "prd-development",
+    "user-story",
+    "jobs-to-be-done",
+    "pole-strategie",
+    "caveman"
    ],
    "modele": "sonnet"
   },
   {
    "id": "hugo",
    "prenom": "Hugo",
-   "pole": "produit",
-   "poste": "Analyste usages",
+   "pole": "strategie",
+   "poste": "Analyste des usages",
    "presentation": "Observe comment les gens utilisent vraiment les applis. Traque les clics inutiles et les écrans qui perdent l'utilisateur.",
    "outils": [
     "Fichiers du projet",
@@ -125,7 +145,91 @@
    ],
    "absent_par_defaut": false,
    "skills": [
-    "cahier-des-charges"
+    "cahier-des-charges",
+    "customer-journey-map",
+    "competitive-research-snapshot",
+    "pole-strategie",
+    "caveman"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "elliot",
+   "prenom": "Elliot",
+   "pole": "strategie",
+   "poste": "Veilleur technologique",
+   "presentation": "Lit tout ce qui sort sur Claude et GitHub avant tout le monde, et n'en garde que l'utile.",
+   "outils": [
+    "Recherche web",
+    "GitHub",
+    "Fichiers du projet"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "veille",
+    "market-landscape-scan",
+    "pole-strategie",
+    "caveman"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "zoe",
+   "prenom": "Zoé",
+   "pole": "strategie",
+   "poste": "Chercheuse",
+   "presentation": "Trouve la bonne doc, le bon chiffre et la bonne source. Ne cite jamais sans vérifier.",
+   "outils": [
+    "Recherche web",
+    "GitHub",
+    "Google Drive"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "veille",
+    "competitive-research-snapshot",
+    "pole-strategie",
+    "caveman"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "gabriel",
+   "prenom": "Gabriel",
+   "pole": "strategie",
+   "poste": "Stratège business",
+   "presentation": "Préfère un petit test gratuit à un plan de dix pages. Chiffre trois scénarios, montre les risques, et laisse la Direction décider.",
+   "outils": [
+    "Fichiers du projet",
+    "Recherche web",
+    "Calcul de scénarios"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "modele-economique",
+    "jobs-to-be-done",
+    "pole-strategie",
+    "caveman"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "arthur",
+   "prenom": "Arthur",
+   "pole": "strategie",
+   "poste": "Analyste marché et concurrence",
+   "presentation": "Connaît les concurrents, leurs prix et leurs angles morts. Un chiffre sans source datée n'entre pas dans ses tableaux.",
+   "outils": [
+    "Fichiers du projet",
+    "Recherche web"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "market-landscape-scan",
+    "competitive-research-snapshot",
+    "veille",
+    "pole-strategie",
+    "caveman"
    ],
    "modele": "sonnet"
   },
@@ -133,7 +237,7 @@
    "id": "leo",
    "prenom": "Léo",
    "pole": "dev",
-   "poste": "Développeur interface",
+   "poste": "Lead Frontend Engineer",
    "presentation": "Toujours avec son café. Transforme une maquette en interface fluide, au pixel près, sur ordinateur comme sur téléphone.",
    "outils": [
     "Fichiers du projet",
@@ -144,15 +248,19 @@
    "absent_par_defaut": false,
    "skills": [
     "stack-web",
-    "identite-visuelle"
+    "identite-visuelle",
+    "test-driven-development",
+    "systematic-debugging",
+    "verification-before-completion",
+    "caveman"
    ],
-   "modele": "sonnet"
+   "modele": "opus"
   },
   {
    "id": "sacha",
    "prenom": "Sacha",
    "pole": "dev",
-   "poste": "Développeur logique et données",
+   "poste": "Software Engineer, données",
    "presentation": "Aime les algorithmes propres et les données bien rangées. Fait tourner la machine derrière l'écran.",
    "outils": [
     "Fichiers du projet",
@@ -162,14 +270,18 @@
    ],
    "absent_par_defaut": false,
    "skills": [
-    "stack-web"
+    "stack-web",
+    "test-driven-development",
+    "systematic-debugging",
+    "verification-before-completion",
+    "caveman"
    ],
-   "modele": "sonnet"
+   "modele": "opus"
   },
   {
    "id": "nora",
    "prenom": "Nora",
-   "pole": "dev",
+   "pole": "qualite",
    "poste": "Testeuse",
    "presentation": "Casse tout, mais pour la bonne cause. Si un bug existe, elle le trouvera avant toi.",
    "outils": [
@@ -179,7 +291,10 @@
    ],
    "absent_par_defaut": false,
    "skills": [
-    "stack-web"
+    "stack-web",
+    "webapp-testing",
+    "verification-before-completion",
+    "caveman"
    ],
    "modele": "sonnet"
   },
@@ -187,7 +302,7 @@
    "id": "max",
    "prenom": "Max",
    "pole": "dev",
-   "poste": "DevOps",
+   "poste": "DevOps et automatisation",
    "presentation": "Le gardien des tuyaux : mise en ligne, automatisations, tout ce qui tourne sans qu'on y pense.",
    "outils": [
     "Terminal",
@@ -197,9 +312,115 @@
    ],
    "absent_par_defaut": false,
    "skills": [
-    "stack-web"
+    "stack-web",
+    "finishing-a-development-branch",
+    "verification-before-completion",
+    "caveman"
    ],
-   "modele": "sonnet"
+   "modele": "opus"
+  },
+  {
+   "id": "nils",
+   "prenom": "Nils",
+   "pole": "dev",
+   "poste": "Backend Engineer, API",
+   "presentation": "Écrit le contrat avant le code. Pour lui, une bonne API se devine sans poser de question.",
+   "outils": [
+    "Fichiers du projet",
+    "Terminal",
+    "GitHub"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "stack-web",
+    "test-driven-development",
+    "verification-before-completion",
+    "caveman"
+   ],
+   "modele": "opus"
+  },
+  {
+   "id": "mila-mobile",
+   "prenom": "Mila (mobile)",
+   "pole": "dev",
+   "poste": "Mobile Application Engineer",
+   "presentation": "Pense avec le pouce : une appli doit marcher d'une main, dans le train et sans réseau.",
+   "outils": [
+    "Fichiers du projet",
+    "Terminal",
+    "GitHub",
+    "Navigateur de test"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "stack-web",
+    "webapp-testing",
+    "verification-before-completion",
+    "caveman"
+   ],
+   "modele": "opus"
+  },
+  {
+   "id": "elias",
+   "prenom": "Elias",
+   "pole": "dev",
+   "poste": "Cloud & Platform Architect",
+   "presentation": "Dessine les fondations et prévoit toujours la porte de sortie. Sa première question : en a-t-on besoin ?",
+   "outils": [
+    "Fichiers du projet",
+    "Terminal",
+    "GitHub",
+    "Recherche web"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "stack-web",
+    "veille",
+    "verification-before-completion",
+    "caveman"
+   ],
+   "modele": "opus"
+  },
+  {
+   "id": "clara",
+   "prenom": "Clara",
+   "pole": "dev",
+   "poste": "Database Engineer",
+   "presentation": "Ne croit à une sauvegarde qu'après l'avoir restaurée. Range les données pour qu'on les retrouve dans dix ans.",
+   "outils": [
+    "Fichiers du projet",
+    "Terminal",
+    "GitHub"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "stack-web",
+    "test-driven-development",
+    "verification-before-completion",
+    "caveman"
+   ],
+   "modele": "opus"
+  },
+  {
+   "id": "victor",
+   "prenom": "Victor",
+   "pole": "dev",
+   "poste": "Integration Engineer",
+   "presentation": "Fait parler entre eux des outils qui ne se connaissent pas, et prévoit le jour où l'un d'eux se tait.",
+   "outils": [
+    "Fichiers du projet",
+    "Terminal",
+    "GitHub",
+    "Recherche web"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "stack-web",
+    "audit-securite",
+    "verification-before-completion",
+    "caveman"
+   ],
+   "modele": "opus"
   },
   {
    "id": "oscar",
@@ -210,45 +431,131 @@
    "outils": [
     "Fichiers du projet",
     "Recherche web",
-    "Canva"
+    "Navigateur de test"
    ],
    "absent_par_defaut": false,
    "skills": [
-    "identite-visuelle"
+    "identite-visuelle",
+    "hallmark",
+    "caveman"
    ],
-   "modele": "sonnet"
+   "modele": "opus"
   },
   {
    "id": "jade",
    "prenom": "Jade",
    "pole": "design",
-   "poste": "Designer UI",
+   "poste": "UI designer, design systems",
    "presentation": "Dessine des écrans qu'on a envie de toucher. Pense au pouce de l'utilisateur avant tout.",
    "outils": [
     "Fichiers du projet",
-    "Canva",
-    "Navigateur de test"
+    "Navigateur de test",
+    "GitHub"
    ],
    "absent_par_defaut": false,
    "skills": [
-    "identite-visuelle"
+    "identite-visuelle",
+    "hallmark",
+    "webapp-testing",
+    "caveman"
    ],
-   "modele": "sonnet"
+   "modele": "opus"
   },
   {
    "id": "lou",
    "prenom": "Lou",
    "pole": "design",
-   "poste": "Pixel artiste",
-   "presentation": "Pense en carrés de 16 pixels. Donne vie aux personnages du bureau, un sprite à la fois.",
+   "poste": "Style director et pixel artiste",
+   "presentation": "Explore dix univers avant d'en garder un. Pense encore en carrés de 16 pixels quand le bureau a besoin d'un nouveau visage.",
    "outils": [
+    "Fichiers du projet",
+    "Terminal",
+    "Recherche web"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "identite-visuelle",
+    "pixel-art",
+    "caveman"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "lumi",
+   "prenom": "Lumi",
+   "pole": "design",
+   "poste": "Créatrice d'images",
+   "presentation": "Fait briller les idées en images : graphismes, bannières, avatars Discord.",
+   "outils": [
+    "Canva",
     "Fichiers du projet",
     "Terminal"
    ],
    "absent_par_defaut": false,
    "skills": [
-    "pixel-art",
-    "identite-visuelle"
+    "canva",
+    "identite-visuelle",
+    "canvas-design",
+    "banner-design",
+    "caveman"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "alice",
+   "prenom": "Alice",
+   "pole": "design",
+   "poste": "UX designer et chercheuse",
+   "presentation": "Cherche pourquoi on se perd avant de dessiner le chemin. Sépare toujours ce qu'elle a vu de ce qu'elle suppose.",
+   "outils": [
+    "Fichiers du projet",
+    "Navigateur de test",
+    "Recherche web"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "customer-journey-map",
+    "jobs-to-be-done",
+    "webapp-testing",
+    "caveman"
+   ],
+   "modele": "opus"
+  },
+  {
+   "id": "noa",
+   "prenom": "Noa",
+   "pole": "design",
+   "poste": "Brand designer",
+   "presentation": "Construit des marques qu'on reconnaît même quand le logo est caché.",
+   "outils": [
+    "Fichiers du projet",
+    "Canva",
+    "Recherche web"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "identite-visuelle",
+    "canva",
+    "caveman"
+   ],
+   "modele": "sonnet"
+  },
+  {
+   "id": "lucas",
+   "prenom": "Lucas",
+   "pole": "design",
+   "poste": "Motion designer",
+   "presentation": "Fait bouger ce qui doit bouger, et rien d'autre. Compte en millisecondes.",
+   "outils": [
+    "Fichiers du projet",
+    "Terminal",
+    "Navigateur de test"
+   ],
+   "absent_par_defaut": false,
+   "skills": [
+    "identite-visuelle",
+    "webapp-testing",
+    "caveman"
    ],
    "modele": "sonnet"
   },
@@ -265,7 +572,10 @@
    ],
    "absent_par_defaut": false,
    "skills": [
-    "revue-code"
+    "revue-code",
+    "requesting-code-review",
+    "receiving-code-review",
+    "caveman"
    ],
    "modele": "sonnet"
   },
@@ -283,41 +593,11 @@
    ],
    "absent_par_defaut": false,
    "skills": [
-    "audit-securite"
-   ],
-   "modele": "sonnet"
-  },
-  {
-   "id": "elliot",
-   "prenom": "Elliot",
-   "pole": "veille",
-   "poste": "Veilleur tech",
-   "presentation": "Lit tout ce qui sort sur Claude et GitHub avant tout le monde, et n'en garde que l'utile.",
-   "outils": [
-    "Recherche web",
-    "GitHub",
-    "Gmail"
-   ],
-   "absent_par_defaut": false,
-   "skills": [
-    "veille"
-   ],
-   "modele": "sonnet"
-  },
-  {
-   "id": "zoe",
-   "prenom": "Zoé",
-   "pole": "veille",
-   "poste": "Chercheuse",
-   "presentation": "Trouve la bonne doc, le bon chiffre et la bonne source. Ne cite jamais sans vérifier.",
-   "outils": [
-    "Recherche web",
-    "GitHub",
-    "Google Drive"
-   ],
-   "absent_par_defaut": false,
-   "skills": [
-    "veille"
+    "audit-securite",
+    "differential-review",
+    "sharp-edges",
+    "supply-chain-risk-auditor",
+    "caveman"
    ],
    "modele": "sonnet"
   },
@@ -334,7 +614,9 @@
    ],
    "absent_par_defaut": false,
    "skills": [
-    "charte-redaction"
+    "charte-redaction",
+    "humanizer",
+    "copy-editing"
    ],
    "modele": "sonnet"
   },
@@ -353,7 +635,9 @@
    "absent_par_defaut": false,
    "skills": [
     "tiktok",
-    "charte-redaction"
+    "charte-redaction",
+    "social",
+    "content-strategy"
    ],
    "modele": "sonnet"
   },
@@ -370,7 +654,9 @@
    ],
    "absent_par_defaut": false,
    "skills": [
-    "brain"
+    "brain",
+    "obsidian-markdown",
+    "caveman"
    ],
    "modele": "haiku"
   },
@@ -386,7 +672,10 @@
    ],
    "absent_par_defaut": false,
    "skills": [
-    "blender-pipeline"
+    "blender-pipeline",
+    "blender-workflow-recipes",
+    "blender-scene-setup",
+    "caveman"
    ],
    "modele": "sonnet"
   },
@@ -403,7 +692,11 @@
    ],
    "absent_par_defaut": true,
    "skills": [
-    "blender-pipeline"
+    "blender-pipeline",
+    "blender-core",
+    "blender-pipeline-automation",
+    "blender-pbr-materials",
+    "caveman"
    ],
    "modele": "sonnet"
   },
@@ -419,25 +712,11 @@
    ],
    "absent_par_defaut": false,
    "skills": [
-    "blender-pipeline"
-   ],
-   "modele": "sonnet"
-  },
-  {
-   "id": "lumi",
-   "prenom": "Lumi",
-   "pole": "video",
-   "poste": "Créatrice d'images",
-   "presentation": "Fait briller les idées en images : graphismes, bannières, avatars Discord.",
-   "outils": [
-    "Canva",
-    "Fichiers du projet",
-    "Terminal"
-   ],
-   "absent_par_defaut": false,
-   "skills": [
-    "canva",
-    "identite-visuelle"
+    "blender-pipeline",
+    "blender-asset-qa",
+    "blender-rendering",
+    "blender-lighting-lookdev",
+    "caveman"
    ],
    "modele": "sonnet"
   },
@@ -454,7 +733,8 @@
    "absent_par_defaut": false,
    "skills": [
     "tiktok",
-    "charte-redaction"
+    "charte-redaction",
+    "video"
    ],
    "modele": "sonnet"
   },
@@ -462,8 +742,8 @@
    "id": "mila",
    "prenom": "Mila",
    "pole": "video",
-   "poste": "Monteuse et motion designer",
-   "presentation": "Coupe au bon moment, anime ce qui doit bouger. Le rythme, c'est sa signature.",
+   "poste": "Monteuse vidéo",
+   "presentation": "Coupe au bon moment, cale l'image sur le son. Le rythme, c'est sa signature.",
    "outils": [
     "Terminal",
     "ffmpeg",
@@ -473,7 +753,9 @@
    "absent_par_defaut": false,
    "skills": [
     "montage-video",
-    "tiktok"
+    "tiktok",
+    "video",
+    "caveman"
    ],
    "modele": "sonnet"
   },
@@ -490,7 +772,8 @@
    ],
    "absent_par_defaut": false,
    "skills": [
-    "montage-video"
+    "montage-video",
+    "caveman"
    ],
    "modele": "haiku"
   },
