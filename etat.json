@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "attente",
-   "tache": null,
-   "depuis": "2026-12-28T17:27:32+00:00",
+   "statut": "travail",
+   "tache": "Discute avec toi",
+   "depuis": "2026-12-28T17:34:11+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -87,13 +87,18 @@
    "missions_terminees": 1
   },
   "axel": {
-   "statut": "travail",
-   "tache": "Animation de la lampe",
-   "depuis": "2026-12-28T17:27:29+00:00",
-   "missions_terminees": 0
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-28T17:34:10+00:00",
+   "missions_terminees": 1
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T17:34:10+00:00",
+   "agent": "axel",
+   "texte": "termine : Animation de la lampe"
+  },
   {
    "quand": "2026-12-28T17:27:29+00:00",
    "agent": "axel",
@@ -388,13 +393,8 @@
    "quand": "2026-12-05T11:20:17+00:00",
    "agent": "sacha",
    "texte": "termine : Plan et simulation du bureau V2"
-  },
-  {
-   "quand": "2026-12-05T11:12:32+00:00",
-   "agent": "jade",
-   "texte": "commence : Maquettes des 2 pistes de Cap"
   }
  ],
- "mis_a_jour": "2026-12-28T17:27:32+00:00",
+ "mis_a_jour": "2026-12-28T17:34:11+00:00",
  "en_attente": {}
 }
