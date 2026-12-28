@@ -5,7 +5,7 @@
   "yohan": {
    "statut": "travail",
    "tache": "Discute avec toi",
-   "depuis": "2026-12-28T18:31:39+00:00",
+   "depuis": "2026-12-28T18:33:04+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -21,10 +21,10 @@
    "missions_terminees": 2
   },
   "basile": {
-   "statut": "travail",
+   "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T18:31:47+00:00",
-   "missions_terminees": 5
+   "depuis": "2026-12-28T18:32:57+00:00",
+   "missions_terminees": 6
   },
   "nora": {
    "statut": "pause",
@@ -94,6 +94,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T18:32:57+00:00",
+   "agent": "basile",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-28T18:32:27+00:00",
    "agent": "atlas",
@@ -388,13 +393,8 @@
    "quand": "2026-12-05T11:37:04+00:00",
    "agent": "nora",
    "texte": "commence : Tests refonte Obsidienne"
-  },
-  {
-   "quand": "2026-12-05T11:37:04+00:00",
-   "agent": "basile",
-   "texte": "commence : Relecture refonte Obsidienne"
   }
  ],
- "mis_a_jour": "2026-12-28T18:32:27+00:00",
+ "mis_a_jour": "2026-12-28T18:33:04+00:00",
  "en_attente": {}
 }
