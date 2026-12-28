@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "attente",
-   "tache": null,
-   "depuis": "2026-12-28T16:59:37+00:00",
+   "statut": "travail",
+   "tache": "Discute avec toi",
+   "depuis": "2026-12-28T17:02:54+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -21,10 +21,10 @@
    "missions_terminees": 2
   },
   "basile": {
-   "statut": "travail",
-   "tache": "Relecture du pilote Blender",
-   "depuis": "2026-12-28T16:59:14+00:00",
-   "missions_terminees": 3
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-28T17:02:54+00:00",
+   "missions_terminees": 4
   },
   "nora": {
    "statut": "pause",
@@ -76,6 +76,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T17:02:54+00:00",
+   "agent": "basile",
+   "texte": "termine : Relecture du pilote Blender"
+  },
   {
    "quand": "2026-12-28T16:59:45+00:00",
    "agent": "general-purpose",
@@ -347,6 +352,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-28T16:59:45+00:00",
+ "mis_a_jour": "2026-12-28T17:02:54+00:00",
  "en_attente": {}
 }
