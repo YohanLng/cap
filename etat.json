@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "travail",
-   "tache": "Discute avec toi",
-   "depuis": "2026-12-28T16:59:05+00:00",
+   "statut": "attente",
+   "tache": null,
+   "depuis": "2026-12-28T16:59:37+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -65,8 +65,8 @@
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T16:55:29+00:00",
-   "missions_terminees": 1
+   "depuis": "2026-12-28T16:59:45+00:00",
+   "missions_terminees": 3
   },
   "iris": {
    "statut": "travail",
@@ -76,6 +76,16 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T16:59:45+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
+  {
+   "quand": "2026-12-28T16:59:38+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-28T16:59:14+00:00",
    "agent": "basile",
@@ -337,6 +347,6 @@
    "texte": "mission terminée : "
   }
  ],
- "mis_a_jour": "2026-12-28T16:59:14+00:00",
+ "mis_a_jour": "2026-12-28T16:59:45+00:00",
  "en_attente": {}
 }
