@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "travail",
-   "tache": "Discute avec toi",
-   "depuis": "2026-12-28T17:16:17+00:00",
+   "statut": "attente",
+   "tache": null,
+   "depuis": "2026-12-28T17:16:53+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -65,8 +65,8 @@
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T17:13:39+00:00",
-   "missions_terminees": 8
+   "depuis": "2026-12-28T17:16:54+00:00",
+   "missions_terminees": 9
   },
   "iris": {
    "statut": "pause",
@@ -79,9 +79,25 @@
    "tache": null,
    "depuis": "2026-12-28T17:16:17+00:00",
    "missions_terminees": 1
+  },
+  "nova": {
+   "statut": "travail",
+   "tache": "Métal brossé de la lampe",
+   "depuis": "2026-12-28T17:16:49+00:00",
+   "missions_terminees": 0
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T17:16:54+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
+  {
+   "quand": "2026-12-28T17:16:49+00:00",
+   "agent": "nova",
+   "texte": "commence : Métal brossé de la lampe"
+  },
   {
    "quand": "2026-12-28T17:16:17+00:00",
    "agent": "forge",
@@ -371,18 +387,8 @@
    "quand": "2026-12-05T04:13:52+00:00",
    "agent": "yohan",
    "texte": "mission terminée : Bureau V1"
-  },
-  {
-   "quand": "2026-12-05T03:56:34+00:00",
-   "agent": "yohan",
-   "texte": "attend ton accord : Fusion du Bureau V1"
-  },
-  {
-   "quand": "2026-12-05T03:54:30+00:00",
-   "agent": "nora",
-   "texte": "termine : Tests de l'onglet QG"
   }
  ],
- "mis_a_jour": "2026-12-28T17:16:17+00:00",
+ "mis_a_jour": "2026-12-28T17:16:54+00:00",
  "en_attente": {}
 }
