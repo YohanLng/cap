@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "travail",
-   "tache": "Discute avec toi",
-   "depuis": "2026-12-28T18:34:55+00:00",
+   "statut": "attente",
+   "tache": null,
+   "depuis": "2026-12-28T18:37:07+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -65,8 +65,8 @@
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T17:35:25+00:00",
-   "missions_terminees": 12
+   "depuis": "2026-12-28T18:37:08+00:00",
+   "missions_terminees": 13
   },
   "iris": {
    "statut": "pause",
@@ -94,6 +94,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T18:37:08+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-28T18:36:24+00:00",
    "agent": "basile",
@@ -388,13 +393,8 @@
    "quand": "2026-12-05T11:54:14+00:00",
    "agent": "leo",
    "texte": "termine : sa tâche"
-  },
-  {
-   "quand": "2026-12-05T11:42:53+00:00",
-   "agent": "leo",
-   "texte": "termine : Corrections relecture refonte"
   }
  ],
- "mis_a_jour": "2026-12-28T18:36:24+00:00",
+ "mis_a_jour": "2026-12-28T18:37:08+00:00",
  "en_attente": {}
 }
