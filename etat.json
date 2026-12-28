@@ -69,9 +69,9 @@
    "missions_terminees": 12
   },
   "iris": {
-   "statut": "pause",
+   "statut": "travail",
    "tache": null,
-   "depuis": "2026-12-28T17:37:53+00:00",
+   "depuis": "2026-12-28T18:33:11+00:00",
    "missions_terminees": 4
   },
   "forge": {
@@ -94,6 +94,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T18:33:11+00:00",
+   "agent": "iris",
+   "texte": "commence : une tâche"
+  },
   {
    "quand": "2026-12-28T18:32:57+00:00",
    "agent": "basile",
@@ -388,13 +393,8 @@
    "quand": "2026-12-05T11:41:09+00:00",
    "agent": "basile",
    "texte": "termine : Relecture refonte Obsidienne"
-  },
-  {
-   "quand": "2026-12-05T11:37:04+00:00",
-   "agent": "nora",
-   "texte": "commence : Tests refonte Obsidienne"
   }
  ],
- "mis_a_jour": "2026-12-28T18:33:04+00:00",
+ "mis_a_jour": "2026-12-28T18:33:11+00:00",
  "en_attente": {}
 }
