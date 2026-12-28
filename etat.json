@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "attente",
-   "tache": null,
-   "depuis": "2026-12-28T17:11:39+00:00",
+   "statut": "travail",
+   "tache": "Discute avec toi",
+   "depuis": "2026-12-28T17:13:26+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -69,13 +69,29 @@
    "missions_terminees": 7
   },
   "iris": {
-   "statut": "travail",
+   "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T17:08:48+00:00",
-   "missions_terminees": 1
+   "depuis": "2026-12-28T17:13:26+00:00",
+   "missions_terminees": 2
+  },
+  "forge": {
+   "statut": "travail",
+   "tache": "Construction de la lampe",
+   "depuis": "2026-12-28T17:13:35+00:00",
+   "missions_terminees": 0
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T17:13:35+00:00",
+   "agent": "forge",
+   "texte": "commence : Construction de la lampe"
+  },
+  {
+   "quand": "2026-12-28T17:13:26+00:00",
+   "agent": "iris",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-28T17:11:41+00:00",
    "agent": "general-purpose",
@@ -365,18 +381,8 @@
    "quand": "2026-12-05T03:47:51+00:00",
    "agent": "nora",
    "texte": "commence : Tests de l'onglet QG"
-  },
-  {
-   "quand": "2026-12-05T03:47:51+00:00",
-   "agent": "basile",
-   "texte": "commence : Relecture de l'onglet QG"
-  },
-  {
-   "quand": "2026-12-05T03:46:46+00:00",
-   "agent": "lou",
-   "texte": "termine : Sprites du bureau QG"
   }
  ],
- "mis_a_jour": "2026-12-28T17:11:41+00:00",
+ "mis_a_jour": "2026-12-28T17:13:35+00:00",
  "en_attente": {}
 }
