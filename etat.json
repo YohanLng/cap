@@ -21,9 +21,9 @@
    "missions_terminees": 2
   },
   "basile": {
-   "statut": "pause",
+   "statut": "travail",
    "tache": null,
-   "depuis": "2026-12-28T17:09:18+00:00",
+   "depuis": "2026-12-28T17:35:46+00:00",
    "missions_terminees": 5
   },
   "nora": {
@@ -69,9 +69,9 @@
    "missions_terminees": 12
   },
   "iris": {
-   "statut": "pause",
+   "statut": "travail",
    "tache": null,
-   "depuis": "2026-12-28T17:27:16+00:00",
+   "depuis": "2026-12-28T17:35:46+00:00",
    "missions_terminees": 3
   },
   "forge": {
@@ -94,6 +94,16 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T17:35:46+00:00",
+   "agent": "basile",
+   "texte": "commence : une tâche"
+  },
+  {
+   "quand": "2026-12-28T17:35:46+00:00",
+   "agent": "iris",
+   "texte": "commence : une tâche"
+  },
   {
    "quand": "2026-12-28T17:35:25+00:00",
    "agent": "general-purpose",
@@ -383,18 +393,8 @@
    "quand": "2026-12-05T11:25:41+00:00",
    "agent": "yohan",
    "texte": "lance la mission : Bureau V2 et refonte de Cap"
-  },
-  {
-   "quand": "2026-12-05T11:22:10+00:00",
-   "agent": "oscar",
-   "texte": "attend ton accord : Choix de la piste visuelle"
-  },
-  {
-   "quand": "2026-12-05T11:21:50+00:00",
-   "agent": "jade",
-   "texte": "termine : Maquettes des 2 pistes de Cap"
   }
  ],
- "mis_a_jour": "2026-12-28T17:35:25+00:00",
+ "mis_a_jour": "2026-12-28T17:35:46+00:00",
  "en_attente": {}
 }
