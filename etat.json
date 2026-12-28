@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "attente",
+   "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T17:24:56+00:00",
+   "depuis": "2026-12-28T17:26:03+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -65,8 +65,8 @@
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T17:24:58+00:00",
-   "missions_terminees": 10
+   "depuis": "2026-12-28T17:26:03+00:00",
+   "missions_terminees": 11
   },
   "iris": {
    "statut": "travail",
@@ -88,6 +88,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T17:26:03+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-28T17:24:58+00:00",
    "agent": "general-purpose",
@@ -382,13 +387,8 @@
    "quand": "2026-12-05T11:09:19+00:00",
    "agent": "lou",
    "texte": "commence : Sprites isométriques du bureau V2"
-  },
-  {
-   "quand": "2026-12-05T11:09:19+00:00",
-   "agent": "sacha",
-   "texte": "commence : Plan et simulation du bureau V2"
   }
  ],
- "mis_a_jour": "2026-12-28T17:24:58+00:00",
+ "mis_a_jour": "2026-12-28T17:26:03+00:00",
  "en_attente": {}
 }
