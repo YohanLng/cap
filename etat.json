@@ -5,7 +5,7 @@
   "yohan": {
    "statut": "travail",
    "tache": "Discute avec toi",
-   "depuis": "2026-12-28T18:33:04+00:00",
+   "depuis": "2026-12-28T18:34:55+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -395,6 +395,6 @@
    "texte": "commence : Corrections relecture refonte"
   }
  ],
- "mis_a_jour": "2026-12-28T18:34:08+00:00",
+ "mis_a_jour": "2026-12-28T18:34:55+00:00",
  "en_attente": {}
 }
