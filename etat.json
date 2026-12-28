@@ -5,7 +5,7 @@
   "yohan": {
    "statut": "travail",
    "tache": "Discute avec toi",
-   "depuis": "2026-12-28T17:38:01+00:00",
+   "depuis": "2026-12-28T17:38:18+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -395,6 +395,6 @@
    "texte": "termine : Sprites isométriques du bureau V2"
   }
  ],
- "mis_a_jour": "2026-12-28T17:38:01+00:00",
+ "mis_a_jour": "2026-12-28T17:38:18+00:00",
  "en_attente": {}
 }
