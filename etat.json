@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "travail",
-   "tache": "Discute avec toi",
-   "depuis": "2026-12-28T18:38:45+00:00",
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-28T18:40:00+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -65,8 +65,8 @@
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T18:37:08+00:00",
-   "missions_terminees": 13
+   "depuis": "2026-12-28T18:39:51+00:00",
+   "missions_terminees": 14
   },
   "iris": {
    "statut": "pause",
@@ -94,6 +94,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-28T18:39:51+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-28T18:38:45+00:00",
    "agent": "basile",
@@ -388,13 +393,8 @@
    "quand": "2026-12-05T11:54:51+00:00",
    "agent": "sacha",
    "texte": "commence : Corriger bureaux en double plan"
-  },
-  {
-   "quand": "2026-12-05T11:54:24+00:00",
-   "agent": "leo",
-   "texte": "termine : sa tâche"
   }
  ],
- "mis_a_jour": "2026-12-28T18:38:45+00:00",
+ "mis_a_jour": "2026-12-28T18:40:00+00:00",
  "en_attente": {}
 }
