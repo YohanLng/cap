@@ -94,9 +94,20 @@
    "tache": null,
    "depuis": "2026-12-28T17:34:10+00:00",
    "missions_terminees": 1
+  },
+  "lucas": {
+   "statut": "travail",
+   "tache": "Vidéo animée des états M.E.Y",
+   "depuis": "2026-12-30T10:47:13+00:00",
+   "missions_terminees": 0
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-30T10:47:13+00:00",
+   "agent": "lucas",
+   "texte": "commence : Vidéo animée des états M.E.Y"
+  },
   {
    "quand": "2026-12-30T10:47:09+00:00",
    "agent": "yohan",
@@ -391,13 +402,8 @@
    "quand": "2026-12-28T16:57:58+00:00",
    "agent": "atlas",
    "texte": "commence : une tâche"
-  },
-  {
-   "quand": "2026-12-28T16:56:43+00:00",
-   "agent": "atlas",
-   "texte": "termine : Plan 3D de la lampe"
   }
  ],
- "mis_a_jour": "2026-12-30T10:47:09+00:00",
+ "mis_a_jour": "2026-12-30T10:47:13+00:00",
  "en_attente": {}
 }
