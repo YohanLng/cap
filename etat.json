@@ -1,11 +1,14 @@
 {
  "version": 1,
- "mission": null,
+ "mission": {
+  "titre": "Vidéo des états animés de M.E.Y",
+  "debut": "2026-12-30T10:47:09+00:00"
+ },
  "agents": {
   "yohan": {
    "statut": "travail",
-   "tache": "Discute avec toi",
-   "depuis": "2026-12-30T10:46:56+00:00",
+   "tache": "Vidéo des états animés de M.E.Y",
+   "depuis": "2026-12-30T10:47:09+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -94,6 +97,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-30T10:47:09+00:00",
+   "agent": "yohan",
+   "texte": "lance la mission : Vidéo des états animés de M.E.Y"
+  },
   {
    "quand": "2026-12-30T10:46:39+00:00",
    "agent": "general-purpose",
@@ -388,13 +396,8 @@
    "quand": "2026-12-28T16:56:43+00:00",
    "agent": "atlas",
    "texte": "termine : Plan 3D de la lampe"
-  },
-  {
-   "quand": "2026-12-28T16:55:29+00:00",
-   "agent": "general-purpose",
-   "texte": "termine : sa tâche"
   }
  ],
- "mis_a_jour": "2026-12-30T10:46:56+00:00",
+ "mis_a_jour": "2026-12-30T10:47:09+00:00",
  "en_attente": {}
 }
