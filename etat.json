@@ -5,7 +5,7 @@
   "yohan": {
    "statut": "attente",
    "tache": null,
-   "depuis": "2026-12-28T19:28:55+00:00",
+   "depuis": "2026-12-30T10:46:38+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -65,8 +65,8 @@
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T19:28:56+00:00",
-   "missions_terminees": 24
+   "depuis": "2026-12-30T10:46:39+00:00",
+   "missions_terminees": 25
   },
   "iris": {
    "statut": "pause",
@@ -94,6 +94,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-30T10:46:39+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-28T19:28:56+00:00",
    "agent": "general-purpose",
@@ -388,13 +393,8 @@
    "quand": "2026-12-28T16:55:29+00:00",
    "agent": "general-purpose",
    "texte": "termine : sa tâche"
-  },
-  {
-   "quand": "2026-12-28T16:53:34+00:00",
-   "agent": "atlas",
-   "texte": "commence : Plan 3D de la lampe"
   }
  ],
- "mis_a_jour": "2026-12-28T19:28:56+00:00",
+ "mis_a_jour": "2026-12-30T10:46:39+00:00",
  "en_attente": {}
 }
