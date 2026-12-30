@@ -6,9 +6,9 @@
  },
  "agents": {
   "yohan": {
-   "statut": "travail",
+   "statut": "attente",
    "tache": "Vidéo des états animés de M.E.Y",
-   "depuis": "2026-12-30T10:47:09+00:00",
+   "depuis": "2026-12-30T10:49:16+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -68,8 +68,8 @@
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-30T10:46:39+00:00",
-   "missions_terminees": 25
+   "depuis": "2026-12-30T10:49:17+00:00",
+   "missions_terminees": 26
   },
   "iris": {
    "statut": "pause",
@@ -103,6 +103,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-30T10:49:17+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-30T10:47:13+00:00",
    "agent": "lucas",
@@ -397,13 +402,8 @@
    "quand": "2026-12-28T16:58:22+00:00",
    "agent": "atlas",
    "texte": "termine : sa tâche"
-  },
-  {
-   "quand": "2026-12-28T16:57:58+00:00",
-   "agent": "atlas",
-   "texte": "commence : une tâche"
   }
  ],
- "mis_a_jour": "2026-12-30T10:47:13+00:00",
+ "mis_a_jour": "2026-12-30T10:49:17+00:00",
  "en_attente": {}
 }
