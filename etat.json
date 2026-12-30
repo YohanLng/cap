@@ -1,108 +1,110 @@
 {
  "version": 1,
- "mission": {
-  "titre": "Vidéo des états animés de M.E.Y",
-  "debut": "2026-12-30T10:47:09+00:00"
- },
+ "mission": null,
  "agents": {
   "yohan": {
-   "statut": "travail",
-   "tache": "Vidéo des états animés de M.E.Y",
-   "depuis": "2026-12-30T11:06:58+00:00",
+   "statut": "pause",
+   "tache": null,
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 0
   },
   "leo": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T12:31:28+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 6
   },
   "lou": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T12:31:28+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 2
   },
   "basile": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T18:43:07+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 8
   },
   "nora": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T12:31:28+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 2
   },
   "oscar": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T12:31:28+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 1
   },
   "sacha": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T12:31:28+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 2
   },
   "jade": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T12:31:28+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 1
   },
   "archie": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-05T13:01:04+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 2
   },
   "atlas": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T18:32:27+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 4
   },
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-30T10:49:17+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 26
   },
   "iris": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T18:34:08+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 5
   },
   "forge": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T17:16:17+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 1
   },
   "nova": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T17:24:36+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 1
   },
   "axel": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-28T17:34:10+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 1
   },
   "lucas": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-30T11:06:58+00:00",
+   "depuis": "2026-12-30T11:07:28+00:00",
    "missions_terminees": 1
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-30T11:07:28+00:00",
+   "agent": "yohan",
+   "texte": "mission terminée : Vidéo des états animés de M.E.Y"
+  },
   {
    "quand": "2026-12-30T11:06:58+00:00",
    "agent": "lucas",
@@ -404,6 +406,6 @@
    "texte": "commence : Inspection du plan 3D"
   }
  ],
- "mis_a_jour": "2026-12-30T11:06:58+00:00",
+ "mis_a_jour": "2026-12-30T11:07:28+00:00",
  "en_attente": {}
 }
