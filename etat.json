@@ -3,9 +3,9 @@
  "mission": null,
  "agents": {
   "yohan": {
-   "statut": "pause",
+   "statut": "attente",
    "tache": null,
-   "depuis": "2026-12-30T11:07:28+00:00",
+   "depuis": "2026-12-30T11:07:41+00:00",
    "missions_terminees": 0
   },
   "leo": {
@@ -65,8 +65,8 @@
   "general-purpose": {
    "statut": "pause",
    "tache": null,
-   "depuis": "2026-12-30T11:07:28+00:00",
-   "missions_terminees": 26
+   "depuis": "2026-12-30T11:07:43+00:00",
+   "missions_terminees": 27
   },
   "iris": {
    "statut": "pause",
@@ -100,6 +100,11 @@
   }
  },
  "activite": [
+  {
+   "quand": "2026-12-30T11:07:43+00:00",
+   "agent": "general-purpose",
+   "texte": "termine : sa tâche"
+  },
   {
    "quand": "2026-12-30T11:07:28+00:00",
    "agent": "yohan",
@@ -394,18 +399,8 @@
    "quand": "2026-12-28T16:59:38+00:00",
    "agent": "general-purpose",
    "texte": "termine : sa tâche"
-  },
-  {
-   "quand": "2026-12-28T16:59:14+00:00",
-   "agent": "basile",
-   "texte": "commence : Relecture du pilote Blender"
-  },
-  {
-   "quand": "2026-12-28T16:59:14+00:00",
-   "agent": "iris",
-   "texte": "commence : Inspection du plan 3D"
   }
  ],
- "mis_a_jour": "2026-12-30T11:07:28+00:00",
+ "mis_a_jour": "2026-12-30T11:07:43+00:00",
  "en_attente": {}
 }
